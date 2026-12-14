@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đăng Ký NCC & Kiểm Soát Cổng Nhà Máy</title>
+  <title>Đăng Ký NCC & Kiểm Soát Cổng Nhà Máy - Jeanic Garment</title>
   <style>
     :root {
       --primary: #1b365d;
@@ -174,7 +174,7 @@
 
 <header>
   <h1>KIỂM SOÁT NCC & RA VÀO CỔNG</h1>
-  <p>Phân quyền: Giám đốc (Cô bé) duyệt • QL Bảo vệ & Bảo vệ xem</p>
+  <p>Jeanic Garment • Giám đốc (Cô bé) duyệt • QL Bảo vệ & Bảo vệ xem</p>
 </header>
 
 <div class="tabs">
@@ -194,7 +194,7 @@
           </div>
           <div class="form-group">
             <label>Email người gửi (nhận kết quả duyệt) <span class="req">*</span></label>
-            <input type="email" id="emailgui" placeholder="VD: lan.hc@congty.com" required />
+            <input type="email" id="emailgui" placeholder="VD: lan.hc@jeanicgarment.com" required />
           </div>
         </div>
 
@@ -321,14 +321,12 @@
 
 <script>
   // =========================================================================
-  // 1. DÁN URL WEB APP TỪ GOOGLE APPS SCRIPT VÀO DÒNG DƯỚI ĐÂY:
-  const GOOGLE_SCRIPT_URL = "";
-
-  // 2. MÃ PIN PHÊ DUYỆT DÀNH RIÊNG CHO GIÁM ĐỐC (CÔ BÉ) - ĐỔI MÃ TẠI ĐÂY:
+  // ĐÃ GẮN SẴN URL GOOGLE APPS SCRIPT & MÃ PIN GIÁM ĐỐC
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKlQt6L9BBrC12DYzu95QBvum6mV1UHQJEv5F7Oso2dIY_BMnKJAmjaMUoo2aiH_Sf/exec";
   const DIRECTOR_PIN = "6868";
   // =========================================================================
 
-  const STORAGE_KEY = "ncc_gate_records_v6";
+  const STORAGE_KEY = "ncc_gate_records_jeanic_v1";
   let allRecords = [];
   let isDirectorUnlocked = sessionStorage.getItem("director_unlocked") === "true";
 
@@ -415,11 +413,9 @@
     const params = new URLSearchParams(window.location.search);
     const urlPin = params.get("pin");
 
-    // Nếu link có sẵn ?pin=6868 (link riêng trong Gmail của Giám đốc) -> tự động mở khóa duyệt
     if (urlPin && urlPin.trim() === DIRECTOR_PIN) {
       isDirectorUnlocked = true;
       sessionStorage.setItem("director_unlocked", "true");
-      // Xóa tham số pin trên thanh địa chỉ trình duyệt để tránh lộ mã nếu Sếp chụp màn hình
       if (window.history && window.history.replaceState) {
         const cleanUrl = window.location.origin + window.location.pathname + "?view=dash";
         window.history.replaceState({}, document.title, cleanUrl);
@@ -608,8 +604,7 @@
     const headers = ["Ma","NguoiGui","EmailGui","SDTGui","Loai","Ngay","Gio","BoPhan","TenNCC","NguoiVao","CCCD","BienSo","DungCu","NoiDung","TrangThai"];
     const rows = allRecords.map(r => [r.id, r.nguoigui, r.emailgui, r.sdtgui, r.loai, r.ngay, r.gio, r.bophan, r.tenncc, r.nguoivao, r.cccd, r.bienso, r.dungcu, r.noidung, r.trangthai]
       .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-    const csv = "﻿" + [headers.join(","), ...rows].join("
-");
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
