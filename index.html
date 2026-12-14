@@ -223,6 +223,17 @@
       color: #22543d;
       border: 1px solid #9ae6b4;
     }
+    @media (max-width: 480px) { .tab-btn { font-size: 12.5px; padding: 12px 3px; } }
+    .push-msg { font-size: 13px; padding: 9px 11px; border-radius: 8px; margin-top: 10px; line-height: 1.5; }
+    .push-msg.ok { background: #f0fff4; border: 1px solid #9ae6b4; color: #22543d; }
+    .push-msg.err { background: #fff5f5; border: 1px solid #feb2b2; color: #742a2a; }
+    .push-msg.info { background: #ebf8ff; border: 1px solid #90cdf4; color: #2c5282; }
+    .push-status { font-weight: 700; }
+    #appToast {
+      position: fixed; left: 12px; right: 12px; top: 12px; z-index: 80;
+      background: #1b365d; color: #fff; padding: 12px 14px; border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3); font-size: 14px; line-height: 1.45;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -256,6 +267,7 @@
 <div class="tabs">
   <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">1. Nhập Đăng Ký</button>
   <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
+  <button id="btnTabNotify" class="tab-btn" onclick="switchTab('notify')">3. 🔔 Thông báo</button>
 </div>
 
 <div class="container">
@@ -407,6 +419,45 @@
     </div>
 
     <div id="recordList"></div>
+  </div>
+  <!-- TAB 3: CÀI ĐẶT THÔNG BÁO ĐẨY (WEB PUSH) -->
+  <div id="tab-notify" class="hidden">
+    <div class="card">
+      <h3 style="margin:0 0 4px;color:#1b365d;font-size:16px;">🔔 Thông báo trên điện thoại</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:#4a5568;line-height:1.5;">
+        Bật để điện thoại này tự nhận thông báo khi có yêu cầu mới hoặc có kết quả duyệt, không cần mở email.
+      </p>
+      <div style="font-size:14px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
+
+      <div id="iosHint" class="push-msg info hidden">
+        <b>iPhone:</b> cần iOS 16.4 trở lên và phải <b>thêm app vào Màn hình chính</b> rồi mở app từ icon đó mới bật được thông báo.
+        Bấm <b>Chia sẻ ⬆️ &gt; Thêm vào MH chính</b>, sau đó mở app từ icon và quay lại tab này.
+      </div>
+
+      <div class="form-group" style="margin-top:12px;">
+        <label>Bạn nhận thông báo với vai trò nào?</label>
+        <select id="pushRole" onchange="onPushRoleChange()">
+          <option value="nguoigui">Bộ phận / Người đăng ký (nhận kết quả duyệt đơn của mình)</option>
+          <option value="baove">QL Bảo vệ / Bảo vệ cổng (xem đơn mới + kết quả duyệt)</option>
+          <option value="giamdoc">Giám đốc (Cô bé) - nhận đơn cần duyệt, có nút Duyệt / Từ chối</option>
+        </select>
+      </div>
+      <div id="pushEmailBox" class="form-group">
+        <label>Email đã dùng khi đăng ký <span class="req">*</span></label>
+        <input type="email" id="pushEmail" placeholder="VD: lan.hc@jeanicgarment.com" />
+      </div>
+      <div id="pushPinBox" class="form-group hidden">
+        <label>Mã PIN Giám đốc <span class="req">*</span></label>
+        <input type="password" id="pushPin" inputmode="numeric" placeholder="Nhập mã PIN" autocomplete="off" />
+      </div>
+
+      <button id="pushEnableBtn" class="btn btn-primary" onclick="enablePush()">🔔 BẬT THÔNG BÁO TRÊN MÁY NÀY</button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button id="pushTestBtn" class="btn btn-outline" style="margin-top:0;" onclick="testPush()">Gửi thử</button>
+        <button id="pushOffBtn" class="btn btn-outline" style="margin-top:0;" onclick="disablePush()">Tắt trên máy này</button>
+      </div>
+      <div id="pushMsg" class="push-msg hidden"></div>
+    </div>
   </div>
 </div>
 
@@ -594,8 +645,13 @@
   function switchTab(tab) {
     document.getElementById("btnTabForm").classList.toggle("active", tab === "form");
     document.getElementById("btnTabDash").classList.toggle("active", tab === "dash");
+    document.getElementById("btnTabNotify").classList.toggle("active", tab === "notify");
     document.getElementById("tab-form").classList.toggle("hidden", tab !== "form");
     document.getElementById("tab-dash").classList.toggle("hidden", tab !== "dash");
+    document.getElementById("tab-notify").classList.toggle("hidden", tab !== "notify");
+    if (tab === "notify") {
+      renderPushUI();
+    }
     if (tab === "dash") {
       updateRoleUI();
       loadFromServer();
@@ -617,7 +673,9 @@
 
     updateRoleUI();
 
-    if (p.view === "dash" || p.pin || p.id) {
+    if (window.location.hash.indexOf("notify") === 1) {
+      switchTab("notify");
+    } else if (p.view === "dash" || p.pin || p.id) {
       switchTab("dash");
     } else {
       allRecords = getLocalRecords();
@@ -792,6 +850,225 @@
       `;
     }).join("");
   }
+
+  // =========================================================================
+  // THÔNG BÁO ĐẨY (WEB PUSH QUA FIREBASE CLOUD MESSAGING)
+  // Điền cấu hình lấy từ Firebase Console (xem file HUONG_DAN_PUSH.txt).
+  // Để trống = tính năng thông báo đẩy chưa bật, app vẫn chạy bình thường.
+  // =========================================================================
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCR9mHWIoyOzwC2GZJoCVXTVV1wwqXeYus",
+    authDomain: "kiemosatcongncc.firebaseapp.com",
+    projectId: "kiemosatcongncc",
+    messagingSenderId: "30870778811",
+    appId: "1:30870778811:web:5b731eea68f8e43a374a9e"
+  };
+  const FIREBASE_VAPID_KEY = "BIeqFNGEkRuUvipQb858fYBC44fOZ2H7uJTjA7W_sNczd9nAQkr92AbHrxqi-m0Ga3bdCX-uAIpG5DjRnxi5zSM";
+  const FB_SDK_BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
+
+  let fbMessaging = null;
+
+  function pushConfigured() {
+    return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.messagingSenderId && FIREBASE_CONFIG.appId && FIREBASE_VAPID_KEY);
+  }
+
+  function pushSupported() {
+    return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+  }
+
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function showToast(text) {
+    let t = document.getElementById("appToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "appToast";
+      t.onclick = () => t.remove();
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { const x = document.getElementById("appToast"); if (x) x.remove(); }, 8000);
+  }
+
+  function setPushMsg(text, kind) {
+    const el = document.getElementById("pushMsg");
+    if (!text) { el.classList.add("hidden"); return; }
+    el.className = "push-msg " + (kind || "info");
+    el.textContent = text;
+  }
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("Không tải được thư viện thông báo (kiểm tra mạng)."));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function getFbMessaging() {
+    if (fbMessaging) return fbMessaging;
+    if (!window.firebase) {
+      await loadScriptOnce(FB_SDK_BASE + "firebase-app-compat.js");
+      await loadScriptOnce(FB_SDK_BASE + "firebase-messaging-compat.js");
+    }
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbMessaging = firebase.messaging();
+    // Khi đang mở app (foreground): hiện thanh thông báo + tự làm mới danh sách
+    fbMessaging.onMessage((payload) => {
+      const d = (payload && payload.data) || {};
+      showToast((d.title || "Thông báo") + (d.body ? " — " + d.body : ""));
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      if (typeof loadFromServer === "function") loadFromServer();
+    });
+    return fbMessaging;
+  }
+
+  async function callScript(params) {
+    const qs = Object.keys(params).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+    const res = await fetch(GOOGLE_SCRIPT_URL + "?" + qs);
+    return await res.json();
+  }
+
+  function onPushRoleChange() {
+    const role = document.getElementById("pushRole").value;
+    document.getElementById("pushPinBox").classList.toggle("hidden", role !== "giamdoc");
+    document.getElementById("pushEmailBox").classList.toggle("hidden", role !== "nguoigui");
+  }
+
+  function roleLabel(r) {
+    return r === "giamdoc" ? "Giám đốc" : r === "baove" ? "QL Bảo vệ / Bảo vệ" : "Bộ phận / Người đăng ký";
+  }
+
+  function renderPushUI() {
+    const st = document.getElementById("pushStatus");
+    const token = localStorage.getItem("push_token");
+    const granted = pushSupported() && Notification.permission === "granted";
+    const role = localStorage.getItem("push_role");
+    if (token && granted) {
+      st.textContent = "✅ Đã bật (" + roleLabel(role) + ")";
+      st.style.color = "#2f855a";
+    } else if (pushSupported() && Notification.permission === "denied") {
+      st.textContent = "⛔ Đã bị chặn trong cài đặt điện thoại";
+      st.style.color = "#c53030";
+    } else {
+      st.textContent = "Chưa bật";
+      st.style.color = "#b7791f";
+    }
+    document.getElementById("pushTestBtn").classList.toggle("hidden", !(token && granted));
+    document.getElementById("pushOffBtn").classList.toggle("hidden", !(token && granted));
+    document.getElementById("iosHint").classList.toggle("hidden", !(isIOS() && !isStandalone));
+    const savedEmail = localStorage.getItem("saved_emailgui");
+    if (savedEmail && !document.getElementById("pushEmail").value) document.getElementById("pushEmail").value = savedEmail;
+    if (role && token) document.getElementById("pushRole").value = role;
+    onPushRoleChange();
+  }
+
+  async function enablePush() {
+    setPushMsg("");
+    if (!pushConfigured()) {
+      setPushMsg("Chưa cấu hình Firebase trong app. Xem file HUONG_DAN_PUSH.txt và điền FIREBASE_CONFIG + FIREBASE_VAPID_KEY.", "err");
+      return;
+    }
+    if (isIOS() && !isStandalone) {
+      document.getElementById("iosHint").classList.remove("hidden");
+      setPushMsg("Trên iPhone, hãy thêm app vào Màn hình chính và mở từ icon đó rồi bật lại.", "err");
+      return;
+    }
+    if (!pushSupported()) {
+      setPushMsg("Trình duyệt/máy này không hỗ trợ thông báo đẩy. Hãy dùng Chrome (Android) hoặc iOS 16.4+ đã thêm vào Màn hình chính.", "err");
+      return;
+    }
+    const role = document.getElementById("pushRole").value;
+    const pin = document.getElementById("pushPin").value.trim();
+    const email = document.getElementById("pushEmail").value.trim();
+    if (role === "giamdoc" && !pin) { setPushMsg("Vui lòng nhập mã PIN Giám đốc.", "err"); return; }
+    if (role === "nguoigui" && email.indexOf("@") < 1) { setPushMsg("Vui lòng nhập email đã dùng khi đăng ký.", "err"); return; }
+
+    const btn = document.getElementById("pushEnableBtn");
+    btn.disabled = true;
+    btn.textContent = "ĐANG BẬT...";
+    try {
+      // Phải xin quyền ngay trong lúc người dùng vừa bấm nút (iOS yêu cầu)
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") {
+        throw new Error("Bạn chưa cho phép thông báo. Vào Cài đặt điện thoại > Cổng Jeanic (hoặc Chrome) > Thông báo để bật lại.");
+      }
+      const messaging = await getFbMessaging();
+      const reg = await navigator.serviceWorker.ready;
+      const token = await messaging.getToken({ vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: reg });
+      if (!token) throw new Error("Không lấy được mã thiết bị. Thử lại sau.");
+
+      const r = await callScript({
+        action: "registerDevice",
+        token: token,
+        role: role,
+        pin: pin,
+        email: email,
+        name: localStorage.getItem("saved_nguoigui") || ""
+      });
+      if (r.status === "unauthorized") throw new Error("Sai mã PIN Giám đốc.");
+      if (r.status !== "ok") throw new Error("Máy chủ từ chối đăng ký: " + (r.status || "không rõ"));
+
+      localStorage.setItem("push_token", token);
+      localStorage.setItem("push_role", role);
+      document.getElementById("pushPin").value = "";
+      setPushMsg("Đã bật thông báo cho máy này. Bấm \"Gửi thử\" để kiểm tra.", "ok");
+    } catch (err) {
+      setPushMsg("Lỗi: " + (err && err.message ? err.message : err), "err");
+    }
+    btn.disabled = false;
+    btn.textContent = "🔔 BẬT THÔNG BÁO TRÊN MÁY NÀY";
+    renderPushUI();
+  }
+
+  async function testPush() {
+    const token = localStorage.getItem("push_token");
+    if (!token) return;
+    setPushMsg("Đang gửi thông báo thử...", "info");
+    try {
+      const r = await callScript({ action: "testPush", token: token });
+      if (r.status === "ok") setPushMsg("Đã gửi. Vài giây nữa điện thoại sẽ hiện thông báo (nếu app đang mở sẽ hiện thanh phía trên).", "ok");
+      else setPushMsg("Gửi thử không thành công: " + (r.status || "") + (r.detail ? " - " + r.detail : ""), "err");
+    } catch (err) {
+      setPushMsg("Không kết nối được máy chủ.", "err");
+    }
+  }
+
+  async function disablePush() {
+    const token = localStorage.getItem("push_token");
+    try {
+      if (token) await callScript({ action: "unregisterDevice", token: token });
+      if (pushConfigured() && pushSupported()) {
+        const m = await getFbMessaging();
+        await m.deleteToken();
+      }
+    } catch (err) {}
+    localStorage.removeItem("push_token");
+    localStorage.removeItem("push_role");
+    setPushMsg("Đã tắt thông báo trên máy này.", "info");
+    renderPushUI();
+  }
+
+  // Tự làm mới mã thiết bị khi app mở (mã có thể đổi theo thời gian) + bật nhận thông báo khi đang mở app
+  async function refreshPushOnStart() {
+    try {
+      const old = localStorage.getItem("push_token");
+      if (!old || !pushConfigured() || !pushSupported() || Notification.permission !== "granted") return;
+      const messaging = await getFbMessaging();
+      const reg = await navigator.serviceWorker.ready;
+      const fresh = await messaging.getToken({ vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: reg });
+      if (fresh && fresh !== old) {
+        const r = await callScript({ action: "refreshDevice", old: old, token: fresh });
+        if (r.status === "ok") localStorage.setItem("push_token", fresh);
+      }
+    } catch (err) {}
+  }
+  window.addEventListener("load", () => { setTimeout(refreshPushOnStart, 1500); });
 
   function exportCSV() {
     const headers = ["Ma","NguoiGui","EmailGui","SDTGui","Loai","Ngay","Gio","BoPhan","TenNCC","NguoiVao","CCCD","BienSo","DungCu","NoiDung","TrangThai"];

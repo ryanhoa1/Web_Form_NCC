@@ -1,0 +1,62 @@
+HƯỚNG DẪN BẬT THÔNG BÁO ĐẨY (WEB PUSH) - APP CỔNG JEANIC
+=========================================================
+Làm 1 lần duy nhất, khoảng 15-20 phút. Android và iPhone đều dùng được.
+
+PHẦN A - TẠO FIREBASE (miễn phí)
+1. Vào https://console.firebase.google.com (đăng nhập Gmail công ty) > "Create a project".
+   Đặt tên, ví dụ: cong-jeanic. Tắt Google Analytics cho đỡ rườm rà > Create.
+2. Trang tổng quan project > biểu tượng Web "</>" > đặt tên app "Cong Jeanic" > Register app.
+   Màn hình hiện đoạn const firebaseConfig = { apiKey..., projectId..., messagingSenderId..., appId... }
+   -> Copy 5 giá trị này (apiKey, authDomain, projectId, messagingSenderId, appId).
+3. Bánh răng > Project settings > tab "Cloud Messaging".
+   - Mục "Firebase Cloud Messaging API (V1)" phải ở trạng thái Enabled (mặc định đã bật).
+   - Kéo xuống "Web configuration" > "Web Push certificates" > "Generate key pair".
+   -> Copy chuỗi "Key pair" (dài, bắt đầu bằng chữ B...). Đây là VAPID key.
+4. Cùng Project settings > tab "Service accounts" > "Generate new private key" > tải file .json.
+   File này là BÍ MẬT (như mật khẩu). Không gửi cho ai, không đưa lên GitHub.
+
+PHẦN B - ĐIỀN VÀO APP (index.html)
+Mở index.html, tìm khối "FIREBASE_CONFIG" (gần cuối file) rồi điền:
+   apiKey, authDomain, projectId, messagingSenderId, appId  = 5 giá trị ở bước 2
+   FIREBASE_VAPID_KEY = chuỗi ở bước 3
+(5 giá trị cấu hình và VAPID key là thông tin công khai, không bí mật. Bạn có thể gửi cho Claude để điền giúp.
+ TUYỆT ĐỐI không gửi file .json ở bước 4.)
+
+PHẦN C - CẬP NHẬT GOOGLE APPS SCRIPT
+1. Mở Google Sheet đang lưu đăng ký > Tiện ích mở rộng > Apps Script.
+2. Xóa code cũ, dán toàn bộ nội dung file Code.gs mới > Lưu.
+   Lưu ý: tab chứa dữ liệu đăng ký phải là tab ĐẦU TIÊN (bên trái cùng) của Google Sheet.
+3. Bánh răng "Cài đặt dự án" > cuộn xuống "Thuộc tính tập lệnh" (Script properties) > Thêm thuộc tính:
+      Tên:  FCM_SERVICE_ACCOUNT
+      Giá trị: mở file .json ở bước A4 bằng Notepad, copy TOÀN BỘ nội dung dán vào.
+   > Lưu.
+4. Chọn hàm "kiemTraCauHinhPush" ở thanh trên > Chạy. Lần đầu Google hỏi cấp quyền:
+   Xem lại quyền > chọn tài khoản > Nâng cao > Đi tới ... > Cho phép.
+   Xem "Nhật ký thực thi": thấy "OK: kết nối Firebase thành công" là đạt.
+5. Triển khai > Quản lý bản triển khai > biểu tượng bút > Phiên bản: "Phiên bản mới" > Triển khai.
+   (Địa chỉ URL giữ nguyên, không cần sửa gì trong app.)
+
+PHẦN D - ĐƯA APP MỚI LÊN GITHUB
+Tải lên (ghi đè) các file: index.html, sw.js, manifest.json, icon-192.png, icon-512.png, apple-touch-icon.png
+vào repo GitHub Pages (https://ryanhoa1.github.io/Web_Form_NCC/). Chờ 1-2 phút.
+Trên điện thoại: đóng hẳn app rồi mở lại để nhận bản mới.
+
+PHẦN E - MỖI NGƯỜI BẬT THÔNG BÁO TRÊN ĐIỆN THOẠI CỦA MÌNH
+ANDROID (Chrome): mở app > tab "3. Thông báo" > chọn vai trò > "BẬT THÔNG BÁO" > bấm "Cho phép".
+IPHONE (iOS 16.4 trở lên, bắt buộc):
+   1. Mở app bằng Safari > Chia sẻ > "Thêm vào MH chính" > Thêm.
+   2. Mở app từ ICON ngoài màn hình chính (không mở từ Safari).
+   3. Tab "3. Thông báo" > chọn vai trò > "BẬT THÔNG BÁO" > "Cho phép".
+Vai trò:
+   - Giám đốc: nhập PIN. Nhận đơn cần duyệt + nút Duyệt / Từ chối.
+   - QL Bảo vệ / Bảo vệ: nhận đơn mới (chờ duyệt) + kết quả duyệt.
+   - Bộ phận / Người đăng ký: nhập email đã dùng khi đăng ký. Chỉ nhận kết quả duyệt đơn của chính mình.
+Sau khi bật, bấm "Gửi thử" để kiểm tra.
+
+LƯU Ý
+- Danh sách thiết bị nằm ở tab "Thiết bị" trong Google Sheet. Xóa dòng = ngừng gửi cho máy đó.
+- Thiết bị hết hạn tự bị xóa khỏi danh sách.
+- Nút Duyệt / Từ chối ngay trên thông báo chỉ có ở Android. iPhone chạm vào thông báo để mở app rồi duyệt.
+- Nếu không thấy thông báo: kiểm tra điện thoại có cho phép thông báo cho app / Chrome,
+  không bật chế độ Không làm phiền / Tập trung, và (Android) app không bị tiết kiệm pin chặn.
+- Email và Telegram (nếu đã điền token) vẫn gửi song song như trước, có thể giữ làm dự phòng.
