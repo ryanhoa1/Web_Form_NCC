@@ -333,8 +333,8 @@
 
 <script>
   // =========================================================================
-  // DÁN URL WEB APP (TỪ TÀI KHOẢN solutionjeanicgarment@gmail.com) VÀO ĐÂY:
-  const GOOGLE_SCRIPT_URL = "";
+  // ĐÃ GẮN SẴN URL WEB APP & MÃ PIN GIÁM ĐỐC (6868):
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKlQt6L9BBrC12DYzu95QBvum6mV1UHQJEv5F7Oso2dIY_BMnKJAmjaMUoo2aiH_Sf/exec";
   const DIRECTOR_PIN = "6868";
   // =========================================================================
 
@@ -349,6 +349,23 @@
     const saved = localStorage.getItem("saved_" + k);
     if (saved) document.getElementById(k).value = saved;
   });
+
+  function formatDisplayDate(rawDate) {
+    if (!rawDate) return "";
+    const str = String(rawDate);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      const [y, m, d] = str.split("-");
+      return `${d}/${m}/${y}`;
+    }
+    const dObj = new Date(str);
+    if (!isNaN(dObj.getTime())) {
+      const dd = String(dObj.getDate()).padStart(2, "0");
+      const mm = String(dObj.getMonth() + 1).padStart(2, "0");
+      const yyyy = dObj.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+    return str;
+  }
 
   function getUrlParamsAll() {
     const searchParams = new URLSearchParams(window.location.search);
@@ -412,7 +429,7 @@
     const statusEl = document.getElementById("syncStatus");
     if (!GOOGLE_SCRIPT_URL) {
       allRecords = getLocalRecords();
-      statusEl.textContent = "⚠ Chưa dán URL Google Script mới";
+      statusEl.textContent = "⚠ Chưa dán URL Google Script";
       renderDashboard();
       return;
     }
@@ -530,7 +547,7 @@
 - Đơn vị NCC: ${rec.tenncc}
 - Người vào: ${rec.nguoivao} (CCCD: ${rec.cccd})
 - Biển số xe: ${rec.bienso}
-- Thời gian: ${rec.gio} ngày ${rec.ngay}
+- Thời gian: ${rec.gio} ngày ${formatDisplayDate(rec.ngay)}
 - Nội dung: ${rec.noidung}
 👉 Link theo dõi danh sách: ${viewOnlyLink}`;
 
@@ -626,7 +643,7 @@
             <div><b>Người gửi:</b> ${r.nguoigui || "N/A"} (${r.emailgui || ""} • ${r.sdtgui || ""})</div>
             <div><b>Loại:</b> ${r.loai} • <b>BP:</b> ${r.bophan}</div>
             <div><b>Người vào:</b> ${r.nguoivao} (CCCD: ${r.cccd}) • <b>Xe:</b> ${r.bienso}</div>
-            <div><b>Thời gian:</b> ${r.gio} | ${r.ngay}</div>
+            <div><b>Thời gian:</b> ${r.gio} | ${formatDisplayDate(r.ngay)}</div>
             <div><b>Nội dung:</b> ${r.noidung} <i>(Mang theo: ${r.dungcu})</i></div>
           </div>
           ${actionButtons}
@@ -637,10 +654,9 @@
 
   function exportCSV() {
     const headers = ["Ma","NguoiGui","EmailGui","SDTGui","Loai","Ngay","Gio","BoPhan","TenNCC","NguoiVao","CCCD","BienSo","DungCu","NoiDung","TrangThai"];
-    const rows = allRecords.map(r => [r.id, r.nguoigui, r.emailgui, r.sdtgui, r.loai, r.ngay, r.gio, r.bophan, r.tenncc, r.nguoivao, r.cccd, r.bienso, r.dungcu, r.noidung, r.trangthai]
+    const rows = allRecords.map(r => [r.id, r.nguoigui, r.emailgui, r.sdtgui, r.loai, formatDisplayDate(r.ngay), r.gio, r.bophan, r.tenncc, r.nguoivao, r.cccd, r.bienso, r.dungcu, r.noidung, r.trangthai]
       .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-    const csv = "﻿" + [headers.join(","), ...rows].join("
-");
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
