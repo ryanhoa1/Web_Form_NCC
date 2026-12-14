@@ -156,26 +156,42 @@
     .kpi-num { font-size:24px; font-weight: 800; color: var(--primary); }
     .kpi-lbl { font-size:15px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .item-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 13px;
-      margin-bottom: 10px;
       background: #fff;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #a0aec0;
+      border-left: 10px solid #d69e2e;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+      overflow: hidden;
     }
-    .item-card.highlight {
-      border: 2px solid #2f855a;
-      background: #f0fff4;
-    }
+    .item-card.st-ok { border-left-color: #2f855a; }
+    .item-card.st-no { border-left-color: #c53030; }
+    .item-card.highlight { outline: 4px solid #2b6cb0; }
+    .ic-head { padding: 14px 14px 10px; }
+    .ic-ncc { font-size: 21px; font-weight: 800; color: #1b365d; line-height: 1.3; word-break: break-word; }
     .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 12px;
-      font-size:14.5px;
-      font-weight: 700;
+      display: block;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.3px;
     }
-    .badge-wait { background: #fefcbf; color: #744210; }
-    .badge-ok { background: #c6f6d5; color: #22543d; }
-    .badge-no { background: #fed7d7; color: #742a2a; }
+    .badge-wait { background: #fefcbf; color: #744210; border: 2px solid #d69e2e; }
+    .badge-ok { background: #c6f6d5; color: #1c4532; border: 2px solid #2f855a; }
+    .badge-no { background: #fed7d7; color: #742a2a; border: 2px solid #c53030; }
+    .ic-time { background: #ebf4ff; padding: 12px 14px; font-size: 20px; font-weight: 800; color: #1a365d; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .ic-body { padding: 4px 14px 6px; }
+    .ic-row { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+    .ic-row:last-child { border-bottom: none; }
+    .ic-lbl { font-size: 15px; font-weight: 700; color: #4a5568; }
+    .ic-val { font-size: 19px; font-weight: 600; color: #1a202c; line-height: 1.4; margin-top: 2px; word-break: break-word; }
+    .ic-sub { font-size: 15px; color: #4a5568; padding: 10px 14px; background: #f7fafc; border-top: 1px solid #e2e8f0; line-height: 1.5; word-break: break-word; }
+    .ic-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid #e2e8f0; }
+    .ic-actions .btn { margin-top: 0; padding: 16px 8px; font-size: 18px; width: 100%; }
+    .ic-actions .btn-no { background: #fff; color: #c53030; border: 2px solid #c53030; }
     .msg-box {
       background: #f0fff4;
       border: 1px dashed var(--success);
@@ -371,7 +387,7 @@
           <textarea id="noidung" rows="2" placeholder="VD: Bảo trì máy may Xưởng 1 / Nhập 50 cuộn vải..." required></textarea>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn btn-primary">GỬI ĐĂNG KÝ & BÁO GMAIL CHO GIÁM ĐỐC</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary">GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC</button>
       </form>
 
       <div id="resultBox" class="hidden">
@@ -795,7 +811,7 @@
     }
 
     const msg =
-`✅ ĐÃ GỬI ĐĂNG KÝ & BÁO GMAIL CHO GIÁM ĐỐC!
+`✅ ĐÃ GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC!
 - Người gửi: ${rec.nguoigui} (${rec.emailgui} - ${rec.sdtgui})
 - Phân loại: ${rec.loai}
 - Bộ phận: ${rec.bophan}
@@ -809,7 +825,7 @@
     document.getElementById("zaloMsg").textContent = msg;
     document.getElementById("resultBox").classList.remove("hidden");
     btn.disabled = false;
-    btn.textContent = "GỬI ĐĂNG KÝ & BÁO GMAIL CHO GIÁM ĐỐC";
+    btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
     document.getElementById("nccForm").reset();
     document.getElementById("ngay").valueAsDate = new Date();
     document.getElementById("giovao").value = "08:00";
@@ -839,7 +855,7 @@
       const baseUrl = window.location.origin + window.location.pathname;
 
       if (GOOGLE_SCRIPT_URL) {
-        document.getElementById("syncStatus").textContent = "Đang lưu & gửi Gmail cho Bộ phận + Bảo vệ...";
+        document.getElementById("syncStatus").textContent = "Đang lưu & gửi email cho Bộ phận + Bảo vệ...";
         try {
           await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
@@ -853,7 +869,7 @@
               webBase: baseUrl
             })
           });
-          document.getElementById("syncStatus").textContent = "✓ Đã duyệt & gửi Gmail cho Bộ phận + Bảo vệ";
+          document.getElementById("syncStatus").textContent = "✓ Đã duyệt & gửi email cho Bộ phận + Bảo vệ";
         } catch (err) {}
       }
     }
@@ -883,28 +899,34 @@
     }
 
     container.innerHTML = filtered.map(r => {
-      const badgeCls = r.trangthai === "Đã duyệt" ? "badge-ok" : (r.trangthai === "Không duyệt" ? "badge-no" : "badge-wait");
+      const isOk = r.trangthai === "Đã duyệt", isNo = r.trangthai === "Không duyệt";
+      const badgeCls = isOk ? "badge-ok" : (isNo ? "badge-no" : "badge-wait");
+      const badgeTxt = isOk ? "✔ ĐÃ DUYỆT" : (isNo ? "✖ KHÔNG DUYỆT" : "⏳ CHỜ GIÁM ĐỐC DUYỆT");
+      const stCls = isOk ? "st-ok" : (isNo ? "st-no" : "");
       const hlCls = (r.id === highlightRecordId) ? "highlight" : "";
       const actionButtons = isDirectorUnlocked ? `
-        <div style="display:flex; gap:8px; margin-top:10px; padding-top:8px; border-top:1px dashed #e2e8f0;">
-          <button class="btn btn-success btn-sm" onclick="updateStatus('${esc(r.id)}', 'Đã duyệt')">✓ Giám đốc Duyệt</button>
-          <button class="btn btn-outline btn-sm" style="color:#c53030;" onclick="updateStatus('${esc(r.id)}', 'Không duyệt')">✕ Từ chối</button>
+        <div class="ic-actions">
+          <button class="btn btn-success" onclick="updateStatus('${esc(r.id)}', 'Đã duyệt')">✔ DUYỆT</button>
+          <button class="btn btn-no" onclick="updateStatus('${esc(r.id)}', 'Không duyệt')">✖ TỪ CHỐI</button>
         </div>
       ` : ``;
+      const row = (l, v) => `<div class="ic-row"><div class="ic-lbl">${l}</div><div class="ic-val">${v}</div></div>`;
 
       return `
-        <div class="item-card ${hlCls}">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="color:#1b365d; font-size:16.5px;">${esc(r.tenncc)}</strong>
-            <span class="badge ${badgeCls}">${esc(r.trangthai)}</span>
+        <div class="item-card ${stCls} ${hlCls}">
+          <div class="ic-head">
+            <div class="ic-ncc">${esc(r.tenncc)}</div>
+            <div class="badge ${badgeCls}">${badgeTxt}</div>
           </div>
-          <div style="font-size:16px; color:#2d3748; line-height:1.5;">
-            <div><b>Người gửi:</b> ${esc(r.nguoigui || "N/A")} (${esc(r.emailgui || "")} • ${esc(r.sdtgui || "")})</div>
-            <div><b>Loại:</b> ${esc(r.loai)} • <b>BP:</b> ${esc(r.bophan)}</div>
-            <div><b>Người vào:</b> ${esc(r.nguoivao)} (CCCD: ${esc(r.cccd)}) • <b>Xe:</b> ${esc(r.bienso)}</div>
-            <div><b>Thời gian:</b> ${esc(r.gio)} | ${esc(formatDisplayDate(r.ngay))}</div>
-            <div><b>Nội dung:</b> ${esc(r.noidung)} <i>(Mang theo: ${esc(r.dungcu)})</i></div>
+          <div class="ic-time">🕗 ${esc(r.gio)} &nbsp;•&nbsp; 📅 ${esc(formatDisplayDate(r.ngay))}</div>
+          <div class="ic-body">
+            ${row("👤 Người vào / Tài xế", esc(r.nguoivao) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(CCCD: " + esc(r.cccd) + ")</span>")}
+            ${row("🚗 Phương tiện", esc(r.bienso))}
+            ${row("📋 Nội dung công việc", esc(r.noidung) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(Mang theo: " + esc(r.dungcu) + ")</span>")}
+            ${row("🏢 Bộ phận đón tiếp", esc(r.bophan))}
+            ${row("🏷️ Phân loại", esc(r.loai))}
           </div>
+          <div class="ic-sub"><b>Người đăng ký:</b> ${esc(r.nguoigui || "N/A")}<br/>${esc(r.emailgui || "")} ${r.sdtgui ? "• " + esc(r.sdtgui) : ""}</div>
           ${actionButtons}
         </div>
       `;
