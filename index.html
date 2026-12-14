@@ -273,7 +273,6 @@
 
   <!-- TAB 2: DASHBOARD TỔNG HỢP & PHÂN QUYỀN -->
   <div id="tab-dash" class="hidden">
-    <!-- Thanh trạng thái phân quyền -->
     <div id="roleBanner" class="role-banner role-view">
       <span id="roleText">👁️ <b>Chế độ Chỉ Xem</b> (QL Bảo vệ / Bảo vệ cổng)</span>
       <button id="roleBtn" class="btn btn-primary btn-sm" onclick="toggleDirectorMode()">🔑 Giám đốc mở khóa duyệt</button>
@@ -321,12 +320,12 @@
 
 <script>
   // =========================================================================
-  // ĐÃ GẮN SẴN URL GOOGLE APPS SCRIPT & MÃ PIN GIÁM ĐỐC
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKlQt6L9BBrC12DYzu95QBvum6mV1UHQJEv5F7Oso2dIY_BMnKJAmjaMUoo2aiH_Sf/exec";
+  // DÁN URL WEB APP MỚI (TỪ TÀI KHOẢN solutionjeanicgarment@gmail.com) VÀO ĐÂY:
+  const GOOGLE_SCRIPT_URL = "";
   const DIRECTOR_PIN = "6868";
   // =========================================================================
 
-  const STORAGE_KEY = "ncc_gate_records_jeanic_v1";
+  const STORAGE_KEY = "ncc_gate_records_jeanic_v2";
   let allRecords = [];
   let isDirectorUnlocked = sessionStorage.getItem("director_unlocked") === "true";
 
@@ -388,7 +387,7 @@
     const statusEl = document.getElementById("syncStatus");
     if (!GOOGLE_SCRIPT_URL) {
       allRecords = getLocalRecords();
-      statusEl.textContent = "Chế độ Offline (Chưa dán URL Google Script)";
+      statusEl.textContent = "⚠ Chưa dán URL Google Script mới";
       renderDashboard();
       return;
     }
@@ -604,7 +603,8 @@
     const headers = ["Ma","NguoiGui","EmailGui","SDTGui","Loai","Ngay","Gio","BoPhan","TenNCC","NguoiVao","CCCD","BienSo","DungCu","NoiDung","TrangThai"];
     const rows = allRecords.map(r => [r.id, r.nguoigui, r.emailgui, r.sdtgui, r.loai, r.ngay, r.gio, r.bophan, r.tenncc, r.nguoivao, r.cccd, r.bienso, r.dungcu, r.noidung, r.trangthai]
       .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+    const csv = "﻿" + [headers.join(","), ...rows].join("
+");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
