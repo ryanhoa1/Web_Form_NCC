@@ -38,11 +38,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
+    .topbar { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
     header img {
       width: 38px;
       height: 38px;
@@ -51,22 +48,19 @@
       flex-shrink: 0;
     }
     .header-text { text-align: left; }
-    header h1 { margin: 0; font-size: 16.5px; letter-spacing: 0.3px; }
-    header p { margin: 2px 0 0; font-size: 11.5px; opacity: 0.88; }
+    header h1 { margin: 0; font-size:18.5px; letter-spacing: 0.3px; }
+    header p { margin: 2px 0 0; font-size:14.5px; opacity: 0.88; }
     .tabs {
       display: flex;
       background: #fff;
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 62px;
-      z-index: 9;
     }
     .tab-btn {
       flex: 1;
       padding: 12px 8px;
       border: none;
       background: none;
-      font-size: 14px;
+      font-size:16px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -88,7 +82,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
+      font-size:16px;
       color: #1a365d;
     }
     .install-left {
@@ -110,14 +104,14 @@
       margin-bottom: 16px;
     }
     .form-group { margin-bottom: 13px; }
-    label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    label { display: block; font-size:15.5px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
     label span.req { color: var(--danger); }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 15px;
+      font-size:17px;
       background: #fff;
     }
     input:focus, select:focus, textarea:focus {
@@ -136,7 +130,7 @@
       padding: 13px;
       border: none;
       border-radius: 8px;
-      font-size: 15px;
+      font-size:17px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
@@ -145,7 +139,7 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-outline { background: #edf2f7; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 8px 12px; font-size: 13px; width: auto; margin-top: 0; white-space: nowrap; }
+    .btn-sm { padding: 8px 12px; font-size:16px; width: auto; margin-top: 0; white-space: nowrap; }
     .hidden { display: none !important; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .kpi-box {
@@ -159,8 +153,8 @@
     .kpi-box.warn { border-left-color: var(--warning); }
     .kpi-box.ok { border-left-color: var(--success); }
     .kpi-box.dang { border-left-color: var(--danger); }
-    .kpi-num { font-size: 22px; font-weight: 800; color: var(--primary); }
-    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .kpi-num { font-size:24px; font-weight: 800; color: var(--primary); }
+    .kpi-lbl { font-size:15px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .item-card {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -176,7 +170,7 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: 12px;
-      font-size: 11.5px;
+      font-size:14.5px;
       font-weight: 700;
     }
     .badge-wait { background: #fefcbf; color: #744210; }
@@ -187,14 +181,14 @@
       border: 1px dashed var(--success);
       padding: 12px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size:15.5px;
       white-space: pre-line;
       margin-top: 10px;
     }
     .status-bar {
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size:16px;
       margin-bottom: 12px;
       background: #ebf8ff;
       color: #2c5282;
@@ -206,7 +200,7 @@
     .role-banner {
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size:16px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
@@ -223,8 +217,18 @@
       color: #22543d;
       border: 1px solid #9ae6b4;
     }
-    @media (max-width: 480px) { .tab-btn { font-size: 12.5px; padding: 12px 3px; } }
-    .push-msg { font-size: 13px; padding: 9px 11px; border-radius: 8px; margin-top: 10px; line-height: 1.5; }
+    @media (max-width: 480px) { .tab-btn { font-size:14.5px; padding: 12px 3px; line-height:1.25; } }
+    .gear-btn {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+    }
+    .gear-btn:active { background: #edf2f7; }
+    .set-sec { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; }
+    .set-sec h4 { margin: 0 0 8px; font-size: 17px; color: var(--primary); }
+    .remember-row { display:flex; align-items:center; gap:8px; margin:8px 0 0; font-size:15.5px; }
+    .remember-row input { width: 20px; height: 20px; }
+    .push-msg { font-size:16px; padding: 9px 11px; border-radius: 8px; margin-top: 10px; line-height: 1.5; }
     .push-msg.ok { background: #f0fff4; border: 1px solid #9ae6b4; color: #22543d; }
     .push-msg.err { background: #fff5f5; border: 1px solid #feb2b2; color: #742a2a; }
     .push-msg.info { background: #ebf8ff; border: 1px solid #90cdf4; color: #2c5282; }
@@ -232,7 +236,7 @@
     #appToast {
       position: fixed; left: 12px; right: 12px; top: 12px; z-index: 80;
       background: #1b365d; color: #fff; padding: 12px 14px; border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.3); font-size: 14px; line-height: 1.45;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3); font-size:16px; line-height: 1.45;
     }
     .modal-backdrop {
       position: fixed;
@@ -256,6 +260,7 @@
 </head>
 <body>
 
+<div class="topbar">
 <header>
   <img src="./icon-192.png" alt="Jeanic Gate Icon" />
   <div class="header-text">
@@ -269,6 +274,7 @@
   <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
   <button id="btnTabNotify" class="tab-btn" onclick="switchTab('notify')">3. 🔔 Thông báo</button>
 </div>
+</div>
 
 <div class="container">
   <!-- BANNER TẠO APP SHORTCUT TRÊN ĐIỆN THOẠI -->
@@ -277,7 +283,7 @@
       <img src="./icon-192.png" alt="App Icon" />
       <div>
         <b>Cài App "Cổng Jeanic"</b><br/>
-        <span style="font-size:12px;color:#2c5282;">Tạo icon ngoài màn hình chính xem 1 chạm</span>
+        <span style="font-size:15px;color:#2c5282;">Tạo icon ngoài màn hình chính xem 1 chạm</span>
       </div>
     </div>
     <button id="installBtn" class="btn btn-primary btn-sm" onclick="handleInstallClick()">+ Cài App</button>
@@ -379,7 +385,7 @@
   <div id="tab-dash" class="hidden">
     <div id="roleBanner" class="role-banner role-view">
       <span id="roleText">👁️ <b>Chế độ Chỉ Xem</b> (QL Bảo vệ / Bảo vệ cổng)</span>
-      <button id="roleBtn" class="btn btn-primary btn-sm" onclick="toggleDirectorMode()">🔑 Giám đốc duyệt</button>
+      <button id="gearBtn" class="gear-btn" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
     </div>
 
     <div class="status-bar">
@@ -407,14 +413,13 @@
     </div>
 
     <div class="card" style="padding: 12px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <select id="filterStatus" style="width:auto; flex:1;" onchange="renderDashboard()">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <select id="filterStatus" style="width:100%;" onchange="renderDashboard()">
           <option value="ALL">Tất cả trạng thái</option>
           <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
           <option value="Đã duyệt">Đã duyệt</option>
           <option value="Không duyệt">Không duyệt</option>
         </select>
-        <button class="btn btn-outline btn-sm" onclick="exportCSV()">Xuất Excel (CSV)</button>
       </div>
     </div>
 
@@ -423,11 +428,11 @@
   <!-- TAB 3: CÀI ĐẶT THÔNG BÁO ĐẨY (WEB PUSH) -->
   <div id="tab-notify" class="hidden">
     <div class="card">
-      <h3 style="margin:0 0 4px;color:#1b365d;font-size:16px;">🔔 Thông báo trên điện thoại</h3>
-      <p style="margin:0 0 12px;font-size:13px;color:#4a5568;line-height:1.5;">
+      <h3 style="margin:0 0 4px;color:#1b365d;font-size:18px;">🔔 Thông báo trên điện thoại</h3>
+      <p style="margin:0 0 12px;font-size:16px;color:#4a5568;line-height:1.5;">
         Bật để điện thoại này tự nhận thông báo khi có yêu cầu mới hoặc có kết quả duyệt, không cần mở email.
       </p>
-      <div style="font-size:14px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
+      <div style="font-size:16px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
 
       <div id="iosHint" class="push-msg info hidden">
         <b>iPhone:</b> cần iOS 16.4 trở lên và phải <b>thêm app vào Màn hình chính</b> rồi mở app từ icon đó mới bật được thông báo.
@@ -461,14 +466,44 @@
   </div>
 </div>
 
+<!-- MODAL CÀI ĐẶT (BÁNH RĂNG) -->
+<div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
+  <div class="modal-box" style="max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;color:#1b365d;font-size:20px;">⚙️ Cài đặt</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeSettings()">✕ Đóng</button>
+    </div>
+
+    <div class="set-sec">
+      <h4>🔑 Quyền Giám đốc (Cô bé)</h4>
+      <div id="setDirOn" class="hidden">
+        <div class="push-msg ok" style="margin-top:0;">✅ Đã đăng nhập quyền Giám đốc trên máy này. Sẽ không hỏi lại mật khẩu.</div>
+        <button class="btn btn-outline" onclick="lockDirector()">🔒 Đăng xuất / Khóa lại</button>
+      </div>
+      <div id="setDirOff">
+        <label for="dirPinInput">Mã PIN Giám đốc</label>
+        <input type="password" id="dirPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mã PIN" onkeydown="if(event.key==='Enter')unlockDirector()" />
+        <label class="remember-row"><input type="checkbox" id="dirRemember" checked /> Ghi nhớ trên máy này (không hỏi lại)</label>
+        <div id="dirPinErr" class="push-msg err hidden">❌ Sai Mã PIN!</div>
+        <button class="btn btn-primary" onclick="unlockDirector()">Đăng nhập Giám đốc</button>
+      </div>
+    </div>
+
+    <div class="set-sec">
+      <h4>📊 Dữ liệu</h4>
+      <button class="btn btn-success" style="margin-top:0;" onclick="exportCSV()">⬇️ Xuất Excel (CSV)</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL HƯỚNG DẪN CÀI APP SHORTCUT CHO IPHONE / ANDROID -->
 <div id="installModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInstallModal()">
   <div class="modal-box">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
       <img src="./icon-192.png" style="width:44px;height:44px;border-radius:10px;" alt="Icon" />
-      <h3 style="margin:0;color:#1b365d;font-size:16.5px;">Cài App "Cổng Jeanic" ra màn hình chính</h3>
+      <h3 style="margin:0;color:#1b365d;font-size:18.5px;">Cài App "Cổng Jeanic" ra màn hình chính</h3>
     </div>
-    <div style="font-size:13.5px;line-height:1.6;color:#2d3748;">
+    <div style="font-size:15.5px;line-height:1.6;color:#2d3748;">
       <p style="margin:0 0 8px;"><b>1. Trên iPhone (Safari):</b></p>
       <ul style="margin:0 0 12px;padding-left:18px;">
         <li>Bấm biểu tượng <b>Chia sẻ (Share)</b> <span style="border:1px solid #cbd5e0;padding:1px 5px;border-radius:4px;">⬆️</span> ở thanh dưới cùng.</li>
@@ -480,7 +515,7 @@
         <li>Bấm dấu <b>3 chấm (⋮)</b> ở góc trên bên phải trình duyệt.</li>
         <li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li>
       </ul>
-      <p style="margin:0;padding:8px;background:#ebf8ff;border-radius:6px;font-size:12.5px;color:#2b6cb0;">
+      <p style="margin:0;padding:8px;background:#ebf8ff;border-radius:6px;font-size:15.5px;color:#2b6cb0;">
         💡 <b>Mẹo:</b> Mở sẵn tab <b>"2. Danh Sách & Duyệt"</b> trước khi bấm <i>Thêm vào màn hình chính</i> để mỗi lần chạm icon là vào thẳng bảng theo dõi!
       </p>
     </div>
@@ -533,7 +568,19 @@
   const STORAGE_KEY = "ncc_gate_records_jeanic_v3";
   let allRecords = [];
   let highlightRecordId = "";
-  let isDirectorUnlocked = sessionStorage.getItem("director_unlocked") === "true";
+  // Đăng nhập Giám đốc được nhớ lâu dài trên máy (localStorage) cho tới khi bấm "Khóa lại"
+  function readDirectorFlag() {
+    try { return localStorage.getItem("director_unlocked") === "true" || sessionStorage.getItem("director_unlocked") === "true"; }
+    catch (e) { return false; }
+  }
+  function writeDirectorFlag(on, remember) {
+    try {
+      localStorage.removeItem("director_unlocked");
+      sessionStorage.removeItem("director_unlocked");
+      if (on) (remember === false ? sessionStorage : localStorage).setItem("director_unlocked", "true");
+    } catch (e) {}
+  }
+  let isDirectorUnlocked = readDirectorFlag();
 
   document.getElementById("ngay").valueAsDate = new Date();
 
@@ -573,39 +620,48 @@
   function updateRoleUI() {
     const banner = document.getElementById("roleBanner");
     const roleText = document.getElementById("roleText");
-    const roleBtn = document.getElementById("roleBtn");
-
     if (isDirectorUnlocked) {
       banner.className = "role-banner role-director";
-      roleText.innerHTML = "✅ <b>Quyền Giám đốc (Cô bé):</b> Đã mở khóa phê duyệt";
-      roleBtn.textContent = "🔒 Khóa lại";
-      roleBtn.className = "btn btn-outline btn-sm";
+      roleText.innerHTML = "✅ <b>Quyền Giám đốc (Cô bé)</b><br/>Đã mở khóa phê duyệt";
     } else {
       banner.className = "role-banner role-view";
-      roleText.innerHTML = "👁️ <b>Chế độ Chỉ Xem</b> (QL Bảo vệ & Bảo vệ cổng)";
-      roleBtn.textContent = "🔑 Giám đốc duyệt";
-      roleBtn.className = "btn btn-primary btn-sm";
+      roleText.innerHTML = "👁️ <b>Chế độ Chỉ Xem</b><br/>(QL Bảo vệ & Bảo vệ cổng)";
+    }
+    document.getElementById("setDirOn").classList.toggle("hidden", !isDirectorUnlocked);
+    document.getElementById("setDirOff").classList.toggle("hidden", isDirectorUnlocked);
+  }
+
+  function openSettings() {
+    updateRoleUI();
+    document.getElementById("dirPinInput").value = "";
+    document.getElementById("dirPinErr").classList.add("hidden");
+    document.getElementById("settingsModal").classList.remove("hidden");
+  }
+  function closeSettings() {
+    document.getElementById("settingsModal").classList.add("hidden");
+  }
+
+  function unlockDirector() {
+    const input = document.getElementById("dirPinInput");
+    if (input.value.trim() === DIRECTOR_PIN) {
+      isDirectorUnlocked = true;
+      writeDirectorFlag(true, document.getElementById("dirRemember").checked);
+      input.value = "";
+      updateRoleUI();
+      renderDashboard();
+      closeSettings();
+    } else {
+      document.getElementById("dirPinErr").classList.remove("hidden");
+      input.select();
     }
   }
 
-  function toggleDirectorMode() {
-    if (isDirectorUnlocked) {
-      isDirectorUnlocked = false;
-      sessionStorage.removeItem("director_unlocked");
-      updateRoleUI();
-      renderDashboard();
-      return;
-    }
-    const pin = prompt("Nhập Mã PIN dành riêng cho Giám đốc (Cô bé) để mở quyền phê duyệt:");
-    if (pin === null) return;
-    if (pin.trim() === DIRECTOR_PIN) {
-      isDirectorUnlocked = true;
-      sessionStorage.setItem("director_unlocked", "true");
-      updateRoleUI();
-      renderDashboard();
-    } else {
-      alert("❌ Sai Mã PIN! Chỉ Giám đốc (Cô bé) mới có quyền phê duyệt.");
-    }
+  function lockDirector() {
+    isDirectorUnlocked = false;
+    writeDirectorFlag(false);
+    updateRoleUI();
+    renderDashboard();
+    closeSettings();
   }
 
   function getLocalRecords() {
@@ -664,7 +720,7 @@
 
     if (p.pin && p.pin.trim() === DIRECTOR_PIN) {
       isDirectorUnlocked = true;
-      sessionStorage.setItem("director_unlocked", "true");
+      writeDirectorFlag(true, true);
       if (window.history && window.history.replaceState) {
         const cleanUrl = window.location.origin + window.location.pathname + "#dash";
         window.history.replaceState({}, document.title, cleanUrl);
@@ -803,6 +859,10 @@
     }
   }
 
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
   function renderDashboard() {
     document.getElementById("kpiTotal").textContent = allRecords.length;
     document.getElementById("kpiWait").textContent = allRecords.filter(x => x.trangthai === "Chờ duyệt").length;
@@ -827,23 +887,23 @@
       const hlCls = (r.id === highlightRecordId) ? "highlight" : "";
       const actionButtons = isDirectorUnlocked ? `
         <div style="display:flex; gap:8px; margin-top:10px; padding-top:8px; border-top:1px dashed #e2e8f0;">
-          <button class="btn btn-success btn-sm" onclick="updateStatus('${r.id}', 'Đã duyệt')">✓ Giám đốc Duyệt</button>
-          <button class="btn btn-outline btn-sm" style="color:#c53030;" onclick="updateStatus('${r.id}', 'Không duyệt')">✕ Từ chối</button>
+          <button class="btn btn-success btn-sm" onclick="updateStatus('${esc(r.id)}', 'Đã duyệt')">✓ Giám đốc Duyệt</button>
+          <button class="btn btn-outline btn-sm" style="color:#c53030;" onclick="updateStatus('${esc(r.id)}', 'Không duyệt')">✕ Từ chối</button>
         </div>
       ` : ``;
 
       return `
         <div class="item-card ${hlCls}">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="color:#1b365d; font-size:14.5px;">${r.tenncc}</strong>
-            <span class="badge ${badgeCls}">${r.trangthai}</span>
+            <strong style="color:#1b365d; font-size:16.5px;">${esc(r.tenncc)}</strong>
+            <span class="badge ${badgeCls}">${esc(r.trangthai)}</span>
           </div>
-          <div style="font-size:13px; color:#2d3748; line-height:1.5;">
-            <div><b>Người gửi:</b> ${r.nguoigui || "N/A"} (${r.emailgui || ""} • ${r.sdtgui || ""})</div>
-            <div><b>Loại:</b> ${r.loai} • <b>BP:</b> ${r.bophan}</div>
-            <div><b>Người vào:</b> ${r.nguoivao} (CCCD: ${r.cccd}) • <b>Xe:</b> ${r.bienso}</div>
-            <div><b>Thời gian:</b> ${r.gio} | ${formatDisplayDate(r.ngay)}</div>
-            <div><b>Nội dung:</b> ${r.noidung} <i>(Mang theo: ${r.dungcu})</i></div>
+          <div style="font-size:16px; color:#2d3748; line-height:1.5;">
+            <div><b>Người gửi:</b> ${esc(r.nguoigui || "N/A")} (${esc(r.emailgui || "")} • ${esc(r.sdtgui || "")})</div>
+            <div><b>Loại:</b> ${esc(r.loai)} • <b>BP:</b> ${esc(r.bophan)}</div>
+            <div><b>Người vào:</b> ${esc(r.nguoivao)} (CCCD: ${esc(r.cccd)}) • <b>Xe:</b> ${esc(r.bienso)}</div>
+            <div><b>Thời gian:</b> ${esc(r.gio)} | ${esc(formatDisplayDate(r.ngay))}</div>
+            <div><b>Nội dung:</b> ${esc(r.noidung)} <i>(Mang theo: ${esc(r.dungcu)})</i></div>
           </div>
           ${actionButtons}
         </div>
@@ -936,7 +996,7 @@
 
   function onPushRoleChange() {
     const role = document.getElementById("pushRole").value;
-    document.getElementById("pushPinBox").classList.toggle("hidden", role !== "giamdoc");
+    document.getElementById("pushPinBox").classList.toggle("hidden", role !== "giamdoc" || isDirectorUnlocked);
     document.getElementById("pushEmailBox").classList.toggle("hidden", role !== "nguoigui");
   }
 
@@ -965,6 +1025,7 @@
     const savedEmail = localStorage.getItem("saved_emailgui");
     if (savedEmail && !document.getElementById("pushEmail").value) document.getElementById("pushEmail").value = savedEmail;
     if (role && token) document.getElementById("pushRole").value = role;
+    else if (isDirectorUnlocked) document.getElementById("pushRole").value = "giamdoc";
     onPushRoleChange();
   }
 
@@ -984,7 +1045,7 @@
       return;
     }
     const role = document.getElementById("pushRole").value;
-    const pin = document.getElementById("pushPin").value.trim();
+    const pin = (role === "giamdoc" && isDirectorUnlocked) ? DIRECTOR_PIN : document.getElementById("pushPin").value.trim();
     const email = document.getElementById("pushEmail").value.trim();
     if (role === "giamdoc" && !pin) { setPushMsg("Vui lòng nhập mã PIN Giám đốc.", "err"); return; }
     if (role === "nguoigui" && email.indexOf("@") < 1) { setPushMsg("Vui lòng nhập email đã dùng khi đăng ký.", "err"); return; }
@@ -1080,6 +1141,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = "Tong_Hop_NCC_Ra_Vao_Cong.csv";
     a.click();
+    closeSettings();
   }
 </script>
 </body>
