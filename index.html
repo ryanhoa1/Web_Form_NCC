@@ -80,6 +80,11 @@
       box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) {
+      .row-3 { grid-template-columns: 1fr 1fr; }
+      .row-3 > .form-group:first-child { grid-column: 1 / -1; }
+    }
     .btn {
       width: 100%;
       padding: 13px;
@@ -95,7 +100,7 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-outline { background: #edf2f7; color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 8px 12px; font-size: 13px; width: auto; margin-top: 0; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .kpi-box {
       background: #fff;
@@ -116,6 +121,10 @@
       padding: 13px;
       margin-bottom: 10px;
       background: #fff;
+    }
+    .item-card.highlight {
+      border: 2px solid #2f855a;
+      background: #f0fff4;
     }
     .badge {
       display: inline-block;
@@ -178,8 +187,8 @@
 </header>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('form')">1. Nhập Đăng Ký</button>
-  <button class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
+  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">1. Nhập Đăng Ký</button>
+  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
 </div>
 
 <div class="container">
@@ -213,14 +222,18 @@
           </select>
         </div>
 
-        <div class="row-2">
+        <div class="row-3">
           <div class="form-group">
             <label>Ngày thực hiện <span class="req">*</span></label>
             <input type="date" id="ngay" required />
           </div>
           <div class="form-group">
-            <label>Khung giờ (Vào - Ra) <span class="req">*</span></label>
-            <input type="text" id="gio" placeholder="VD: 08:00 - 11:30" required />
+            <label>Giờ vào <span class="req">*</span></label>
+            <input type="time" id="giovao" value="08:00" required />
+          </div>
+          <div class="form-group">
+            <label>Giờ ra <span class="req">*</span></label>
+            <input type="time" id="giora" value="11:30" required />
           </div>
         </div>
 
@@ -320,13 +333,14 @@
 
 <script>
   // =========================================================================
-  // DÁN URL WEB APP MỚI (TỪ TÀI KHOẢN solutionjeanicgarment@gmail.com) VÀO ĐÂY:
+  // DÁN URL WEB APP (TỪ TÀI KHOẢN solutionjeanicgarment@gmail.com) VÀO ĐÂY:
   const GOOGLE_SCRIPT_URL = "";
   const DIRECTOR_PIN = "6868";
   // =========================================================================
 
-  const STORAGE_KEY = "ncc_gate_records_jeanic_v2";
+  const STORAGE_KEY = "ncc_gate_records_jeanic_v3";
   let allRecords = [];
+  let highlightRecordId = "";
   let isDirectorUnlocked = sessionStorage.getItem("director_unlocked") === "true";
 
   document.getElementById("ngay").valueAsDate = new Date();
@@ -335,6 +349,17 @@
     const saved = localStorage.getItem("saved_" + k);
     if (saved) document.getElementById(k).value = saved;
   });
+
+  function getUrlParamsAll() {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashRaw = window.location.hash ? window.location.hash.replace(/^#/, "") : "";
+    const hashParams = new URLSearchParams(hashRaw.includes("=") ? hashRaw : "");
+    return {
+      view: searchParams.get("view") || hashParams.get("view") || (hashRaw.indexOf("dash") === 0 ? "dash" : ""),
+      pin: searchParams.get("pin") || hashParams.get("pin") || "",
+      id: searchParams.get("id") || hashParams.get("id") || ""
+    };
+  }
 
   function updateRoleUI() {
     const banner = document.getElementById("roleBanner");
@@ -408,32 +433,9 @@
     renderDashboard();
   }
 
-  (function initApp() {
-    const params = new URLSearchParams(window.location.search);
-    const urlPin = params.get("pin");
-
-    if (urlPin && urlPin.trim() === DIRECTOR_PIN) {
-      isDirectorUnlocked = true;
-      sessionStorage.setItem("director_unlocked", "true");
-      if (window.history && window.history.replaceState) {
-        const cleanUrl = window.location.origin + window.location.pathname + "?view=dash";
-        window.history.replaceState({}, document.title, cleanUrl);
-      }
-    }
-
-    updateRoleUI();
-
-    if (params.get("view") === "dash" || urlPin) {
-      switchTab("dash");
-    } else {
-      allRecords = getLocalRecords();
-    }
-  })();
-
   function switchTab(tab) {
-    document.querySelectorAll(".tab-btn").forEach((b, i) => {
-      b.classList.toggle("active", (tab === "form" && i === 0) || (tab === "dash" && i === 1));
-    });
+    document.getElementById("btnTabForm").classList.toggle("active", tab === "form");
+    document.getElementById("btnTabDash").classList.toggle("active", tab === "dash");
     document.getElementById("tab-form").classList.toggle("hidden", tab !== "form");
     document.getElementById("tab-dash").classList.toggle("hidden", tab !== "dash");
     if (tab === "dash") {
@@ -441,6 +443,31 @@
       loadFromServer();
     }
   }
+
+  function handleRouting() {
+    const p = getUrlParamsAll();
+    if (p.id) highlightRecordId = p.id;
+
+    if (p.pin && p.pin.trim() === DIRECTOR_PIN) {
+      isDirectorUnlocked = true;
+      sessionStorage.setItem("director_unlocked", "true");
+      if (window.history && window.history.replaceState) {
+        const cleanUrl = window.location.origin + window.location.pathname + "#dash";
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
+    }
+
+    updateRoleUI();
+
+    if (p.view === "dash" || p.pin || p.id) {
+      switchTab("dash");
+    } else {
+      allRecords = getLocalRecords();
+    }
+  }
+
+  window.addEventListener("hashchange", handleRouting);
+  handleRouting();
 
   document.getElementById("nccForm").addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -451,13 +478,16 @@
     const nguoiguiVal = document.getElementById("nguoigui").value.trim();
     const emailguiVal = document.getElementById("emailgui").value.trim();
     const sdtguiVal = document.getElementById("sdtgui").value.trim();
+    const giovaoVal = document.getElementById("giovao").value;
+    const gioraVal = document.getElementById("giora").value;
+    const khungGioStr = `${giovaoVal} - ${gioraVal}`;
 
     localStorage.setItem("saved_nguoigui", nguoiguiVal);
     localStorage.setItem("saved_emailgui", emailguiVal);
     localStorage.setItem("saved_sdtgui", sdtguiVal);
 
     const baseUrl = window.location.origin + window.location.pathname;
-    const viewOnlyLink = `${baseUrl}?view=dash`;
+    const viewOnlyLink = `${baseUrl}#dash`;
 
     const rec = {
       id: "NCC-" + Date.now().toString().slice(-6),
@@ -466,7 +496,7 @@
       sdtgui: sdtguiVal || "Không ghi",
       loai: document.getElementById("loai").value,
       ngay: document.getElementById("ngay").value,
-      gio: document.getElementById("gio").value,
+      gio: khungGioStr,
       bophan: document.getElementById("bophan").value,
       tenncc: document.getElementById("tenncc").value,
       nguoivao: document.getElementById("nguoivao").value,
@@ -475,7 +505,7 @@
       dungcu: document.getElementById("dungcu").value || "Không",
       noidung: document.getElementById("noidung").value,
       trangthai: "Chờ duyệt",
-      webUrl: viewOnlyLink
+      webBase: baseUrl
     };
 
     allRecords.unshift(rec);
@@ -510,6 +540,8 @@
     btn.textContent = "GỬI ĐĂNG KÝ & BÁO GMAIL CHO GIÁM ĐỐC";
     document.getElementById("nccForm").reset();
     document.getElementById("ngay").valueAsDate = new Date();
+    document.getElementById("giovao").value = "08:00";
+    document.getElementById("giora").value = "11:30";
     document.getElementById("nguoigui").value = nguoiguiVal;
     document.getElementById("emailgui").value = emailguiVal;
     document.getElementById("sdtgui").value = sdtguiVal;
@@ -533,7 +565,6 @@
       renderDashboard();
 
       const baseUrl = window.location.origin + window.location.pathname;
-      const viewOnlyLink = `${baseUrl}?view=dash`;
 
       if (GOOGLE_SCRIPT_URL) {
         document.getElementById("syncStatus").textContent = "Đang lưu & gửi Gmail cho Bộ phận + Bảo vệ...";
@@ -547,7 +578,7 @@
               id: id,
               trangthai: newStatus,
               pin: DIRECTOR_PIN,
-              webUrl: viewOnlyLink
+              webBase: baseUrl
             })
           });
           document.getElementById("syncStatus").textContent = "✓ Đã duyệt & gửi Gmail cho Bộ phận + Bảo vệ";
@@ -563,7 +594,11 @@
     document.getElementById("kpiUrgent").textContent = allRecords.filter(x => x.loai === "Khẩn cấp / Đột xuất").length;
 
     const filter = document.getElementById("filterStatus").value;
-    const filtered = filter === "ALL" ? allRecords : allRecords.filter(x => x.trangthai === filter);
+    let filtered = filter === "ALL" ? [...allRecords] : allRecords.filter(x => x.trangthai === filter);
+
+    if (highlightRecordId) {
+      filtered.sort((a, b) => (a.id === highlightRecordId ? -1 : b.id === highlightRecordId ? 1 : 0));
+    }
 
     const container = document.getElementById("recordList");
     if (!filtered.length) {
@@ -573,6 +608,7 @@
 
     container.innerHTML = filtered.map(r => {
       const badgeCls = r.trangthai === "Đã duyệt" ? "badge-ok" : (r.trangthai === "Không duyệt" ? "badge-no" : "badge-wait");
+      const hlCls = (r.id === highlightRecordId) ? "highlight" : "";
       const actionButtons = isDirectorUnlocked ? `
         <div style="display:flex; gap:8px; margin-top:10px; padding-top:8px; border-top:1px dashed #e2e8f0;">
           <button class="btn btn-success btn-sm" onclick="updateStatus('${r.id}', 'Đã duyệt')">✓ Giám đốc Duyệt</button>
@@ -581,7 +617,7 @@
       ` : ``;
 
       return `
-        <div class="item-card">
+        <div class="item-card ${hlCls}">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <strong style="color:#1b365d; font-size:14.5px;">${r.tenncc}</strong>
             <span class="badge ${badgeCls}">${r.trangthai}</span>
