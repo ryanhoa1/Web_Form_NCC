@@ -289,6 +289,50 @@
       padding: 18px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
+
+    /* ===== Giao diện form (điện thoại) ===== */
+    header { padding: 10px 14px; gap: 10px; }
+    header img { width: 42px; height: 42px; }
+    header h1 { font-size: 16px; line-height: 1.25; letter-spacing: 0.2px; }
+    header p { font-size: 13.5px; margin-top: 3px; }
+    .head-gear { width: 42px; height: 42px; font-size: 21px; border-radius: 11px; }
+    .container { padding: 0 14px; margin-top: 14px; }
+    .card { border-radius: 16px; box-shadow: 0 2px 10px rgba(27,54,93,0.08); }
+    .fsec { padding: 14px 16px 6px; margin-bottom: 14px; }
+    .fsec-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 18px; font-weight: 800; color: var(--primary);
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid #e6eef8;
+    }
+    .fsec-num {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary); color: #fff; font-size: 16px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .fsec .form-group { margin-bottom: 16px; }
+    .fsec label { font-size: 15.5px; font-weight: 700; color: #2d3748; margin-bottom: 6px; }
+    .fsec input, .fsec select, .fsec textarea {
+      min-height: 52px; padding: 12px 14px; font-size: 17px;
+      border: 1.5px solid #cbd5e0; border-radius: 12px; background: #f8fafc; color: #1a202c;
+      -webkit-appearance: none; appearance: none;
+    }
+    .fsec textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
+    .fsec input::placeholder, .fsec textarea::placeholder { color: #a0aec0; }
+    .fsec input:focus, .fsec select:focus, .fsec textarea:focus { background: #fff; border-color: var(--primary-light); }
+    .fsec select {
+      padding-right: 40px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%231b365d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .fsec input[type="date"], .fsec input[type="time"] { display: block; }
+    .fsec .row-2 { gap: 12px; }
+    .hint { font-size: 14px; color: var(--muted); margin: -6px 0 14px; line-height: 1.4; }
+    .btn-submit {
+      min-height: 60px; font-size: 17px; line-height: 1.3; border-radius: 14px; margin-top: 4px;
+      background: linear-gradient(135deg, #1b365d 0%, #2b6cb0 100%);
+      box-shadow: 0 6px 16px rgba(27,54,93,0.30);
+    }
+    .btn-submit:active { transform: translateY(1px); }
   </style>
 </head>
 <body>
@@ -312,93 +356,96 @@
 <div class="container">
   <!-- TAB 1: FORM NHẬP LIỆU -->
   <div id="tab-form">
-    <div class="card">
-      <form id="nccForm">
-        <div class="row-2">
-          <div class="form-group">
-            <label>Người gửi đăng ký <span class="req">*</span></label>
-            <input type="text" id="nguoigui" placeholder="VD: Lan - Hành chính" required />
-          </div>
-          <div class="form-group">
-            <label>Email người gửi (nhận kết quả duyệt) <span class="req">*</span></label>
-            <input type="email" id="emailgui" placeholder="VD: lan.hc@jeanicgarment.com" required />
-          </div>
-        </div>
+    <form id="nccForm">
 
+      <div class="card fsec">
+        <div class="fsec-title"><span class="fsec-num">1</span>Người gửi đăng ký</div>
         <div class="form-group">
-          <label>Số điện thoại liên hệ</label>
-          <input type="text" id="sdtgui" placeholder="VD: 0909123456" />
+          <label for="nguoigui">Họ tên - bộ phận <span class="req">*</span></label>
+          <input type="text" id="nguoigui" placeholder="VD: Lan - Hành chính" required />
         </div>
-
         <div class="form-group">
-          <label>Phân loại đối tượng <span class="req">*</span></label>
+          <label for="emailgui">Email nhận kết quả duyệt <span class="req">*</span></label>
+          <input type="email" id="emailgui" inputmode="email" placeholder="lan.hc@jeanicgarment.com" required />
+        </div>
+        <div class="form-group">
+          <label for="sdtgui">Số điện thoại liên hệ</label>
+          <input type="tel" id="sdtgui" inputmode="tel" placeholder="0909123456" />
+        </div>
+      </div>
+
+      <div class="card fsec">
+        <div class="fsec-title"><span class="fsec-num">2</span>Thời gian &amp; phân loại</div>
+        <div class="form-group">
+          <label for="loai">Phân loại đối tượng <span class="req">*</span></label>
           <select id="loai" required>
-            <option value="NCC Kế hoạch">1. NCC có kế hoạch làm việc trước</option>
-            <option value="Khẩn cấp / Đột xuất">2. Trường hợp khẩn cấp / đột xuất</option>
-            <option value="Hàng hóa Xuất/Nhập">3. Hàng hóa xuất / nhập cổng</option>
-            <option value="Sếp Tổng">4. Đón tiếp Sếp Tổng</option>
+            <option value="NCC Kế hoạch">NCC có kế hoạch làm việc trước</option>
+            <option value="Khẩn cấp / Đột xuất">Trường hợp khẩn cấp / đột xuất</option>
+            <option value="Hàng hóa Xuất/Nhập">Hàng hóa xuất / nhập cổng</option>
+            <option value="Sếp Tổng">Đón tiếp Sếp Tổng</option>
           </select>
         </div>
-
-        <div class="row-3">
+        <div class="form-group">
+          <label for="ngay">Ngày thực hiện <span class="req">*</span></label>
+          <input type="date" id="ngay" required />
+        </div>
+        <div class="row-2">
           <div class="form-group">
-            <label>Ngày thực hiện <span class="req">*</span></label>
-            <input type="date" id="ngay" required />
-          </div>
-          <div class="form-group">
-            <label>Giờ vào <span class="req">*</span></label>
+            <label for="giovao">Giờ vào <span class="req">*</span></label>
             <input type="time" id="giovao" value="08:00" required />
           </div>
           <div class="form-group">
-            <label>Giờ ra <span class="req">*</span></label>
+            <label for="giora">Giờ ra <span class="req">*</span></label>
             <input type="time" id="giora" value="11:30" required />
           </div>
         </div>
+      </div>
 
+      <div class="card fsec">
+        <div class="fsec-title"><span class="fsec-num">3</span>Đơn vị &amp; người vào cổng</div>
         <div class="form-group">
-          <label>Bộ phận đăng ký / đón tiếp <span class="req">*</span></label>
+          <label for="bophan">Bộ phận đón tiếp <span class="req">*</span></label>
           <input type="text" id="bophan" placeholder="VD: Kỹ thuật, Kho, Hành chính..." required />
         </div>
-
         <div class="form-group">
-          <label>Tên công ty NCC / Đơn vị <span class="req">*</span></label>
+          <label for="tenncc">Tên công ty NCC / Đơn vị <span class="req">*</span></label>
           <input type="text" id="tenncc" placeholder="VD: Công ty TNHH Cơ Điện ABC" required />
         </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label>Họ tên người vào / Tài xế <span class="req">*</span></label>
-            <input type="text" id="nguoivao" placeholder="VD: Nguyễn Văn A" required />
-          </div>
-          <div class="form-group">
-            <label>Số CCCD / Giấy tờ <span class="req">*</span></label>
-            <input type="text" id="cccd" placeholder="VD: 079090001234" required />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label>Biển số xe (nếu có)</label>
-            <input type="text" id="bienso" placeholder="VD: 51C-123.45" />
-          </div>
-          <div class="form-group">
-            <label>Dụng cụ / Tài sản mang theo</label>
-            <input type="text" id="dungcu" placeholder="VD: 01 laptop, đồ nghề" />
-          </div>
-        </div>
-
         <div class="form-group">
-          <label>Nội dung công việc / Hàng hóa <span class="req">*</span></label>
-          <textarea id="noidung" rows="2" placeholder="VD: Bảo trì máy may Xưởng 1 / Nhập 50 cuộn vải..." required></textarea>
+          <label for="nguoivao">Họ tên người vào / Tài xế <span class="req">*</span></label>
+          <input type="text" id="nguoivao" placeholder="VD: Nguyễn Văn A" required />
         </div>
-
-        <button type="submit" id="submitBtn" class="btn btn-primary">GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC</button>
-      </form>
-
-      <div id="resultBox" class="hidden">
-        <div class="msg-box" id="zaloMsg"></div>
-        <button type="button" class="btn btn-success" onclick="copyMessage()">COPY TIN NHẮN ZALO (NẾU CẦN NHẮN THÊM)</button>
+        <div class="form-group">
+          <label for="cccd">Số CCCD / Giấy tờ <span class="req">*</span></label>
+          <input type="text" id="cccd" inputmode="numeric" placeholder="VD: 079090001234" required />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="bienso">Biển số xe</label>
+            <input type="text" id="bienso" placeholder="51C-123.45" />
+          </div>
+          <div class="form-group">
+            <label for="dungcu">Mang theo</label>
+            <input type="text" id="dungcu" placeholder="01 laptop..." />
+          </div>
+        </div>
+        <div class="hint">Biển số xe để trống nếu đi bộ. Mang theo: dụng cụ / tài sản.</div>
       </div>
+
+      <div class="card fsec">
+        <div class="fsec-title"><span class="fsec-num">4</span>Nội dung công việc</div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="noidung">Công việc / Hàng hóa <span class="req">*</span></label>
+          <textarea id="noidung" rows="3" placeholder="VD: Bảo trì máy may Xưởng 1 / Nhập 50 cuộn vải..." required></textarea>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn btn-primary btn-submit">GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC</button>
+    </form>
+
+    <div id="resultBox" class="card hidden" style="margin-top:16px;">
+      <div class="msg-box" id="zaloMsg" style="margin-top:0;"></div>
+      <button type="button" class="btn btn-success" onclick="copyMessage()">COPY TIN NHẮN ZALO (NẾU CẦN NHẮN THÊM)</button>
     </div>
   </div>
 
@@ -825,6 +872,7 @@
 
     document.getElementById("zaloMsg").textContent = msg;
     document.getElementById("resultBox").classList.remove("hidden");
+    document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "center" });
     btn.disabled = false;
     btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
     document.getElementById("nccForm").reset();
