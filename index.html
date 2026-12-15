@@ -39,6 +39,22 @@
       justify-content: center;
       gap: 10px;
     }
+    header .header-text { flex: 1; min-width: 0; }
+    header { justify-content: flex-start; }
+    .head-gear { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.45); }
+    .role-opt {
+      display: block; width: 100%; text-align: left; margin-top: 10px; padding: 14px;
+      border: 2px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer;
+      font-size: 18px; color: var(--text);
+    }
+    .role-opt span { display: block; font-size: 15px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .role-opt.active { border-color: var(--success); background: #f0fff4; }
+    .role-opt.active b::after { content: "  ✔ đang dùng"; color: var(--success); font-size: 15px; }
+    .dir-summary {
+      padding: 18px 14px; border-radius: 12px; margin-bottom: 14px; text-align: center;
+      font-size: 22px; font-weight: 800; border: 2px solid #d69e2e; background: #fefcbf; color: #744210;
+    }
+    .dir-summary.none { border-color: #2f855a; background: #f0fff4; color: #22543d; }
     .topbar { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
     header img {
       width: 38px;
@@ -282,30 +298,18 @@
   <img src="./icon-192.png" alt="Jeanic Gate Icon" />
   <div class="header-text">
     <h1>KIỂM SOÁT NCC & RA VÀO CỔNG</h1>
-    <p>Jeanic Garment • Giám đốc (Cô bé) duyệt • QL Bảo vệ & Bảo vệ xem</p>
+    <p id="headSub">Jeanic Garment</p>
   </div>
+  <button class="gear-btn head-gear" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
 </header>
 
-<div class="tabs">
-  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">1. Nhập Đăng Ký</button>
-  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
-  <button id="btnTabNotify" class="tab-btn" onclick="switchTab('notify')">3. 🔔 Thông báo</button>
+<div id="tabsBar" class="tabs hidden">
+  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">📝 Nhập Đăng Ký</button>
+  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">📋 Danh Sách</button>
 </div>
 </div>
 
 <div class="container">
-  <!-- BANNER TẠO APP SHORTCUT TRÊN ĐIỆN THOẠI -->
-  <div id="installBanner" class="install-banner">
-    <div class="install-left">
-      <img src="./icon-192.png" alt="App Icon" />
-      <div>
-        <b>Cài App "Cổng Jeanic"</b><br/>
-        <span style="font-size:15px;color:#2c5282;">Tạo icon ngoài màn hình chính xem 1 chạm</span>
-      </div>
-    </div>
-    <button id="installBtn" class="btn btn-primary btn-sm" onclick="handleInstallClick()">+ Cài App</button>
-  </div>
-
   <!-- TAB 1: FORM NHẬP LIỆU -->
   <div id="tab-form">
     <div class="card">
@@ -398,19 +402,16 @@
     </div>
   </div>
 
-  <!-- TAB 2: DASHBOARD TỔNG HỢP & PHÂN QUYỀN -->
+  <!-- TAB 2: DANH SÁCH (Giám đốc = duyệt đơn, Theo dõi / Người tạo = chỉ xem) -->
   <div id="tab-dash" class="hidden">
-    <div id="roleBanner" class="role-banner role-view">
-      <span id="roleText">👁️ <b>Chế độ Chỉ Xem</b> (QL Bảo vệ / Bảo vệ cổng)</span>
-      <button id="gearBtn" class="gear-btn" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
-    </div>
-
     <div class="status-bar">
       <span id="syncStatus">Đang kết nối dữ liệu...</span>
       <button class="btn btn-outline btn-sm" onclick="loadFromServer()">↻ Làm mới</button>
     </div>
 
-    <div class="kpi-grid">
+    <div id="dirSummary" class="dir-summary hidden"></div>
+
+    <div id="kpiGrid" class="kpi-grid">
       <div class="kpi-box">
         <div class="kpi-num" id="kpiTotal">0</div>
         <div class="kpi-lbl">Tổng lượt đăng ký</div>
@@ -430,49 +431,53 @@
     </div>
 
     <div class="card" style="padding: 12px;">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <select id="filterStatus" style="width:100%;" onchange="renderDashboard()">
-          <option value="ALL">Tất cả trạng thái</option>
-          <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
-          <option value="Đã duyệt">Đã duyệt</option>
-          <option value="Không duyệt">Không duyệt</option>
-        </select>
-      </div>
+      <select id="filterStatus" style="width:100%;" onchange="renderDashboard()">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
+        <option value="Đã duyệt">Đã duyệt</option>
+        <option value="Không duyệt">Không duyệt</option>
+      </select>
     </div>
 
     <div id="recordList"></div>
   </div>
-  <!-- TAB 3: CÀI ĐẶT THÔNG BÁO ĐẨY (WEB PUSH) -->
-  <div id="tab-notify" class="hidden">
-    <div class="card">
-      <h3 style="margin:0 0 4px;color:#1b365d;font-size:18px;">🔔 Thông báo trên điện thoại</h3>
-      <p style="margin:0 0 12px;font-size:16px;color:#4a5568;line-height:1.5;">
-        Bật để điện thoại này tự nhận thông báo khi có yêu cầu mới hoặc có kết quả duyệt, không cần mở email.
-      </p>
-      <div style="font-size:16px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
+</div>
 
+<!-- MODAL CÀI ĐẶT (BÁNH RĂNG): vai trò, thông báo, xuất Excel, cài app -->
+<div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
+  <div class="modal-box" style="max-height:92vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;color:#1b365d;font-size:20px;">⚙️ Cài đặt</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeSettings()">✕ Đóng</button>
+    </div>
+
+    <div class="set-sec">
+      <h4>👤 Bạn là ai? (vai trò trên máy này)</h4>
+      <div id="roleHint" class="push-msg info hidden" style="margin-top:0;">👋 Chọn vai trò để app hiện đúng màn hình cho bạn. Chỉ cần chọn 1 lần.</div>
+      <button class="role-opt" data-role="nguoitao" onclick="chooseRole('nguoitao')"><b>📝 Người tạo đăng ký</b><span>Bộ phận / người gửi đăng ký NCC, xem danh sách</span></button>
+      <button class="role-opt" data-role="theodoi" onclick="chooseRole('theodoi')"><b>👁️ Người theo dõi</b><span>QL Bảo vệ / Bảo vệ cổng - chỉ xem danh sách</span></button>
+      <button class="role-opt" data-role="giamdoc" onclick="chooseRole('giamdoc')"><b>✅ Giám đốc (Cô bé)</b><span>Chỉ hiện màn hình duyệt đơn (cần mã PIN)</span></button>
+      <div id="setPinBox" class="hidden" style="margin-top:12px;">
+        <label for="dirPinInput">Mã PIN Giám đốc</label>
+        <input type="password" id="dirPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mã PIN" onkeydown="if(event.key==='Enter')confirmDirector()" />
+        <label class="remember-row"><input type="checkbox" id="dirRemember" checked /> Ghi nhớ trên máy này (không hỏi lại)</label>
+        <div id="dirPinErr" class="push-msg err hidden">❌ Sai Mã PIN!</div>
+        <button class="btn btn-primary" onclick="confirmDirector()">Xác nhận Giám đốc</button>
+      </div>
+    </div>
+
+    <div class="set-sec">
+      <h4>🔔 Thông báo trên điện thoại</h4>
+      <p style="margin:0 0 10px;font-size:16px;color:#4a5568;line-height:1.5;">Tự nhận thông báo khi có đơn mới hoặc có kết quả duyệt, không cần mở email.</p>
+      <div style="font-size:17px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
       <div id="iosHint" class="push-msg info hidden">
         <b>iPhone:</b> cần iOS 16.4 trở lên và phải <b>thêm app vào Màn hình chính</b> rồi mở app từ icon đó mới bật được thông báo.
-        Bấm <b>Chia sẻ ⬆️ &gt; Thêm vào MH chính</b>, sau đó mở app từ icon và quay lại tab này.
+        Bấm <b>Chia sẻ ⬆️ &gt; Thêm vào MH chính</b>, sau đó mở app từ icon và vào lại đây.
       </div>
-
-      <div class="form-group" style="margin-top:12px;">
-        <label>Bạn nhận thông báo với vai trò nào?</label>
-        <select id="pushRole" onchange="onPushRoleChange()">
-          <option value="nguoigui">Bộ phận / Người đăng ký (nhận kết quả duyệt đơn của mình)</option>
-          <option value="baove">QL Bảo vệ / Bảo vệ cổng (xem đơn mới + kết quả duyệt)</option>
-          <option value="giamdoc">Giám đốc (Cô bé) - nhận đơn cần duyệt, có nút Duyệt / Từ chối</option>
-        </select>
-      </div>
-      <div id="pushEmailBox" class="form-group">
+      <div id="pushEmailBox" class="form-group" style="margin-top:12px;">
         <label>Email đã dùng khi đăng ký <span class="req">*</span></label>
         <input type="email" id="pushEmail" placeholder="VD: lan.hc@jeanicgarment.com" />
       </div>
-      <div id="pushPinBox" class="form-group hidden">
-        <label>Mã PIN Giám đốc <span class="req">*</span></label>
-        <input type="password" id="pushPin" inputmode="numeric" placeholder="Nhập mã PIN" autocomplete="off" />
-      </div>
-
       <button id="pushEnableBtn" class="btn btn-primary" onclick="enablePush()">🔔 BẬT THÔNG BÁO TRÊN MÁY NÀY</button>
       <div style="display:flex;gap:8px;margin-top:8px;">
         <button id="pushTestBtn" class="btn btn-outline" style="margin-top:0;" onclick="testPush()">Gửi thử</button>
@@ -480,35 +485,15 @@
       </div>
       <div id="pushMsg" class="push-msg hidden"></div>
     </div>
-  </div>
-</div>
 
-<!-- MODAL CÀI ĐẶT (BÁNH RĂNG) -->
-<div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
-  <div class="modal-box" style="max-height:90vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;color:#1b365d;font-size:20px;">⚙️ Cài đặt</h3>
-      <button class="btn btn-outline btn-sm" onclick="closeSettings()">✕ Đóng</button>
-    </div>
-
-    <div class="set-sec">
-      <h4>🔑 Quyền Giám đốc (Cô bé)</h4>
-      <div id="setDirOn" class="hidden">
-        <div class="push-msg ok" style="margin-top:0;">✅ Đã đăng nhập quyền Giám đốc trên máy này. Sẽ không hỏi lại mật khẩu.</div>
-        <button class="btn btn-outline" onclick="lockDirector()">🔒 Đăng xuất / Khóa lại</button>
-      </div>
-      <div id="setDirOff">
-        <label for="dirPinInput">Mã PIN Giám đốc</label>
-        <input type="password" id="dirPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mã PIN" onkeydown="if(event.key==='Enter')unlockDirector()" />
-        <label class="remember-row"><input type="checkbox" id="dirRemember" checked /> Ghi nhớ trên máy này (không hỏi lại)</label>
-        <div id="dirPinErr" class="push-msg err hidden">❌ Sai Mã PIN!</div>
-        <button class="btn btn-primary" onclick="unlockDirector()">Đăng nhập Giám đốc</button>
-      </div>
-    </div>
-
-    <div class="set-sec">
+    <div id="setExportSec" class="set-sec">
       <h4>📊 Dữ liệu</h4>
       <button class="btn btn-success" style="margin-top:0;" onclick="exportCSV()">⬇️ Xuất Excel (CSV)</button>
+    </div>
+
+    <div id="installSec" class="set-sec">
+      <h4>📲 Cài App ra màn hình chính</h4>
+      <button id="installBtn" class="btn btn-primary" style="margin-top:0;" onclick="handleInstallClick()">+ Cài App "Cổng Jeanic"</button>
     </div>
   </div>
 </div>
@@ -555,7 +540,7 @@
 
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   if (isStandalone) {
-    document.getElementById("installBanner").classList.add("hidden");
+    document.getElementById("installSec").classList.add("hidden");
   }
 
   let deferredPrompt = null;
@@ -570,7 +555,7 @@
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === "accepted") {
-        document.getElementById("installBanner").classList.add("hidden");
+        document.getElementById("installSec").classList.add("hidden");
       }
       deferredPrompt = null;
     } else {
@@ -585,19 +570,24 @@
   const STORAGE_KEY = "ncc_gate_records_jeanic_v3";
   let allRecords = [];
   let highlightRecordId = "";
-  // Đăng nhập Giám đốc được nhớ lâu dài trên máy (localStorage) cho tới khi bấm "Khóa lại"
-  function readDirectorFlag() {
-    try { return localStorage.getItem("director_unlocked") === "true" || sessionStorage.getItem("director_unlocked") === "true"; }
-    catch (e) { return false; }
-  }
-  function writeDirectorFlag(on, remember) {
+  // Vai trò trên máy này: nguoitao | theodoi | giamdoc (nhớ lâu dài, chỉ hỏi lại khi đổi vai trò)
+  function readRole() {
     try {
-      localStorage.removeItem("director_unlocked");
-      sessionStorage.removeItem("director_unlocked");
-      if (on) (remember === false ? sessionStorage : localStorage).setItem("director_unlocked", "true");
+      let r = localStorage.getItem("app_role") || sessionStorage.getItem("app_role") || "";
+      if (!r && localStorage.getItem("director_unlocked") === "true") r = "giamdoc"; // nâng cấp từ bản cũ
+      return r;
+    } catch (e) { return ""; }
+  }
+  function writeRole(role, remember) {
+    try {
+      ["app_role", "director_unlocked"].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      (remember === false ? sessionStorage : localStorage).setItem("app_role", role);
     } catch (e) {}
   }
-  let isDirectorUnlocked = readDirectorFlag();
+  let appRole = readRole();
+  let isDirectorUnlocked = (appRole === "giamdoc");
+  let currentTab = "form";
+  let lastAppliedRole = "";
 
   document.getElementById("ngay").valueAsDate = new Date();
 
@@ -634,38 +624,51 @@
     };
   }
 
-  function updateRoleUI() {
-    const banner = document.getElementById("roleBanner");
-    const roleText = document.getElementById("roleText");
-    if (isDirectorUnlocked) {
-      banner.className = "role-banner role-director";
-      roleText.innerHTML = "✅ <b>Quyền Giám đốc (Cô bé)</b><br/>Đã mở khóa phê duyệt";
-    } else {
-      banner.className = "role-banner role-view";
-      roleText.innerHTML = "👁️ <b>Chế độ Chỉ Xem</b><br/>(QL Bảo vệ & Bảo vệ cổng)";
+  function roleKey() { return appRole || "nguoitao"; }
+
+  // Áp giao diện theo vai trò: Giám đốc chỉ thấy màn hình duyệt, Người theo dõi chỉ thấy danh sách, Người tạo có form + danh sách
+  function applyRole() {
+    const role = roleKey();
+    isDirectorUnlocked = (role === "giamdoc");
+    const sub = { nguoitao: "Người đăng ký", theodoi: "Người theo dõi (chỉ xem)", giamdoc: "Giám đốc (Cô bé) • Duyệt đơn" }[role];
+    document.getElementById("headSub").textContent = "Jeanic Garment • " + sub;
+    document.getElementById("tabsBar").classList.toggle("hidden", role !== "nguoitao");
+    document.getElementById("kpiGrid").classList.toggle("hidden", role === "giamdoc");
+    document.getElementById("setExportSec").classList.toggle("hidden", role === "nguoitao");
+    document.querySelectorAll(".role-opt").forEach(b => b.classList.toggle("active", b.dataset.role === role && (role !== "nguoitao" || !!appRole)));
+    if (lastAppliedRole !== role) {
+      document.getElementById("filterStatus").value = (role === "giamdoc") ? "Chờ duyệt" : "ALL";
+      lastAppliedRole = role;
     }
-    document.getElementById("setDirOn").classList.toggle("hidden", !isDirectorUnlocked);
-    document.getElementById("setDirOff").classList.toggle("hidden", isDirectorUnlocked);
+    onPushRoleChange();
+    switchTab(role === "nguoitao" ? (currentTab || "form") : "dash");
   }
 
-  function openSettings() {
-    updateRoleUI();
-    document.getElementById("dirPinInput").value = "";
-    document.getElementById("dirPinErr").classList.add("hidden");
-    document.getElementById("settingsModal").classList.remove("hidden");
-  }
-  function closeSettings() {
-    document.getElementById("settingsModal").classList.add("hidden");
+  function chooseRole(role) {
+    if (role === "giamdoc" && appRole !== "giamdoc") {
+      document.getElementById("setPinBox").classList.remove("hidden");
+      document.getElementById("dirPinErr").classList.add("hidden");
+      const inp = document.getElementById("dirPinInput");
+      inp.value = "";
+      inp.focus();
+      return;
+    }
+    document.getElementById("setPinBox").classList.add("hidden");
+    appRole = role;
+    writeRole(role, true);
+    if (role === "nguoitao") currentTab = "form";
+    applyRole();
+    closeSettings();
   }
 
-  function unlockDirector() {
+  function confirmDirector() {
     const input = document.getElementById("dirPinInput");
     if (input.value.trim() === DIRECTOR_PIN) {
-      isDirectorUnlocked = true;
-      writeDirectorFlag(true, document.getElementById("dirRemember").checked);
+      appRole = "giamdoc";
+      writeRole("giamdoc", document.getElementById("dirRemember").checked);
       input.value = "";
-      updateRoleUI();
-      renderDashboard();
+      document.getElementById("setPinBox").classList.add("hidden");
+      applyRole();
       closeSettings();
     } else {
       document.getElementById("dirPinErr").classList.remove("hidden");
@@ -673,12 +676,18 @@
     }
   }
 
-  function lockDirector() {
-    isDirectorUnlocked = false;
-    writeDirectorFlag(false);
-    updateRoleUI();
-    renderDashboard();
-    closeSettings();
+  function openSettings() {
+    document.getElementById("setPinBox").classList.add("hidden");
+    document.getElementById("dirPinInput").value = "";
+    document.getElementById("roleHint").classList.toggle("hidden", !!appRole);
+    document.querySelectorAll(".role-opt").forEach(b => b.classList.toggle("active", !!appRole && b.dataset.role === roleKey()));
+    try { renderPushUI(); } catch (e) {}
+    document.getElementById("settingsModal").classList.remove("hidden");
+  }
+  function closeSettings() {
+    document.getElementById("settingsModal").classList.add("hidden");
+    // Đóng mà chưa chọn vai trò -> mặc định Người tạo đăng ký, không hỏi lại
+    if (!appRole) { appRole = "nguoitao"; writeRole("nguoitao", true); applyRole(); }
   }
 
   function getLocalRecords() {
@@ -716,17 +725,12 @@
   }
 
   function switchTab(tab) {
+    currentTab = tab;
     document.getElementById("btnTabForm").classList.toggle("active", tab === "form");
     document.getElementById("btnTabDash").classList.toggle("active", tab === "dash");
-    document.getElementById("btnTabNotify").classList.toggle("active", tab === "notify");
     document.getElementById("tab-form").classList.toggle("hidden", tab !== "form");
     document.getElementById("tab-dash").classList.toggle("hidden", tab !== "dash");
-    document.getElementById("tab-notify").classList.toggle("hidden", tab !== "notify");
-    if (tab === "notify") {
-      renderPushUI();
-    }
     if (tab === "dash") {
-      updateRoleUI();
       loadFromServer();
     }
   }
@@ -736,27 +740,23 @@
     if (p.id) highlightRecordId = p.id;
 
     if (p.pin && p.pin.trim() === DIRECTOR_PIN) {
-      isDirectorUnlocked = true;
-      writeDirectorFlag(true, true);
+      appRole = "giamdoc";
+      writeRole("giamdoc", true);
       if (window.history && window.history.replaceState) {
         const cleanUrl = window.location.origin + window.location.pathname + "#dash";
         window.history.replaceState({}, document.title, cleanUrl);
       }
     }
 
-    updateRoleUI();
+    if (roleKey() === "nguoitao" && (p.view === "dash" || p.id)) currentTab = "dash";
+    applyRole();
 
-    if (window.location.hash.indexOf("notify") === 1) {
-      switchTab("notify");
-    } else if (p.view === "dash" || p.pin || p.id) {
-      switchTab("dash");
-    } else {
-      allRecords = getLocalRecords();
-    }
+    if (window.location.hash.indexOf("notify") === 1) openSettings();
   }
 
   window.addEventListener("hashchange", handleRouting);
   handleRouting();
+  if (!appRole && !window.location.hash) setTimeout(openSettings, 300); // lần đầu mở app: hỏi vai trò
 
   document.getElementById("nccForm").addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -906,6 +906,11 @@
   }
 
   function renderDashboard() {
+    const waitingNow = allRecords.filter(x => x.trangthai === "Chờ duyệt" && !approveBlockReason(x)).length;
+    const sumEl = document.getElementById("dirSummary");
+    sumEl.classList.toggle("hidden", !isDirectorUnlocked);
+    sumEl.classList.toggle("none", waitingNow === 0);
+    sumEl.textContent = waitingNow > 0 ? ("⏳ Có " + waitingNow + " đơn chờ bạn duyệt") : "✅ Không có đơn nào chờ duyệt";
     document.getElementById("kpiTotal").textContent = allRecords.length;
     document.getElementById("kpiWait").textContent = allRecords.filter(x => x.trangthai === "Chờ duyệt").length;
     document.getElementById("kpiOk").textContent = allRecords.filter(x => x.trangthai === "Đã duyệt").length;
@@ -1045,14 +1050,18 @@
     return await res.json();
   }
 
+  // Vai trò thông báo lấy theo vai trò đã chọn ở trên (không cần chọn lại)
+  function pushRoleNow() {
+    const r = roleKey();
+    return r === "giamdoc" ? "giamdoc" : r === "theodoi" ? "baove" : "nguoigui";
+  }
+
   function onPushRoleChange() {
-    const role = document.getElementById("pushRole").value;
-    document.getElementById("pushPinBox").classList.toggle("hidden", role !== "giamdoc" || isDirectorUnlocked);
-    document.getElementById("pushEmailBox").classList.toggle("hidden", role !== "nguoigui");
+    document.getElementById("pushEmailBox").classList.toggle("hidden", pushRoleNow() !== "nguoigui");
   }
 
   function roleLabel(r) {
-    return r === "giamdoc" ? "Giám đốc" : r === "baove" ? "QL Bảo vệ / Bảo vệ" : "Bộ phận / Người đăng ký";
+    return r === "giamdoc" ? "Giám đốc" : r === "baove" ? "Người theo dõi" : "Người tạo đăng ký";
   }
 
   function renderPushUI() {
@@ -1061,8 +1070,13 @@
     const granted = pushSupported() && Notification.permission === "granted";
     const role = localStorage.getItem("push_role");
     if (token && granted) {
-      st.textContent = "✅ Đã bật (" + roleLabel(role) + ")";
-      st.style.color = "#2f855a";
+      if (role === pushRoleNow()) {
+        st.textContent = "✅ Đã bật (" + roleLabel(role) + ")";
+        st.style.color = "#2f855a";
+      } else {
+        st.textContent = "⚠ Đang bật cho vai trò " + roleLabel(role) + ". Bấm \"Bật\" lại để đổi sang " + roleLabel(pushRoleNow()) + ".";
+        st.style.color = "#b7791f";
+      }
     } else if (pushSupported() && Notification.permission === "denied") {
       st.textContent = "⛔ Đã bị chặn trong cài đặt điện thoại";
       st.style.color = "#c53030";
@@ -1075,8 +1089,6 @@
     document.getElementById("iosHint").classList.toggle("hidden", !(isIOS() && !isStandalone));
     const savedEmail = localStorage.getItem("saved_emailgui");
     if (savedEmail && !document.getElementById("pushEmail").value) document.getElementById("pushEmail").value = savedEmail;
-    if (role && token) document.getElementById("pushRole").value = role;
-    else if (isDirectorUnlocked) document.getElementById("pushRole").value = "giamdoc";
     onPushRoleChange();
   }
 
@@ -1095,10 +1107,9 @@
       setPushMsg("Trình duyệt/máy này không hỗ trợ thông báo đẩy. Hãy dùng Chrome (Android) hoặc iOS 16.4+ đã thêm vào Màn hình chính.", "err");
       return;
     }
-    const role = document.getElementById("pushRole").value;
-    const pin = (role === "giamdoc" && isDirectorUnlocked) ? DIRECTOR_PIN : document.getElementById("pushPin").value.trim();
+    const role = pushRoleNow();
+    const pin = (role === "giamdoc") ? DIRECTOR_PIN : "";
     const email = document.getElementById("pushEmail").value.trim();
-    if (role === "giamdoc" && !pin) { setPushMsg("Vui lòng nhập mã PIN Giám đốc.", "err"); return; }
     if (role === "nguoigui" && email.indexOf("@") < 1) { setPushMsg("Vui lòng nhập email đã dùng khi đăng ký.", "err"); return; }
 
     const btn = document.getElementById("pushEnableBtn");
@@ -1128,7 +1139,6 @@
 
       localStorage.setItem("push_token", token);
       localStorage.setItem("push_role", role);
-      document.getElementById("pushPin").value = "";
       setPushMsg("Đã bật thông báo cho máy này. Bấm \"Gửi thử\" để kiểm tra.", "ok");
     } catch (err) {
       setPushMsg("Lỗi: " + (err && err.message ? err.message : err), "err");
