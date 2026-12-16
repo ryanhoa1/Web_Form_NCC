@@ -172,43 +172,58 @@
     .kpi-num { font-size:24px; font-weight: 800; color: var(--primary); }
     .kpi-lbl { font-size:15px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .item-card {
-      background: #fff;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      border: 1px solid #a0aec0;
-      border-left: 10px solid #d69e2e;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.10);
-      overflow: hidden;
+      background: #fff; border-radius: 16px; margin-bottom: 14px;
+      border: 1px solid #cbd5e0; border-left: 8px solid #d69e2e;
+      box-shadow: 0 2px 8px rgba(27,54,93,0.10); overflow: hidden; scroll-margin-top: 150px;
     }
     .item-card.st-ok { border-left-color: #2f855a; }
     .item-card.st-no { border-left-color: #c53030; }
+    .item-card.st-exp { border-left-color: #a0aec0; }
+    .item-card.is-urgent.is-pending { border-left-color: #c53030; }
     .item-card.highlight { outline: 4px solid #2b6cb0; }
-    .ic-head { padding: 14px 14px 10px; }
-    .ic-ncc { font-size: 21px; font-weight: 800; color: #1b365d; line-height: 1.3; word-break: break-word; }
-    .badge {
-      display: block;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 19px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-    .badge-wait { background: #fefcbf; color: #744210; border: 2px solid #d69e2e; }
-    .badge-ok { background: #c6f6d5; color: #1c4532; border: 2px solid #2f855a; }
-    .badge-no { background: #fed7d7; color: #742a2a; border: 2px solid #c53030; }
-    .ic-time { background: #ebf4ff; padding: 12px 14px; font-size: 20px; font-weight: 800; color: #1a365d; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-    .ic-body { padding: 4px 14px 6px; }
-    .ic-row { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
-    .ic-row:last-child { border-bottom: none; }
-    .ic-lbl { font-size: 15px; font-weight: 700; color: #4a5568; }
-    .ic-val { font-size: 19px; font-weight: 600; color: #1a202c; line-height: 1.4; margin-top: 2px; word-break: break-word; }
-    .ic-sub { font-size: 15px; color: #4a5568; padding: 10px 14px; background: #f7fafc; border-top: 1px solid #e2e8f0; line-height: 1.5; word-break: break-word; }
-    .ic-lock { padding: 14px; font-size: 17px; font-weight: 700; color: #744210; background: #fffaf0; border-top: 1px solid #e2e8f0; line-height: 1.45; }
-    .ic-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid #e2e8f0; }
+    .ic-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px 0; }
+    .ic-idx { font-size: 14.5px; color: #718096; font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .pill-wait { background: #fefcbf; color: #744210; border: 1.5px solid #d69e2e; }
+    .pill-ok { background: #c6f6d5; color: #1c4532; border: 1.5px solid #2f855a; }
+    .pill-no { background: #fed7d7; color: #742a2a; border: 1.5px solid #c53030; }
+    .pill-exp { background: #edf2f7; color: #4a5568; border: 1.5px solid #a0aec0; }
+    .ic-ncc { padding: 8px 14px 2px; font-size: 21px; font-weight: 800; color: #1b365d; line-height: 1.3; word-break: break-word; }
+    .ic-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 0; }
+    .tag { font-size: 13.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+    .tag-new { background: #c53030; color: #fff; }
+    .tag-today { background: #bee3f8; color: #1a365d; }
+    .tag-tmr { background: #e2e8f0; color: #2d3748; }
+    .tag-urg { background: #fed7d7; color: #9b2c2c; border: 1px solid #fc8181; }
+    .tag-boss { background: #e9d8fd; color: #44337a; }
+    .tag-goods { background: #e2e8f0; color: #2d3748; }
+    .tag-exp { background: #fff5f5; color: #9b2c2c; border: 1px solid #feb2b2; }
+    .ic-time { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px; }
+    .tchip { background: #ebf4ff; color: #1a365d; font-size: 18px; font-weight: 800; padding: 7px 12px; border-radius: 10px; white-space: nowrap; }
+    .ic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e2e8f0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .ic-cell { background: #fff; padding: 10px 14px; min-width: 0; }
+    .ic-cell.full { grid-column: 1 / -1; }
+    .ic-lbl { font-size: 13.5px; font-weight: 700; color: #718096; }
+    .ic-val { font-size: 18px; font-weight: 700; color: #1a202c; line-height: 1.35; margin-top: 2px; word-break: break-word; }
+    .ic-val small { display: block; font-size: 14.5px; font-weight: 500; color: #4a5568; margin-top: 1px; }
+    .ic-sub { font-size: 14.5px; color: #4a5568; padding: 10px 14px; background: #f7fafc; line-height: 1.5; word-break: break-word; }
+    .ic-lock { padding: 14px; font-size: 16.5px; font-weight: 700; color: #744210; background: #fffaf0; border-top: 1px solid #e2e8f0; line-height: 1.45; }
+    .ic-actions { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid #e2e8f0; }
     .ic-actions .btn { margin-top: 0; padding: 16px 8px; font-size: 18px; width: 100%; }
     .ic-actions .btn-no { background: #fff; color: #c53030; border: 2px solid #c53030; }
+    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .chip { border: 2px solid #cbd5e0; background: #fff; border-radius: 12px; padding: 10px 6px; font-size: 16px; font-weight: 700; color: #2d3748; text-align: center; cursor: pointer; }
+    .chip b { font-size: 20px; margin-left: 4px; }
+    .chip.hot { background: #fefcbf; border-color: #d69e2e; color: #744210; }
+    .chip.active { background: #1b365d; border-color: #1b365d; color: #fff; }
+    .next-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #1b365d; color: #fff;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; box-shadow: 0 -3px 10px rgba(0,0,0,0.28); font-size: 17px; font-weight: 700;
+    }
+    .next-bar button { background: #ecc94b; color: #1a202c; border: none; border-radius: 10px; padding: 12px 16px; font-size: 17px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .dir-summary { padding: 14px 12px !important; font-size: 20px !important; }
+    #tab-dash { padding-bottom: 84px; }
     .msg-box {
       background: #f0fff4;
       border: 1px dashed var(--success);
@@ -477,16 +492,15 @@
       </div>
     </div>
 
-    <div class="card" style="padding: 12px;">
-      <select id="filterStatus" style="width:100%;" onchange="renderDashboard()">
-        <option value="ALL">Tất cả trạng thái</option>
-        <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
-        <option value="Đã duyệt">Đã duyệt</option>
-        <option value="Không duyệt">Không duyệt</option>
-      </select>
-    </div>
+    <input type="hidden" id="filterStatus" value="ALL" />
+    <div id="chipBar" class="chips"></div>
 
     <div id="recordList"></div>
+  </div>
+
+  <div id="nextBar" class="next-bar hidden">
+    <span id="nextBarText"></span>
+    <button onclick="goNextPending()">Đơn tiếp ▼</button>
   </div>
 </div>
 
@@ -677,8 +691,8 @@
   function applyRole() {
     const role = roleKey();
     isDirectorUnlocked = (role === "giamdoc");
-    const sub = { nguoitao: "Người đăng ký", theodoi: "Người theo dõi (chỉ xem)", giamdoc: "Giám đốc (Cô bé) • Duyệt đơn" }[role];
-    document.getElementById("headSub").textContent = "Jeanic Garment • " + sub;
+    const sub = { nguoitao: "Người đăng ký", theodoi: "Người theo dõi", giamdoc: "Giám đốc • Duyệt đơn" }[role];
+    document.getElementById("headSub").textContent = sub;
     document.getElementById("tabsBar").classList.toggle("hidden", role !== "nguoitao");
     document.getElementById("kpiGrid").classList.toggle("hidden", role === "giamdoc");
     document.getElementById("setExportSec").classList.toggle("hidden", role === "nguoitao");
@@ -922,9 +936,13 @@
     if (idx !== -1) {
       const blocked = approveBlockReason(allRecords[idx]);
       if (blocked) { alert("⛔ " + blocked); renderDashboard(); return; }
+      // Duyệt/Từ chối là quyết định cuối cùng (không sửa lại được) nên hỏi xác nhận để tránh bấm nhầm
+      const ask = (newStatus === "Đã duyệt" ? "DUYỆT" : "TỪ CHỐI") + " đơn của:\n" + allRecords[idx].tenncc + "\n(" + allRecords[idx].nguoivao + ")?\n\nSau khi xác nhận sẽ KHÔNG sửa lại được.";
+      if (!confirm(ask)) return;
       allRecords[idx].trangthai = newStatus;
       saveLocalRecords(allRecords);
       renderDashboard();
+      showToast((newStatus === "Đã duyệt" ? "✔ Đã duyệt: " : "✖ Đã từ chối: ") + allRecords[idx].tenncc);
 
       const baseUrl = window.location.origin + window.location.pathname;
 
@@ -953,37 +971,137 @@
     return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
 
+  // ----- Chống sót đơn: đánh dấu MỚI, sắp xếp đơn chờ lên đầu, đếm, nhảy tới đơn tiếp, tự làm mới -----
+  const SEEN_KEY = "seen_record_ids_v1";
+  let seenSet = null, seenTimer = null, prevPendingIds = null;
+
+  function loadSeen() {
+    try { const raw = localStorage.getItem(SEEN_KEY); return raw === null ? null : new Set(JSON.parse(raw)); }
+    catch (e) { return null; }
+  }
+  function saveSeen() {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seenSet])); } catch (e) {}
+  }
+
+  function setFilter(v) {
+    document.getElementById("filterStatus").value = v;
+    renderDashboard();
+  }
+
+  function ymdPlus(n) {
+    const d = new Date(); d.setDate(d.getDate() + n);
+    return toYMD(d);
+  }
+
+  function sortRecords(list) {
+    const today = todayYMD();
+    const rank = r => r.trangthai === "Chờ duyệt" ? ((toYMD(r.ngay) < today) ? 1 : 0) : 2;
+    return list.sort((a, b) => {
+      if (highlightRecordId) {
+        if (a.id === highlightRecordId) return -1;
+        if (b.id === highlightRecordId) return 1;
+      }
+      const ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      const da = toYMD(a.ngay), db = toYMD(b.ngay);
+      if (ra === 2) return da === db ? String(b.gio || "").localeCompare(String(a.gio || "")) : (da < db ? 1 : -1);
+      return da === db ? String(a.gio || "").localeCompare(String(b.gio || "")) : (da < db ? -1 : 1);
+    });
+  }
+
   function renderDashboard() {
-    const waitingNow = allRecords.filter(x => x.trangthai === "Chờ duyệt" && !approveBlockReason(x)).length;
+    const today = todayYMD(), tomorrow = ymdPlus(1);
+    const pendingAll = allRecords.filter(x => x.trangthai === "Chờ duyệt");
+    const waitingNow = pendingAll.filter(x => !approveBlockReason(x));
+    const doneAll = allRecords.filter(x => x.trangthai === "Đã duyệt" || x.trangthai === "Không duyệt");
+    const todayAll = allRecords.filter(x => toYMD(x.ngay) === today);
+
     const sumEl = document.getElementById("dirSummary");
     sumEl.classList.toggle("hidden", !isDirectorUnlocked);
-    sumEl.classList.toggle("none", waitingNow === 0);
-    sumEl.textContent = waitingNow > 0 ? ("⏳ Có " + waitingNow + " đơn chờ bạn duyệt") : "✅ Không có đơn nào chờ duyệt";
+    sumEl.classList.toggle("none", waitingNow.length === 0);
+    sumEl.textContent = waitingNow.length > 0 ? ("⏳ Có " + waitingNow.length + " đơn chờ bạn duyệt") : "✅ Không có đơn nào chờ duyệt";
     document.getElementById("kpiTotal").textContent = allRecords.length;
-    document.getElementById("kpiWait").textContent = allRecords.filter(x => x.trangthai === "Chờ duyệt").length;
+    document.getElementById("kpiWait").textContent = pendingAll.length;
     document.getElementById("kpiOk").textContent = allRecords.filter(x => x.trangthai === "Đã duyệt").length;
     document.getElementById("kpiUrgent").textContent = allRecords.filter(x => x.loai === "Khẩn cấp / Đột xuất").length;
 
-    const filter = document.getElementById("filterStatus").value;
-    let filtered = filter === "ALL" ? [...allRecords] : allRecords.filter(x => x.trangthai === filter);
+    // Nút lọc nhanh có số đếm
+    let filter = document.getElementById("filterStatus").value;
+    if (["ALL", "Chờ duyệt", "Hôm nay", "Đã xử lý"].indexOf(filter) < 0) filter = "ALL";
+    const chips = [
+      ["Chờ duyệt", "⏳ Chờ duyệt", pendingAll.length, pendingAll.length > 0],
+      ["Hôm nay", "📅 Hôm nay", todayAll.length, false],
+      ["Đã xử lý", "✔ Đã xử lý", doneAll.length, false],
+      ["ALL", "📋 Tất cả", allRecords.length, false]
+    ];
+    document.getElementById("chipBar").innerHTML = chips.map(c =>
+      `<button type="button" class="chip ${c[3] ? "hot" : ""} ${filter === c[0] ? "active" : ""}" onclick="setFilter('${c[0]}')">${c[1]}<b>${c[2]}</b></button>`
+    ).join("");
 
-    if (highlightRecordId) {
-      filtered.sort((a, b) => (a.id === highlightRecordId ? -1 : b.id === highlightRecordId ? 1 : 0));
+    let filtered;
+    if (filter === "ALL") filtered = [...allRecords];
+    else if (filter === "Hôm nay") filtered = todayAll;
+    else if (filter === "Đã xử lý") filtered = doneAll;
+    else filtered = pendingAll;
+    sortRecords(filtered);
+
+    // Đánh dấu đơn MỚI (chưa từng xem trên máy này)
+    if (seenSet === null && allRecords.length) {
+      seenSet = loadSeen();
+      if (seenSet === null) { seenSet = new Set(allRecords.map(r => r.id)); saveSeen(); }
     }
+    const isNewRec = r => !!seenSet && !seenSet.has(r.id) && r.trangthai === "Chờ duyệt";
+    if (seenSet && allRecords.some(r => !seenSet.has(r.id)) && !seenTimer) {
+      seenTimer = setTimeout(() => { allRecords.forEach(r => seenSet.add(r.id)); saveSeen(); seenTimer = null; }, 8000);
+    }
+
+    // Có đơn mới chờ duyệt vừa về -> báo ngay
+    const pendingIds = new Set(waitingNow.map(r => r.id));
+    if (prevPendingIds) {
+      const fresh = [...pendingIds].filter(id => !prevPendingIds.has(id));
+      if (fresh.length) {
+        showToast("🆕 Có " + fresh.length + " đơn mới chờ duyệt");
+        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+      }
+    }
+    prevPendingIds = pendingIds;
+    try {
+      if (isDirectorUnlocked && navigator.setAppBadge) { waitingNow.length ? navigator.setAppBadge(waitingNow.length) : navigator.clearAppBadge(); }
+    } catch (e) {}
+
+    // Thanh "Đơn tiếp" cố định phía dưới cho Giám đốc
+    const nextBar = document.getElementById("nextBar");
+    const dashVisible = !document.getElementById("tab-dash").classList.contains("hidden");
+    nextBar.classList.toggle("hidden", !(isDirectorUnlocked && dashVisible && waitingNow.length > 0));
+    document.getElementById("nextBarText").textContent = "⏳ Còn " + waitingNow.length + " đơn chờ duyệt";
 
     const container = document.getElementById("recordList");
     if (!filtered.length) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:#718096;">Chưa có dữ liệu phù hợp.</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center;color:#718096;font-size:18px;">${filter === "Chờ duyệt" ? "✅ Không có đơn nào đang chờ duyệt." : "Chưa có dữ liệu phù hợp."}</div>`;
       return;
     }
 
+    const actionable = filtered.filter(r => r.trangthai === "Chờ duyệt" && !approveBlockReason(r));
     container.innerHTML = filtered.map(r => {
       const isOk = r.trangthai === "Đã duyệt", isNo = r.trangthai === "Không duyệt";
-      const badgeCls = isOk ? "badge-ok" : (isNo ? "badge-no" : "badge-wait");
-      const stCls = isOk ? "st-ok" : (isNo ? "st-no" : "");
-      const hlCls = (r.id === highlightRecordId) ? "highlight" : "";
       const blockReason = approveBlockReason(r);
-      const badgeTxt = isOk ? "✔ ĐÃ DUYỆT" : (isNo ? "✖ KHÔNG DUYỆT" : (blockReason ? "⌛ QUÁ NGÀY - KHÔNG DUYỆT ĐƯỢC" : "⏳ CHỜ GIÁM ĐỐC DUYỆT"));
+      const isPending = !isOk && !isNo;
+      const expired = isPending && !!blockReason;
+      const stCls = isOk ? "st-ok" : isNo ? "st-no" : expired ? "st-exp" : "";
+      const pillCls = isOk ? "pill-ok" : isNo ? "pill-no" : expired ? "pill-exp" : "pill-wait";
+      const pillTxt = isOk ? "✔ ĐÃ DUYỆT" : isNo ? "✖ KHÔNG DUYỆT" : expired ? "⌛ QUÁ NGÀY" : "⏳ CHỜ DUYỆT";
+      const d = toYMD(r.ngay);
+      const tags = [];
+      if (isNewRec(r)) tags.push('<span class="tag tag-new">🆕 MỚI</span>');
+      if (r.loai === "Khẩn cấp / Đột xuất") tags.push('<span class="tag tag-urg">🚨 KHẨN CẤP</span>');
+      if (r.loai === "Sếp Tổng") tags.push('<span class="tag tag-boss">⭐ SẾP TỔNG</span>');
+      if (r.loai === "Hàng hóa Xuất/Nhập") tags.push('<span class="tag tag-goods">📦 HÀNG HÓA</span>');
+      if (d === today) tags.push('<span class="tag tag-today">HÔM NAY</span>');
+      else if (d === tomorrow) tags.push('<span class="tag tag-tmr">NGÀY MAI</span>');
+      if (expired) tags.push('<span class="tag tag-exp">Không duyệt được (đã qua ngày)</span>');
+      const ai = actionable.indexOf(r);
+      const idxTxt = (isPending && ai >= 0) ? `Đơn ${ai + 1}/${actionable.length}` : "";
+      const cell = (cls, l, v) => `<div class="ic-cell ${cls}"><div class="ic-lbl">${l}</div><div class="ic-val">${v}</div></div>`;
       const actionButtons = (isDirectorUnlocked && blockReason) ? `
         <div class="ic-lock">🔒 ${esc(blockReason)}</div>
       ` : isDirectorUnlocked ? `
@@ -992,28 +1110,38 @@
           <button class="btn btn-no" onclick="updateStatus('${esc(r.id)}', 'Không duyệt')">✖ TỪ CHỐI</button>
         </div>
       ` : ``;
-      const row = (l, v) => `<div class="ic-row"><div class="ic-lbl">${l}</div><div class="ic-val">${v}</div></div>`;
 
       return `
-        <div class="item-card ${stCls} ${hlCls}">
-          <div class="ic-head">
-            <div class="ic-ncc">${esc(r.tenncc)}</div>
-            <div class="badge ${badgeCls}">${badgeTxt}</div>
+        <div class="item-card ${stCls} ${isPending ? "is-pending" : ""} ${r.loai === "Khẩn cấp / Đột xuất" ? "is-urgent" : ""} ${r.id === highlightRecordId ? "highlight" : ""}">
+          <div class="ic-top"><span class="pill ${pillCls}">${pillTxt}</span><span class="ic-idx">${idxTxt}</span></div>
+          <div class="ic-ncc">${esc(r.tenncc)}</div>
+          ${tags.length ? `<div class="ic-tags">${tags.join("")}</div>` : ""}
+          <div class="ic-time"><span class="tchip">🕗 ${esc(r.gio)}</span><span class="tchip">📅 ${esc(formatDisplayDate(r.ngay))}</span></div>
+          <div class="ic-grid">
+            ${cell("full", "👤 Người vào / Tài xế", esc(r.nguoivao) + (r.cccd ? "<small>CCCD: " + esc(r.cccd) + "</small>" : ""))}
+            ${cell("", "🚗 Phương tiện", esc(r.bienso || "Đi bộ"))}
+            ${cell("", "🏢 Bộ phận đón", esc(r.bophan))}
+            ${cell("full", "📋 Nội dung công việc", esc(r.noidung) + (r.dungcu ? "<small>Mang theo: " + esc(r.dungcu) + "</small>" : ""))}
           </div>
-          <div class="ic-time">🕗 ${esc(r.gio)} &nbsp;•&nbsp; 📅 ${esc(formatDisplayDate(r.ngay))}</div>
-          <div class="ic-body">
-            ${row("👤 Người vào / Tài xế", esc(r.nguoivao) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(CCCD: " + esc(r.cccd) + ")</span>")}
-            ${row("🚗 Phương tiện", esc(r.bienso))}
-            ${row("📋 Nội dung công việc", esc(r.noidung) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(Mang theo: " + esc(r.dungcu) + ")</span>")}
-            ${row("🏢 Bộ phận đón tiếp", esc(r.bophan))}
-            ${row("🏷️ Phân loại", esc(r.loai))}
-          </div>
-          <div class="ic-sub"><b>Người đăng ký:</b> ${esc(r.nguoigui || "N/A")}<br/>${esc(r.emailgui || "")} ${r.sdtgui ? "• " + esc(r.sdtgui) : ""}</div>
+          <div class="ic-sub"><b>Người đăng ký:</b> ${esc(r.nguoigui || "N/A")}${r.sdtgui ? " • " + esc(r.sdtgui) : ""}<br/>${esc(r.emailgui || "")}<br/><b>Phân loại:</b> ${esc(r.loai)}</div>
           ${actionButtons}
         </div>
       `;
     }).join("");
   }
+
+  // Nhảy tới đơn chờ duyệt kế tiếp (vòng lại từ đầu khi hết)
+  function goNextPending() {
+    const cards = [...document.querySelectorAll(".item-card.is-pending:not(.st-exp)")];
+    if (!cards.length) return;
+    const target = cards.find(c => c.getBoundingClientRect().top > 220) || cards[0];
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // Tự làm mới mỗi 60 giây và khi mở lại app, để không sót đơn mới
+  function dashIsVisible() { return !document.getElementById("tab-dash").classList.contains("hidden"); }
+  setInterval(() => { if (document.visibilityState === "visible" && dashIsVisible()) loadFromServer(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && dashIsVisible()) loadFromServer(); });
 
   // =========================================================================
   // THÔNG BÁO ĐẨY (WEB PUSH QUA FIREBASE CLOUD MESSAGING)
