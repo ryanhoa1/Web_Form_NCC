@@ -995,7 +995,13 @@
 
   function sortRecords(list) {
     const today = todayYMD();
-    const rank = r => r.trangthai === "Chờ duyệt" ? ((toYMD(r.ngay) < today) ? 1 : 0) : 2;
+    // Thứ tự: 0 = đơn chờ duyệt còn hiệu lực (hôm nay/sau này) -> lên đầu
+    //         1 = đơn đã xử lý, ngày hôm nay/sau này
+    //         2 = MỌI đơn có ngày cũ (đã qua) -> đẩy xuống cuối, đơn gần nhất xếp trước
+    const rank = r => {
+      if (toYMD(r.ngay) < today) return 2;
+      return r.trangthai === "Chờ duyệt" ? 0 : 1;
+    };
     return list.sort((a, b) => {
       if (highlightRecordId) {
         if (a.id === highlightRecordId) return -1;
@@ -1004,7 +1010,9 @@
       const ra = rank(a), rb = rank(b);
       if (ra !== rb) return ra - rb;
       const da = toYMD(a.ngay), db = toYMD(b.ngay);
+      // Nhóm ngày cũ & nhóm đã xử lý: mới nhất trước; nhóm chờ duyệt: sớm nhất trước
       if (ra === 2) return da === db ? String(b.gio || "").localeCompare(String(a.gio || "")) : (da < db ? 1 : -1);
+      if (ra === 1) return da === db ? String(a.gio || "").localeCompare(String(b.gio || "")) : (da < db ? 1 : -1);
       return da === db ? String(a.gio || "").localeCompare(String(b.gio || "")) : (da < db ? -1 : 1);
     });
   }
