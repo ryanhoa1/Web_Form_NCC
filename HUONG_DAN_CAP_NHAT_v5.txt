@@ -1,0 +1,6 @@
+CẬP NHẬT APP CỔNG JEANIC (bản v5)
+1. Tải lên (ghi đè / thêm mới) vào repo GitHub Pages, cùng một thư mục:
+     index.html, sw.js, zxing-reader.js (mới), zxing_reader.wasm (mới)
+2. Chờ 1-2 phút, đóng hẳn app trên điện thoại rồi mở lại.
+3. KHÔNG cần sửa Google Apps Script (Code.gs).
+4. Thử: đăng ký 1 đơn 5 người bằng ảnh CCCD thật, kiểm tra Google Sheet, email, thông báo và nút Duyệt.
