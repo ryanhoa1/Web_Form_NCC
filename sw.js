@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jeanic-gate-pwa-v6';
+const CACHE_NAME = 'jeanic-gate-pwa-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -10,10 +10,7 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).then(() =>
-      // Thư viện đọc QR: thiếu file cũng không làm hỏng việc cài app
-      Promise.all(['./zxing-reader.js', './zxing_reader.wasm'].map((f) => cache.add(f).catch(() => {})))
-    ))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
   self.skipWaiting();
 });
