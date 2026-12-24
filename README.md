@@ -8,9 +8,9 @@
 
 ## Các thông số cần điền
 1. Trong `GoogleAppsScript.gs`:
-   - `EMAIL_GIAM_DOC`: Gmail của Giám đốc (Cô bé).
+   - `EMAIL_GIAM_DOC`: Gmail của Giám đốc.
    - `EMAIL_QL_VA_BAO_VE`: Gmail của Quản lý bảo vệ và Bảo vệ cổng.
-   - `DIRECTOR_PIN`: Mã PIN bí mật (mặc định `"6868"`).
+   - `DIRECTOR_PIN`: Mã PIN bí mật .
 2. Trong `index.html`:
    - `GOOGLE_SCRIPT_URL`: URL Web App từ Google Apps Script.
    - `DIRECTOR_PIN`: Điền trùng khớp với mã PIN trong `GoogleAppsScript.gs`.
