@@ -39,22 +39,6 @@
       justify-content: center;
       gap: 10px;
     }
-    header .header-text { flex: 1; min-width: 0; }
-    header { justify-content: flex-start; }
-    .head-gear { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.45); }
-    .role-opt {
-      display: block; width: 100%; text-align: left; margin-top: 10px; padding: 14px;
-      border: 2px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer;
-      font-size: 18px; color: var(--text);
-    }
-    .role-opt span { display: block; font-size: 15px; color: var(--muted); margin-top: 3px; font-weight: 500; }
-    .role-opt.active { border-color: var(--success); background: #f0fff4; }
-    .role-opt.active b::after { content: "  ✔ đang dùng"; color: var(--success); font-size: 15px; }
-    .dir-summary {
-      padding: 18px 14px; border-radius: 12px; margin-bottom: 14px; text-align: center;
-      font-size: 22px; font-weight: 800; border: 2px solid #d69e2e; background: #fefcbf; color: #744210;
-    }
-    .dir-summary.none { border-color: #2f855a; background: #f0fff4; color: #22543d; }
     .topbar { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
     header img {
       width: 38px;
@@ -172,58 +156,43 @@
     .kpi-num { font-size:24px; font-weight: 800; color: var(--primary); }
     .kpi-lbl { font-size:15px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .item-card {
-      background: #fff; border-radius: 16px; margin-bottom: 14px;
-      border: 1px solid #cbd5e0; border-left: 8px solid #d69e2e;
-      box-shadow: 0 2px 8px rgba(27,54,93,0.10); overflow: hidden; scroll-margin-top: 150px;
+      background: #fff;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #a0aec0;
+      border-left: 10px solid #d69e2e;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+      overflow: hidden;
     }
     .item-card.st-ok { border-left-color: #2f855a; }
     .item-card.st-no { border-left-color: #c53030; }
-    .item-card.st-exp { border-left-color: #a0aec0; }
-    .item-card.is-urgent.is-pending { border-left-color: #c53030; }
     .item-card.highlight { outline: 4px solid #2b6cb0; }
-    .ic-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px 0; }
-    .ic-idx { font-size: 14.5px; color: #718096; font-weight: 700; white-space: nowrap; }
-    .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 800; white-space: nowrap; }
-    .pill-wait { background: #fefcbf; color: #744210; border: 1.5px solid #d69e2e; }
-    .pill-ok { background: #c6f6d5; color: #1c4532; border: 1.5px solid #2f855a; }
-    .pill-no { background: #fed7d7; color: #742a2a; border: 1.5px solid #c53030; }
-    .pill-exp { background: #edf2f7; color: #4a5568; border: 1.5px solid #a0aec0; }
-    .ic-ncc { padding: 8px 14px 2px; font-size: 21px; font-weight: 800; color: #1b365d; line-height: 1.3; word-break: break-word; }
-    .ic-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 0; }
-    .tag { font-size: 13.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
-    .tag-new { background: #c53030; color: #fff; }
-    .tag-today { background: #bee3f8; color: #1a365d; }
-    .tag-tmr { background: #e2e8f0; color: #2d3748; }
-    .tag-urg { background: #fed7d7; color: #9b2c2c; border: 1px solid #fc8181; }
-    .tag-boss { background: #e9d8fd; color: #44337a; }
-    .tag-goods { background: #e2e8f0; color: #2d3748; }
-    .tag-exp { background: #fff5f5; color: #9b2c2c; border: 1px solid #feb2b2; }
-    .ic-time { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px; }
-    .tchip { background: #ebf4ff; color: #1a365d; font-size: 18px; font-weight: 800; padding: 7px 12px; border-radius: 10px; white-space: nowrap; }
-    .ic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e2e8f0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-    .ic-cell { background: #fff; padding: 10px 14px; min-width: 0; }
-    .ic-cell.full { grid-column: 1 / -1; }
-    .ic-lbl { font-size: 13.5px; font-weight: 700; color: #718096; }
-    .ic-val { font-size: 18px; font-weight: 700; color: #1a202c; line-height: 1.35; margin-top: 2px; word-break: break-word; }
-    .ic-val small { display: block; font-size: 14.5px; font-weight: 500; color: #4a5568; margin-top: 1px; }
-    .ic-sub { font-size: 14.5px; color: #4a5568; padding: 10px 14px; background: #f7fafc; line-height: 1.5; word-break: break-word; }
-    .ic-lock { padding: 14px; font-size: 16.5px; font-weight: 700; color: #744210; background: #fffaf0; border-top: 1px solid #e2e8f0; line-height: 1.45; }
-    .ic-actions { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid #e2e8f0; }
+    .ic-head { padding: 14px 14px 10px; }
+    .ic-ncc { font-size: 21px; font-weight: 800; color: #1b365d; line-height: 1.3; word-break: break-word; }
+    .badge {
+      display: block;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    .badge-wait { background: #fefcbf; color: #744210; border: 2px solid #d69e2e; }
+    .badge-ok { background: #c6f6d5; color: #1c4532; border: 2px solid #2f855a; }
+    .badge-no { background: #fed7d7; color: #742a2a; border: 2px solid #c53030; }
+    .ic-time { background: #ebf4ff; padding: 12px 14px; font-size: 20px; font-weight: 800; color: #1a365d; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .ic-body { padding: 4px 14px 6px; }
+    .ic-row { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+    .ic-row:last-child { border-bottom: none; }
+    .ic-lbl { font-size: 15px; font-weight: 700; color: #4a5568; }
+    .ic-val { font-size: 19px; font-weight: 600; color: #1a202c; line-height: 1.4; margin-top: 2px; word-break: break-word; }
+    .ic-sub { font-size: 15px; color: #4a5568; padding: 10px 14px; background: #f7fafc; border-top: 1px solid #e2e8f0; line-height: 1.5; word-break: break-word; }
+    .ic-lock { padding: 14px; font-size: 17px; font-weight: 700; color: #744210; background: #fffaf0; border-top: 1px solid #e2e8f0; line-height: 1.45; }
+    .ic-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid #e2e8f0; }
     .ic-actions .btn { margin-top: 0; padding: 16px 8px; font-size: 18px; width: 100%; }
     .ic-actions .btn-no { background: #fff; color: #c53030; border: 2px solid #c53030; }
-    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .chip { border: 2px solid #cbd5e0; background: #fff; border-radius: 12px; padding: 10px 6px; font-size: 16px; font-weight: 700; color: #2d3748; text-align: center; cursor: pointer; }
-    .chip b { font-size: 20px; margin-left: 4px; }
-    .chip.hot { background: #fefcbf; border-color: #d69e2e; color: #744210; }
-    .chip.active { background: #1b365d; border-color: #1b365d; color: #fff; }
-    .next-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #1b365d; color: #fff;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; box-shadow: 0 -3px 10px rgba(0,0,0,0.28); font-size: 17px; font-weight: 700;
-    }
-    .next-bar button { background: #ecc94b; color: #1a202c; border: none; border-radius: 10px; padding: 12px 16px; font-size: 17px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .dir-summary { padding: 14px 12px !important; font-size: 20px !important; }
-    #tab-dash { padding-bottom: 84px; }
     .msg-box {
       background: #f0fff4;
       border: 1px dashed var(--success);
@@ -304,50 +273,29 @@
       padding: 18px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
-
-    /* ===== Giao diện form (điện thoại) ===== */
-    header { padding: 10px 14px; gap: 10px; }
-    header img { width: 42px; height: 42px; }
-    header h1 { font-size: 16px; line-height: 1.25; letter-spacing: 0.2px; }
-    header p { font-size: 13.5px; margin-top: 3px; }
-    .head-gear { width: 42px; height: 42px; font-size: 21px; border-radius: 11px; }
-    .container { padding: 0 14px; margin-top: 14px; }
-    .card { border-radius: 16px; box-shadow: 0 2px 10px rgba(27,54,93,0.08); }
-    .fsec { padding: 14px 16px 6px; margin-bottom: 14px; }
-    .fsec-title {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 18px; font-weight: 800; color: var(--primary);
-      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid #e6eef8;
-    }
-    .fsec-num {
-      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-      background: var(--primary); color: #fff; font-size: 16px; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .fsec .form-group { margin-bottom: 16px; }
-    .fsec label { font-size: 15.5px; font-weight: 700; color: #2d3748; margin-bottom: 6px; }
-    .fsec input, .fsec select, .fsec textarea {
-      min-height: 52px; padding: 12px 14px; font-size: 17px;
-      border: 1.5px solid #cbd5e0; border-radius: 12px; background: #f8fafc; color: #1a202c;
-      -webkit-appearance: none; appearance: none;
-    }
-    .fsec textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
-    .fsec input::placeholder, .fsec textarea::placeholder { color: #a0aec0; }
-    .fsec input:focus, .fsec select:focus, .fsec textarea:focus { background: #fff; border-color: var(--primary-light); }
-    .fsec select {
-      padding-right: 40px;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%231b365d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-      background-repeat: no-repeat; background-position: right 14px center;
-    }
-    .fsec input[type="date"], .fsec input[type="time"] { display: block; }
-    .fsec .row-2 { gap: 12px; }
-    .hint { font-size: 14px; color: var(--muted); margin: -6px 0 14px; line-height: 1.4; }
-    .btn-submit {
-      min-height: 60px; font-size: 17px; line-height: 1.3; border-radius: 14px; margin-top: 4px;
-      background: linear-gradient(135deg, #1b365d 0%, #2b6cb0 100%);
-      box-shadow: 0 6px 16px rgba(27,54,93,0.30);
-    }
-    .btn-submit:active { transform: translateY(1px); }
+    /* Gợi ý tự điền */
+    .ac-wrap { position: relative; }
+    .ac-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: #fff; border: 1px solid var(--primary-light); border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.18); max-height: 260px; overflow-y: auto; margin-top: 2px; }
+    .ac-item { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; cursor: pointer; font-size: 17px; }
+    .ac-item:last-child { border-bottom: none; }
+    .ac-item small { display: block; color: var(--muted); font-size: 14px; }
+    .ac-item.on, .ac-item:hover { background: #ebf8ff; }
+    /* Danh sách người vào */
+    .people-box { border: 2px solid #90cdf4; border-radius: 10px; padding: 12px; margin-bottom: 13px; background: #f7fbff; }
+    .people-head { font-size: 17px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .scan-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .scan-row .btn { margin-top: 0; padding: 12px 6px; font-size: 16px; }
+    .person { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 10px; }
+    .person-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; }
+    .p-del { border: 1px solid #feb2b2; background: #fff5f5; color: var(--danger); border-radius: 8px; padding: 5px 10px; font-size: 14px; cursor: pointer; }
+    .person .form-group { margin-bottom: 8px; }
+    @media (max-width: 480px) { .person .row-2 { grid-template-columns: 1fr; gap: 0; } }
+    .p-info { font-size: 14px; color: var(--muted); line-height: 1.4; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+    .chips span { width: 100%; }
+    .chip { border: 1px solid #90cdf4; background: #ebf8ff; color: #1a365d; border-radius: 20px; padding: 7px 11px; font-size: 15px; cursor: pointer; }
+    .plist { margin: 4px 0 0; padding-left: 22px; }
+    .plist li { padding: 3px 0; }
   </style>
 </head>
 <body>
@@ -357,123 +305,139 @@
   <img src="./icon-192.png" alt="Jeanic Gate Icon" />
   <div class="header-text">
     <h1>KIỂM SOÁT NCC & RA VÀO CỔNG</h1>
-    <p id="headSub">Jeanic Garment</p>
+    <p>Jeanic Garment • Giám đốc (Cô bé) duyệt • QL Bảo vệ & Bảo vệ xem</p>
   </div>
-  <button class="gear-btn head-gear" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
 </header>
 
-<div id="tabsBar" class="tabs hidden">
-  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">📝 Nhập Đăng Ký</button>
-  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">📋 Danh Sách</button>
+<div class="tabs">
+  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">1. Nhập Đăng Ký</button>
+  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
+  <button id="btnTabNotify" class="tab-btn" onclick="switchTab('notify')">3. 🔔 Thông báo</button>
 </div>
 </div>
 
 <div class="container">
+  <!-- BANNER TẠO APP SHORTCUT TRÊN ĐIỆN THOẠI -->
+  <div id="installBanner" class="install-banner">
+    <div class="install-left">
+      <img src="./icon-192.png" alt="App Icon" />
+      <div>
+        <b>Cài App "Cổng Jeanic"</b><br/>
+        <span style="font-size:15px;color:#2c5282;">Tạo icon ngoài màn hình chính xem 1 chạm</span>
+      </div>
+    </div>
+    <button id="installBtn" class="btn btn-primary btn-sm" onclick="handleInstallClick()">+ Cài App</button>
+  </div>
+
   <!-- TAB 1: FORM NHẬP LIỆU -->
   <div id="tab-form">
-    <form id="nccForm">
-
-      <div class="card fsec">
-        <div class="fsec-title"><span class="fsec-num">1</span>Người gửi đăng ký</div>
-        <div class="form-group">
-          <label for="nguoigui">Họ tên - bộ phận <span class="req">*</span></label>
-          <input type="text" id="nguoigui" placeholder="VD: Lan - Hành chính" required />
-        </div>
-        <div class="form-group">
-          <label for="emailgui">Email nhận kết quả duyệt <span class="req">*</span></label>
-          <input type="email" id="emailgui" inputmode="email" placeholder="lan.hc@jeanicgarment.com" required />
-        </div>
-        <div class="form-group">
-          <label for="sdtgui">Số điện thoại liên hệ</label>
-          <input type="tel" id="sdtgui" inputmode="tel" placeholder="0909123456" />
-        </div>
-      </div>
-
-      <div class="card fsec">
-        <div class="fsec-title"><span class="fsec-num">2</span>Thời gian &amp; phân loại</div>
-        <div class="form-group">
-          <label for="loai">Phân loại đối tượng <span class="req">*</span></label>
-          <select id="loai" required>
-            <option value="NCC Kế hoạch">NCC có kế hoạch làm việc trước</option>
-            <option value="Khẩn cấp / Đột xuất">Trường hợp khẩn cấp / đột xuất</option>
-            <option value="Hàng hóa Xuất/Nhập">Hàng hóa xuất / nhập cổng</option>
-            <option value="Sếp Tổng">Đón tiếp Sếp Tổng</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="ngay">Ngày thực hiện <span class="req">*</span></label>
-          <input type="date" id="ngay" required />
-        </div>
+    <div class="card">
+      <form id="nccForm">
         <div class="row-2">
           <div class="form-group">
-            <label for="giovao">Giờ vào <span class="req">*</span></label>
+            <label>Người gửi đăng ký <span class="req">*</span></label>
+            <input type="text" id="nguoigui" placeholder="VD: Lan - Hành chính" required />
+          </div>
+          <div class="form-group">
+            <label>Email người gửi (nhận kết quả duyệt) <span class="req">*</span></label>
+            <input type="email" id="emailgui" placeholder="VD: lan.hc@jeanicgarment.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Số điện thoại liên hệ</label>
+          <input type="text" id="sdtgui" placeholder="VD: 0909123456" />
+        </div>
+
+        <div class="form-group">
+          <label>Phân loại đối tượng <span class="req">*</span></label>
+          <select id="loai" required>
+            <option value="NCC Kế hoạch">1. NCC có kế hoạch làm việc trước</option>
+            <option value="Khẩn cấp / Đột xuất">2. Trường hợp khẩn cấp / đột xuất</option>
+            <option value="Hàng hóa Xuất/Nhập">3. Hàng hóa xuất / nhập cổng</option>
+            <option value="Sếp Tổng">4. Đón tiếp Sếp Tổng</option>
+          </select>
+        </div>
+
+        <div class="row-3">
+          <div class="form-group">
+            <label>Ngày thực hiện <span class="req">*</span></label>
+            <input type="date" id="ngay" required />
+          </div>
+          <div class="form-group">
+            <label>Giờ vào <span class="req">*</span></label>
             <input type="time" id="giovao" value="08:00" required />
           </div>
           <div class="form-group">
-            <label for="giora">Giờ ra <span class="req">*</span></label>
+            <label>Giờ ra <span class="req">*</span></label>
             <input type="time" id="giora" value="11:30" required />
           </div>
         </div>
-      </div>
 
-      <div class="card fsec">
-        <div class="fsec-title"><span class="fsec-num">3</span>Đơn vị &amp; người vào cổng</div>
         <div class="form-group">
-          <label for="bophan">Bộ phận đón tiếp <span class="req">*</span></label>
+          <label>Bộ phận đăng ký / đón tiếp <span class="req">*</span></label>
           <input type="text" id="bophan" placeholder="VD: Kỹ thuật, Kho, Hành chính..." required />
         </div>
+
         <div class="form-group">
-          <label for="tenncc">Tên công ty NCC / Đơn vị <span class="req">*</span></label>
+          <label>Tên công ty NCC / Đơn vị <span class="req">*</span></label>
           <input type="text" id="tenncc" placeholder="VD: Công ty TNHH Cơ Điện ABC" required />
         </div>
-        <div class="form-group">
-          <label for="nguoivao">Họ tên người vào / Tài xế <span class="req">*</span></label>
-          <input type="text" id="nguoivao" placeholder="VD: Nguyễn Văn A" required />
+
+        <div class="people-box">
+          <div class="people-head">👥 Người vào / Tài xế (<span id="peopleCount">1</span> người)</div>
+          <div class="scan-row">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('cccdCamera').click()">📷 Chụp CCCD</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('cccdUpload').click()">🖼️ Tải ảnh CCCD (nhiều)</button>
+          </div>
+          <input type="file" id="cccdCamera" accept="image/*" capture="environment" class="hidden" />
+          <input type="file" id="cccdUpload" accept="image/*" multiple class="hidden" />
+          <div class="p-info" style="margin-top:6px;">Chụp rõ, gần, đủ sáng mặt có <b>mã QR</b> (CCCD gắn chip: mặt trước; thẻ Căn cước mới: mặt sau). Ảnh chỉ đọc trên máy này, không gửi đi đâu.</div>
+          <div id="scanMsg" class="push-msg info hidden"></div>
+          <div id="peopleList"></div>
+          <div id="teamChips" class="chips"></div>
+          <button type="button" class="btn btn-outline" onclick="addPerson(null, true)">➕ Thêm người</button>
         </div>
-        <div class="form-group">
-          <label for="cccd">Số CCCD / Giấy tờ <span class="req">*</span></label>
-          <input type="text" id="cccd" inputmode="numeric" placeholder="VD: 079090001234" required />
-        </div>
+
         <div class="row-2">
           <div class="form-group">
-            <label for="bienso">Biển số xe</label>
-            <input type="text" id="bienso" placeholder="51C-123.45" />
+            <label>Biển số xe (nếu có)</label>
+            <input type="text" id="bienso" placeholder="VD: 51C-123.45" />
           </div>
           <div class="form-group">
-            <label for="dungcu">Mang theo</label>
-            <input type="text" id="dungcu" placeholder="01 laptop..." />
+            <label>Dụng cụ / Tài sản mang theo</label>
+            <input type="text" id="dungcu" placeholder="VD: 01 laptop, đồ nghề" />
           </div>
         </div>
-        <div class="hint">Biển số xe để trống nếu đi bộ. Mang theo: dụng cụ / tài sản.</div>
-      </div>
 
-      <div class="card fsec">
-        <div class="fsec-title"><span class="fsec-num">4</span>Nội dung công việc</div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label for="noidung">Công việc / Hàng hóa <span class="req">*</span></label>
-          <textarea id="noidung" rows="3" placeholder="VD: Bảo trì máy may Xưởng 1 / Nhập 50 cuộn vải..." required></textarea>
+        <div class="form-group">
+          <label>Nội dung công việc / Hàng hóa <span class="req">*</span></label>
+          <textarea id="noidung" rows="2" placeholder="VD: Bảo trì máy may Xưởng 1 / Nhập 50 cuộn vải..." required></textarea>
         </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary">GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC</button>
+      </form>
+
+      <div id="resultBox" class="hidden">
+        <div class="msg-box" id="zaloMsg"></div>
+        <button type="button" class="btn btn-success" onclick="copyMessage()">COPY TIN NHẮN ZALO (NẾU CẦN NHẮN THÊM)</button>
       </div>
-
-      <button type="submit" id="submitBtn" class="btn btn-primary btn-submit">GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC</button>
-    </form>
-
-    <div id="resultBox" class="card hidden" style="margin-top:16px;">
-      <div class="msg-box" id="zaloMsg" style="margin-top:0;"></div>
-      <button type="button" class="btn btn-success" onclick="copyMessage()">COPY TIN NHẮN ZALO (NẾU CẦN NHẮN THÊM)</button>
     </div>
   </div>
 
-  <!-- TAB 2: DANH SÁCH (Giám đốc = duyệt đơn, Theo dõi / Người tạo = chỉ xem) -->
+  <!-- TAB 2: DASHBOARD TỔNG HỢP & PHÂN QUYỀN -->
   <div id="tab-dash" class="hidden">
+    <div id="roleBanner" class="role-banner role-view">
+      <span id="roleText">👁️ <b>Chế độ Chỉ Xem</b> (QL Bảo vệ / Bảo vệ cổng)</span>
+      <button id="gearBtn" class="gear-btn" onclick="openSettings()" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
+    </div>
+
     <div class="status-bar">
       <span id="syncStatus">Đang kết nối dữ liệu...</span>
       <button class="btn btn-outline btn-sm" onclick="loadFromServer()">↻ Làm mới</button>
     </div>
 
-    <div id="dirSummary" class="dir-summary hidden"></div>
-
-    <div id="kpiGrid" class="kpi-grid">
+    <div class="kpi-grid">
       <div class="kpi-box">
         <div class="kpi-num" id="kpiTotal">0</div>
         <div class="kpi-lbl">Tổng lượt đăng ký</div>
@@ -492,53 +456,50 @@
       </div>
     </div>
 
-    <input type="hidden" id="filterStatus" value="ALL" />
-    <div id="chipBar" class="chips"></div>
+    <div class="card" style="padding: 12px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <select id="filterStatus" style="width:100%;" onchange="renderDashboard()">
+          <option value="ALL">Tất cả trạng thái</option>
+          <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
+          <option value="Đã duyệt">Đã duyệt</option>
+          <option value="Không duyệt">Không duyệt</option>
+        </select>
+      </div>
+    </div>
 
     <div id="recordList"></div>
   </div>
+  <!-- TAB 3: CÀI ĐẶT THÔNG BÁO ĐẨY (WEB PUSH) -->
+  <div id="tab-notify" class="hidden">
+    <div class="card">
+      <h3 style="margin:0 0 4px;color:#1b365d;font-size:18px;">🔔 Thông báo trên điện thoại</h3>
+      <p style="margin:0 0 12px;font-size:16px;color:#4a5568;line-height:1.5;">
+        Bật để điện thoại này tự nhận thông báo khi có yêu cầu mới hoặc có kết quả duyệt, không cần mở email.
+      </p>
+      <div style="font-size:16px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
 
-  <div id="nextBar" class="next-bar hidden">
-    <span id="nextBarText"></span>
-    <button onclick="goNextPending()">Đơn tiếp ▼</button>
-  </div>
-</div>
-
-<!-- MODAL CÀI ĐẶT (BÁNH RĂNG): vai trò, thông báo, xuất Excel, cài app -->
-<div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
-  <div class="modal-box" style="max-height:92vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;color:#1b365d;font-size:20px;">⚙️ Cài đặt</h3>
-      <button class="btn btn-outline btn-sm" onclick="closeSettings()">✕ Đóng</button>
-    </div>
-
-    <div class="set-sec">
-      <h4>👤 Bạn là ai? (vai trò trên máy này)</h4>
-      <div id="roleHint" class="push-msg info hidden" style="margin-top:0;">👋 Chọn vai trò để app hiện đúng màn hình cho bạn. Chỉ cần chọn 1 lần.</div>
-      <button class="role-opt" data-role="nguoitao" onclick="chooseRole('nguoitao')"><b>📝 Người tạo đăng ký</b><span>Bộ phận / người gửi đăng ký NCC, xem danh sách</span></button>
-      <button class="role-opt" data-role="theodoi" onclick="chooseRole('theodoi')"><b>👁️ Người theo dõi</b><span>QL Bảo vệ / Bảo vệ cổng - chỉ xem danh sách</span></button>
-      <button class="role-opt" data-role="giamdoc" onclick="chooseRole('giamdoc')"><b>✅ Giám đốc (Cô bé)</b><span>Chỉ hiện màn hình duyệt đơn (cần mã PIN)</span></button>
-      <div id="setPinBox" class="hidden" style="margin-top:12px;">
-        <label for="dirPinInput">Mã PIN Giám đốc</label>
-        <input type="password" id="dirPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mã PIN" onkeydown="if(event.key==='Enter')confirmDirector()" />
-        <label class="remember-row"><input type="checkbox" id="dirRemember" checked /> Ghi nhớ trên máy này (không hỏi lại)</label>
-        <div id="dirPinErr" class="push-msg err hidden">❌ Sai Mã PIN!</div>
-        <button class="btn btn-primary" onclick="confirmDirector()">Xác nhận Giám đốc</button>
-      </div>
-    </div>
-
-    <div class="set-sec">
-      <h4>🔔 Thông báo trên điện thoại</h4>
-      <p style="margin:0 0 10px;font-size:16px;color:#4a5568;line-height:1.5;">Tự nhận thông báo khi có đơn mới hoặc có kết quả duyệt, không cần mở email.</p>
-      <div style="font-size:17px;margin-bottom:10px;">Trạng thái máy này: <span id="pushStatus" class="push-status">Chưa bật</span></div>
       <div id="iosHint" class="push-msg info hidden">
         <b>iPhone:</b> cần iOS 16.4 trở lên và phải <b>thêm app vào Màn hình chính</b> rồi mở app từ icon đó mới bật được thông báo.
-        Bấm <b>Chia sẻ ⬆️ &gt; Thêm vào MH chính</b>, sau đó mở app từ icon và vào lại đây.
+        Bấm <b>Chia sẻ ⬆️ &gt; Thêm vào MH chính</b>, sau đó mở app từ icon và quay lại tab này.
       </div>
-      <div id="pushEmailBox" class="form-group" style="margin-top:12px;">
+
+      <div class="form-group" style="margin-top:12px;">
+        <label>Bạn nhận thông báo với vai trò nào?</label>
+        <select id="pushRole" onchange="onPushRoleChange()">
+          <option value="nguoigui">Bộ phận / Người đăng ký (nhận kết quả duyệt đơn của mình)</option>
+          <option value="baove">QL Bảo vệ / Bảo vệ cổng (xem đơn mới + kết quả duyệt)</option>
+          <option value="giamdoc">Giám đốc (Cô bé) - nhận đơn cần duyệt, có nút Duyệt / Từ chối</option>
+        </select>
+      </div>
+      <div id="pushEmailBox" class="form-group">
         <label>Email đã dùng khi đăng ký <span class="req">*</span></label>
         <input type="email" id="pushEmail" placeholder="VD: lan.hc@jeanicgarment.com" />
       </div>
+      <div id="pushPinBox" class="form-group hidden">
+        <label>Mã PIN Giám đốc <span class="req">*</span></label>
+        <input type="password" id="pushPin" inputmode="numeric" placeholder="Nhập mã PIN" autocomplete="off" />
+      </div>
+
       <button id="pushEnableBtn" class="btn btn-primary" onclick="enablePush()">🔔 BẬT THÔNG BÁO TRÊN MÁY NÀY</button>
       <div style="display:flex;gap:8px;margin-top:8px;">
         <button id="pushTestBtn" class="btn btn-outline" style="margin-top:0;" onclick="testPush()">Gửi thử</button>
@@ -546,15 +507,35 @@
       </div>
       <div id="pushMsg" class="push-msg hidden"></div>
     </div>
+  </div>
+</div>
 
-    <div id="setExportSec" class="set-sec">
-      <h4>📊 Dữ liệu</h4>
-      <button class="btn btn-success" style="margin-top:0;" onclick="exportCSV()">⬇️ Xuất Excel (CSV)</button>
+<!-- MODAL CÀI ĐẶT (BÁNH RĂNG) -->
+<div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
+  <div class="modal-box" style="max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;color:#1b365d;font-size:20px;">⚙️ Cài đặt</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeSettings()">✕ Đóng</button>
     </div>
 
-    <div id="installSec" class="set-sec">
-      <h4>📲 Cài App ra màn hình chính</h4>
-      <button id="installBtn" class="btn btn-primary" style="margin-top:0;" onclick="handleInstallClick()">+ Cài App "Cổng Jeanic"</button>
+    <div class="set-sec">
+      <h4>🔑 Quyền Giám đốc (Cô bé)</h4>
+      <div id="setDirOn" class="hidden">
+        <div class="push-msg ok" style="margin-top:0;">✅ Đã đăng nhập quyền Giám đốc trên máy này. Sẽ không hỏi lại mật khẩu.</div>
+        <button class="btn btn-outline" onclick="lockDirector()">🔒 Đăng xuất / Khóa lại</button>
+      </div>
+      <div id="setDirOff">
+        <label for="dirPinInput">Mã PIN Giám đốc</label>
+        <input type="password" id="dirPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mã PIN" onkeydown="if(event.key==='Enter')unlockDirector()" />
+        <label class="remember-row"><input type="checkbox" id="dirRemember" checked /> Ghi nhớ trên máy này (không hỏi lại)</label>
+        <div id="dirPinErr" class="push-msg err hidden">❌ Sai Mã PIN!</div>
+        <button class="btn btn-primary" onclick="unlockDirector()">Đăng nhập Giám đốc</button>
+      </div>
+    </div>
+
+    <div class="set-sec">
+      <h4>📊 Dữ liệu</h4>
+      <button class="btn btn-success" style="margin-top:0;" onclick="exportCSV()">⬇️ Xuất Excel (CSV)</button>
     </div>
   </div>
 </div>
@@ -601,7 +582,7 @@
 
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   if (isStandalone) {
-    document.getElementById("installSec").classList.add("hidden");
+    document.getElementById("installBanner").classList.add("hidden");
   }
 
   let deferredPrompt = null;
@@ -616,7 +597,7 @@
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === "accepted") {
-        document.getElementById("installSec").classList.add("hidden");
+        document.getElementById("installBanner").classList.add("hidden");
       }
       deferredPrompt = null;
     } else {
@@ -631,24 +612,19 @@
   const STORAGE_KEY = "ncc_gate_records_jeanic_v3";
   let allRecords = [];
   let highlightRecordId = "";
-  // Vai trò trên máy này: nguoitao | theodoi | giamdoc (nhớ lâu dài, chỉ hỏi lại khi đổi vai trò)
-  function readRole() {
-    try {
-      let r = localStorage.getItem("app_role") || sessionStorage.getItem("app_role") || "";
-      if (!r && localStorage.getItem("director_unlocked") === "true") r = "giamdoc"; // nâng cấp từ bản cũ
-      return r;
-    } catch (e) { return ""; }
+  // Đăng nhập Giám đốc được nhớ lâu dài trên máy (localStorage) cho tới khi bấm "Khóa lại"
+  function readDirectorFlag() {
+    try { return localStorage.getItem("director_unlocked") === "true" || sessionStorage.getItem("director_unlocked") === "true"; }
+    catch (e) { return false; }
   }
-  function writeRole(role, remember) {
+  function writeDirectorFlag(on, remember) {
     try {
-      ["app_role", "director_unlocked"].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
-      (remember === false ? sessionStorage : localStorage).setItem("app_role", role);
+      localStorage.removeItem("director_unlocked");
+      sessionStorage.removeItem("director_unlocked");
+      if (on) (remember === false ? sessionStorage : localStorage).setItem("director_unlocked", "true");
     } catch (e) {}
   }
-  let appRole = readRole();
-  let isDirectorUnlocked = (appRole === "giamdoc");
-  let currentTab = "form";
-  let lastAppliedRole = "";
+  let isDirectorUnlocked = readDirectorFlag();
 
   document.getElementById("ngay").valueAsDate = new Date();
 
@@ -685,51 +661,38 @@
     };
   }
 
-  function roleKey() { return appRole || "nguoitao"; }
-
-  // Áp giao diện theo vai trò: Giám đốc chỉ thấy màn hình duyệt, Người theo dõi chỉ thấy danh sách, Người tạo có form + danh sách
-  function applyRole() {
-    const role = roleKey();
-    isDirectorUnlocked = (role === "giamdoc");
-    const sub = { nguoitao: "Người đăng ký", theodoi: "Người theo dõi", giamdoc: "Giám đốc • Duyệt đơn" }[role];
-    document.getElementById("headSub").textContent = sub;
-    document.getElementById("tabsBar").classList.toggle("hidden", role !== "nguoitao");
-    document.getElementById("kpiGrid").classList.toggle("hidden", role === "giamdoc");
-    document.getElementById("setExportSec").classList.toggle("hidden", role === "nguoitao");
-    document.querySelectorAll(".role-opt").forEach(b => b.classList.toggle("active", b.dataset.role === role && (role !== "nguoitao" || !!appRole)));
-    if (lastAppliedRole !== role) {
-      document.getElementById("filterStatus").value = (role === "giamdoc") ? "Chờ duyệt" : "ALL";
-      lastAppliedRole = role;
+  function updateRoleUI() {
+    const banner = document.getElementById("roleBanner");
+    const roleText = document.getElementById("roleText");
+    if (isDirectorUnlocked) {
+      banner.className = "role-banner role-director";
+      roleText.innerHTML = "✅ <b>Quyền Giám đốc (Cô bé)</b><br/>Đã mở khóa phê duyệt";
+    } else {
+      banner.className = "role-banner role-view";
+      roleText.innerHTML = "👁️ <b>Chế độ Chỉ Xem</b><br/>(QL Bảo vệ & Bảo vệ cổng)";
     }
-    onPushRoleChange();
-    switchTab(role === "nguoitao" ? (currentTab || "form") : "dash");
+    document.getElementById("setDirOn").classList.toggle("hidden", !isDirectorUnlocked);
+    document.getElementById("setDirOff").classList.toggle("hidden", isDirectorUnlocked);
   }
 
-  function chooseRole(role) {
-    if (role === "giamdoc" && appRole !== "giamdoc") {
-      document.getElementById("setPinBox").classList.remove("hidden");
-      document.getElementById("dirPinErr").classList.add("hidden");
-      const inp = document.getElementById("dirPinInput");
-      inp.value = "";
-      inp.focus();
-      return;
-    }
-    document.getElementById("setPinBox").classList.add("hidden");
-    appRole = role;
-    writeRole(role, true);
-    if (role === "nguoitao") currentTab = "form";
-    applyRole();
-    closeSettings();
+  function openSettings() {
+    updateRoleUI();
+    document.getElementById("dirPinInput").value = "";
+    document.getElementById("dirPinErr").classList.add("hidden");
+    document.getElementById("settingsModal").classList.remove("hidden");
+  }
+  function closeSettings() {
+    document.getElementById("settingsModal").classList.add("hidden");
   }
 
-  function confirmDirector() {
+  function unlockDirector() {
     const input = document.getElementById("dirPinInput");
     if (input.value.trim() === DIRECTOR_PIN) {
-      appRole = "giamdoc";
-      writeRole("giamdoc", document.getElementById("dirRemember").checked);
+      isDirectorUnlocked = true;
+      writeDirectorFlag(true, document.getElementById("dirRemember").checked);
       input.value = "";
-      document.getElementById("setPinBox").classList.add("hidden");
-      applyRole();
+      updateRoleUI();
+      renderDashboard();
       closeSettings();
     } else {
       document.getElementById("dirPinErr").classList.remove("hidden");
@@ -737,18 +700,12 @@
     }
   }
 
-  function openSettings() {
-    document.getElementById("setPinBox").classList.add("hidden");
-    document.getElementById("dirPinInput").value = "";
-    document.getElementById("roleHint").classList.toggle("hidden", !!appRole);
-    document.querySelectorAll(".role-opt").forEach(b => b.classList.toggle("active", !!appRole && b.dataset.role === roleKey()));
-    try { renderPushUI(); } catch (e) {}
-    document.getElementById("settingsModal").classList.remove("hidden");
-  }
-  function closeSettings() {
-    document.getElementById("settingsModal").classList.add("hidden");
-    // Đóng mà chưa chọn vai trò -> mặc định Người tạo đăng ký, không hỏi lại
-    if (!appRole) { appRole = "nguoitao"; writeRole("nguoitao", true); applyRole(); }
+  function lockDirector() {
+    isDirectorUnlocked = false;
+    writeDirectorFlag(false);
+    updateRoleUI();
+    renderDashboard();
+    closeSettings();
   }
 
   function getLocalRecords() {
@@ -786,12 +743,17 @@
   }
 
   function switchTab(tab) {
-    currentTab = tab;
     document.getElementById("btnTabForm").classList.toggle("active", tab === "form");
     document.getElementById("btnTabDash").classList.toggle("active", tab === "dash");
+    document.getElementById("btnTabNotify").classList.toggle("active", tab === "notify");
     document.getElementById("tab-form").classList.toggle("hidden", tab !== "form");
     document.getElementById("tab-dash").classList.toggle("hidden", tab !== "dash");
+    document.getElementById("tab-notify").classList.toggle("hidden", tab !== "notify");
+    if (tab === "notify") {
+      renderPushUI();
+    }
     if (tab === "dash") {
+      updateRoleUI();
       loadFromServer();
     }
   }
@@ -801,23 +763,27 @@
     if (p.id) highlightRecordId = p.id;
 
     if (p.pin && p.pin.trim() === DIRECTOR_PIN) {
-      appRole = "giamdoc";
-      writeRole("giamdoc", true);
+      isDirectorUnlocked = true;
+      writeDirectorFlag(true, true);
       if (window.history && window.history.replaceState) {
         const cleanUrl = window.location.origin + window.location.pathname + "#dash";
         window.history.replaceState({}, document.title, cleanUrl);
       }
     }
 
-    if (roleKey() === "nguoitao" && (p.view === "dash" || p.id)) currentTab = "dash";
-    applyRole();
+    updateRoleUI();
 
-    if (window.location.hash.indexOf("notify") === 1) openSettings();
+    if (window.location.hash.indexOf("notify") === 1) {
+      switchTab("notify");
+    } else if (p.view === "dash" || p.pin || p.id) {
+      switchTab("dash");
+    } else {
+      allRecords = getLocalRecords();
+    }
   }
 
   window.addEventListener("hashchange", handleRouting);
   handleRouting();
-  if (!appRole && !window.location.hash) setTimeout(openSettings, 300); // lần đầu mở app: hỏi vai trò
 
   document.getElementById("nccForm").addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -831,6 +797,25 @@
     const giovaoVal = document.getElementById("giovao").value;
     const gioraVal = document.getElementById("giora").value;
     const khungGioStr = `${giovaoVal} - ${gioraVal}`;
+
+    const people = collectPeople();
+    const dup = people.find((p, i) => people.findIndex(q => q.cccd === p.cccd) !== i);
+    if (!people.length || people.some(p => !p.ten || !p.cccd) || dup) {
+      alert(dup ? "Số CCCD " + dup.cccd + " đang bị nhập 2 lần." : "Vui lòng nhập đủ họ tên và số CCCD cho từng người.");
+      btn.disabled = false;
+      btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+      return;
+    }
+
+    const warns = [...$("peopleList").children].map((d, i) => {
+      const t = d.querySelector(".p-check").textContent;
+      return t.startsWith("⚠️") ? "Người " + (i + 1) + ": " + t.slice(3) : "";
+    }).filter(Boolean);
+    if (warns.length && !confirm("Cần kiểm tra lại:\n\n" + warns.join("\n") + "\n\nVẫn gửi đăng ký?")) {
+      btn.disabled = false;
+      btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+      return;
+    }
 
     localStorage.setItem("saved_nguoigui", nguoiguiVal);
     localStorage.setItem("saved_emailgui", emailguiVal);
@@ -849,8 +834,9 @@
       gio: khungGioStr,
       bophan: document.getElementById("bophan").value,
       tenncc: document.getElementById("tenncc").value,
-      nguoivao: document.getElementById("nguoivao").value,
-      cccd: document.getElementById("cccd").value,
+      // Nhiều người: nối bằng "; " (cùng thứ tự) để Google Sheet / Code.gs cũ vẫn dùng được
+      nguoivao: people.map(p => p.ten + (p.namsinh ? " (sn " + p.namsinh + ")" : "")).join("; "),
+      cccd: people.map(p => p.cccd).join("; "),
       bienso: document.getElementById("bienso").value || "Đi bộ",
       dungcu: document.getElementById("dungcu").value || "Không",
       noidung: document.getElementById("noidung").value,
@@ -878,7 +864,7 @@
 - Phân loại: ${rec.loai}
 - Bộ phận: ${rec.bophan}
 - Đơn vị NCC: ${rec.tenncc}
-- Người vào: ${rec.nguoivao} (CCCD: ${rec.cccd})
+- Người vào (${people.length}): ${people.map((p, i) => "\n   " + (i + 1) + ". " + p.ten + " - CCCD: " + p.cccd).join("")}
 - Biển số xe: ${rec.bienso}
 - Thời gian: ${rec.gio} ngày ${formatDisplayDate(rec.ngay)}
 - Nội dung: ${rec.noidung}
@@ -886,7 +872,6 @@
 
     document.getElementById("zaloMsg").textContent = msg;
     document.getElementById("resultBox").classList.remove("hidden");
-    document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "center" });
     btn.disabled = false;
     btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
     document.getElementById("nccForm").reset();
@@ -896,6 +881,7 @@
     document.getElementById("nguoigui").value = nguoiguiVal;
     document.getElementById("emailgui").value = emailguiVal;
     document.getElementById("sdtgui").value = sdtguiVal;
+    resetPeople();
   });
 
   function copyMessage() {
@@ -936,13 +922,9 @@
     if (idx !== -1) {
       const blocked = approveBlockReason(allRecords[idx]);
       if (blocked) { alert("⛔ " + blocked); renderDashboard(); return; }
-      // Duyệt/Từ chối là quyết định cuối cùng (không sửa lại được) nên hỏi xác nhận để tránh bấm nhầm
-      const ask = (newStatus === "Đã duyệt" ? "DUYỆT" : "TỪ CHỐI") + " đơn của:\n" + allRecords[idx].tenncc + "\n(" + allRecords[idx].nguoivao + ")?\n\nSau khi xác nhận sẽ KHÔNG sửa lại được.";
-      if (!confirm(ask)) return;
       allRecords[idx].trangthai = newStatus;
       saveLocalRecords(allRecords);
       renderDashboard();
-      showToast((newStatus === "Đã duyệt" ? "✔ Đã duyệt: " : "✖ Đã từ chối: ") + allRecords[idx].tenncc);
 
       const baseUrl = window.location.origin + window.location.pathname;
 
@@ -971,137 +953,32 @@
     return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
 
-  // ----- Chống sót đơn: đánh dấu MỚI, sắp xếp đơn chờ lên đầu, đếm, nhảy tới đơn tiếp, tự làm mới -----
-  const SEEN_KEY = "seen_record_ids_v1";
-  let seenSet = null, seenTimer = null, prevPendingIds = null;
-
-  function loadSeen() {
-    try { const raw = localStorage.getItem(SEEN_KEY); return raw === null ? null : new Set(JSON.parse(raw)); }
-    catch (e) { return null; }
-  }
-  function saveSeen() {
-    try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seenSet])); } catch (e) {}
-  }
-
-  function setFilter(v) {
-    document.getElementById("filterStatus").value = v;
-    renderDashboard();
-  }
-
-  function ymdPlus(n) {
-    const d = new Date(); d.setDate(d.getDate() + n);
-    return toYMD(d);
-  }
-
-  function sortRecords(list) {
-    const today = todayYMD();
-    const rank = r => r.trangthai === "Chờ duyệt" ? ((toYMD(r.ngay) < today) ? 1 : 0) : 2;
-    return list.sort((a, b) => {
-      if (highlightRecordId) {
-        if (a.id === highlightRecordId) return -1;
-        if (b.id === highlightRecordId) return 1;
-      }
-      const ra = rank(a), rb = rank(b);
-      if (ra !== rb) return ra - rb;
-      const da = toYMD(a.ngay), db = toYMD(b.ngay);
-      if (ra === 2) return da === db ? String(b.gio || "").localeCompare(String(a.gio || "")) : (da < db ? 1 : -1);
-      return da === db ? String(a.gio || "").localeCompare(String(b.gio || "")) : (da < db ? -1 : 1);
-    });
-  }
-
   function renderDashboard() {
-    const today = todayYMD(), tomorrow = ymdPlus(1);
-    const pendingAll = allRecords.filter(x => x.trangthai === "Chờ duyệt");
-    const waitingNow = pendingAll.filter(x => !approveBlockReason(x));
-    const doneAll = allRecords.filter(x => x.trangthai === "Đã duyệt" || x.trangthai === "Không duyệt");
-    const todayAll = allRecords.filter(x => toYMD(x.ngay) === today);
-
-    const sumEl = document.getElementById("dirSummary");
-    sumEl.classList.toggle("hidden", !isDirectorUnlocked);
-    sumEl.classList.toggle("none", waitingNow.length === 0);
-    sumEl.textContent = waitingNow.length > 0 ? ("⏳ Có " + waitingNow.length + " đơn chờ bạn duyệt") : "✅ Không có đơn nào chờ duyệt";
     document.getElementById("kpiTotal").textContent = allRecords.length;
-    document.getElementById("kpiWait").textContent = pendingAll.length;
+    document.getElementById("kpiWait").textContent = allRecords.filter(x => x.trangthai === "Chờ duyệt").length;
     document.getElementById("kpiOk").textContent = allRecords.filter(x => x.trangthai === "Đã duyệt").length;
     document.getElementById("kpiUrgent").textContent = allRecords.filter(x => x.loai === "Khẩn cấp / Đột xuất").length;
 
-    // Nút lọc nhanh có số đếm
-    let filter = document.getElementById("filterStatus").value;
-    if (["ALL", "Chờ duyệt", "Hôm nay", "Đã xử lý"].indexOf(filter) < 0) filter = "ALL";
-    const chips = [
-      ["Chờ duyệt", "⏳ Chờ duyệt", pendingAll.length, pendingAll.length > 0],
-      ["Hôm nay", "📅 Hôm nay", todayAll.length, false],
-      ["Đã xử lý", "✔ Đã xử lý", doneAll.length, false],
-      ["ALL", "📋 Tất cả", allRecords.length, false]
-    ];
-    document.getElementById("chipBar").innerHTML = chips.map(c =>
-      `<button type="button" class="chip ${c[3] ? "hot" : ""} ${filter === c[0] ? "active" : ""}" onclick="setFilter('${c[0]}')">${c[1]}<b>${c[2]}</b></button>`
-    ).join("");
+    const filter = document.getElementById("filterStatus").value;
+    let filtered = filter === "ALL" ? [...allRecords] : allRecords.filter(x => x.trangthai === filter);
 
-    let filtered;
-    if (filter === "ALL") filtered = [...allRecords];
-    else if (filter === "Hôm nay") filtered = todayAll;
-    else if (filter === "Đã xử lý") filtered = doneAll;
-    else filtered = pendingAll;
-    sortRecords(filtered);
-
-    // Đánh dấu đơn MỚI (chưa từng xem trên máy này)
-    if (seenSet === null && allRecords.length) {
-      seenSet = loadSeen();
-      if (seenSet === null) { seenSet = new Set(allRecords.map(r => r.id)); saveSeen(); }
+    if (highlightRecordId) {
+      filtered.sort((a, b) => (a.id === highlightRecordId ? -1 : b.id === highlightRecordId ? 1 : 0));
     }
-    const isNewRec = r => !!seenSet && !seenSet.has(r.id) && r.trangthai === "Chờ duyệt";
-    if (seenSet && allRecords.some(r => !seenSet.has(r.id)) && !seenTimer) {
-      seenTimer = setTimeout(() => { allRecords.forEach(r => seenSet.add(r.id)); saveSeen(); seenTimer = null; }, 8000);
-    }
-
-    // Có đơn mới chờ duyệt vừa về -> báo ngay
-    const pendingIds = new Set(waitingNow.map(r => r.id));
-    if (prevPendingIds) {
-      const fresh = [...pendingIds].filter(id => !prevPendingIds.has(id));
-      if (fresh.length) {
-        showToast("🆕 Có " + fresh.length + " đơn mới chờ duyệt");
-        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
-      }
-    }
-    prevPendingIds = pendingIds;
-    try {
-      if (isDirectorUnlocked && navigator.setAppBadge) { waitingNow.length ? navigator.setAppBadge(waitingNow.length) : navigator.clearAppBadge(); }
-    } catch (e) {}
-
-    // Thanh "Đơn tiếp" cố định phía dưới cho Giám đốc
-    const nextBar = document.getElementById("nextBar");
-    const dashVisible = !document.getElementById("tab-dash").classList.contains("hidden");
-    nextBar.classList.toggle("hidden", !(isDirectorUnlocked && dashVisible && waitingNow.length > 0));
-    document.getElementById("nextBarText").textContent = "⏳ Còn " + waitingNow.length + " đơn chờ duyệt";
 
     const container = document.getElementById("recordList");
     if (!filtered.length) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:#718096;font-size:18px;">${filter === "Chờ duyệt" ? "✅ Không có đơn nào đang chờ duyệt." : "Chưa có dữ liệu phù hợp."}</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center;color:#718096;">Chưa có dữ liệu phù hợp.</div>`;
       return;
     }
 
-    const actionable = filtered.filter(r => r.trangthai === "Chờ duyệt" && !approveBlockReason(r));
     container.innerHTML = filtered.map(r => {
       const isOk = r.trangthai === "Đã duyệt", isNo = r.trangthai === "Không duyệt";
+      const badgeCls = isOk ? "badge-ok" : (isNo ? "badge-no" : "badge-wait");
+      const stCls = isOk ? "st-ok" : (isNo ? "st-no" : "");
+      const hlCls = (r.id === highlightRecordId) ? "highlight" : "";
       const blockReason = approveBlockReason(r);
-      const isPending = !isOk && !isNo;
-      const expired = isPending && !!blockReason;
-      const stCls = isOk ? "st-ok" : isNo ? "st-no" : expired ? "st-exp" : "";
-      const pillCls = isOk ? "pill-ok" : isNo ? "pill-no" : expired ? "pill-exp" : "pill-wait";
-      const pillTxt = isOk ? "✔ ĐÃ DUYỆT" : isNo ? "✖ KHÔNG DUYỆT" : expired ? "⌛ QUÁ NGÀY" : "⏳ CHỜ DUYỆT";
-      const d = toYMD(r.ngay);
-      const tags = [];
-      if (isNewRec(r)) tags.push('<span class="tag tag-new">🆕 MỚI</span>');
-      if (r.loai === "Khẩn cấp / Đột xuất") tags.push('<span class="tag tag-urg">🚨 KHẨN CẤP</span>');
-      if (r.loai === "Sếp Tổng") tags.push('<span class="tag tag-boss">⭐ SẾP TỔNG</span>');
-      if (r.loai === "Hàng hóa Xuất/Nhập") tags.push('<span class="tag tag-goods">📦 HÀNG HÓA</span>');
-      if (d === today) tags.push('<span class="tag tag-today">HÔM NAY</span>');
-      else if (d === tomorrow) tags.push('<span class="tag tag-tmr">NGÀY MAI</span>');
-      if (expired) tags.push('<span class="tag tag-exp">Không duyệt được (đã qua ngày)</span>');
-      const ai = actionable.indexOf(r);
-      const idxTxt = (isPending && ai >= 0) ? `Đơn ${ai + 1}/${actionable.length}` : "";
-      const cell = (cls, l, v) => `<div class="ic-cell ${cls}"><div class="ic-lbl">${l}</div><div class="ic-val">${v}</div></div>`;
+      const badgeTxt = isOk ? "✔ ĐÃ DUYỆT" : (isNo ? "✖ KHÔNG DUYỆT" : (blockReason ? "⌛ QUÁ NGÀY - KHÔNG DUYỆT ĐƯỢC" : "⏳ CHỜ GIÁM ĐỐC DUYỆT"));
       const actionButtons = (isDirectorUnlocked && blockReason) ? `
         <div class="ic-lock">🔒 ${esc(blockReason)}</div>
       ` : isDirectorUnlocked ? `
@@ -1110,38 +987,28 @@
           <button class="btn btn-no" onclick="updateStatus('${esc(r.id)}', 'Không duyệt')">✖ TỪ CHỐI</button>
         </div>
       ` : ``;
+      const row = (l, v) => `<div class="ic-row"><div class="ic-lbl">${l}</div><div class="ic-val">${v}</div></div>`;
 
       return `
-        <div class="item-card ${stCls} ${isPending ? "is-pending" : ""} ${r.loai === "Khẩn cấp / Đột xuất" ? "is-urgent" : ""} ${r.id === highlightRecordId ? "highlight" : ""}">
-          <div class="ic-top"><span class="pill ${pillCls}">${pillTxt}</span><span class="ic-idx">${idxTxt}</span></div>
-          <div class="ic-ncc">${esc(r.tenncc)}</div>
-          ${tags.length ? `<div class="ic-tags">${tags.join("")}</div>` : ""}
-          <div class="ic-time"><span class="tchip">🕗 ${esc(r.gio)}</span><span class="tchip">📅 ${esc(formatDisplayDate(r.ngay))}</span></div>
-          <div class="ic-grid">
-            ${cell("full", "👤 Người vào / Tài xế", esc(r.nguoivao) + (r.cccd ? "<small>CCCD: " + esc(r.cccd) + "</small>" : ""))}
-            ${cell("", "🚗 Phương tiện", esc(r.bienso || "Đi bộ"))}
-            ${cell("", "🏢 Bộ phận đón", esc(r.bophan))}
-            ${cell("full", "📋 Nội dung công việc", esc(r.noidung) + (r.dungcu ? "<small>Mang theo: " + esc(r.dungcu) + "</small>" : ""))}
+        <div class="item-card ${stCls} ${hlCls}">
+          <div class="ic-head">
+            <div class="ic-ncc">${esc(r.tenncc)}</div>
+            <div class="badge ${badgeCls}">${badgeTxt}</div>
           </div>
-          <div class="ic-sub"><b>Người đăng ký:</b> ${esc(r.nguoigui || "N/A")}${r.sdtgui ? " • " + esc(r.sdtgui) : ""}<br/>${esc(r.emailgui || "")}<br/><b>Phân loại:</b> ${esc(r.loai)}</div>
+          <div class="ic-time">🕗 ${esc(r.gio)} &nbsp;•&nbsp; 📅 ${esc(formatDisplayDate(r.ngay))}</div>
+          <div class="ic-body">
+            ${peopleRow(r, row)}
+            ${row("🚗 Phương tiện", esc(r.bienso))}
+            ${row("📋 Nội dung công việc", esc(r.noidung) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(Mang theo: " + esc(r.dungcu) + ")</span>")}
+            ${row("🏢 Bộ phận đón tiếp", esc(r.bophan))}
+            ${row("🏷️ Phân loại", esc(r.loai))}
+          </div>
+          <div class="ic-sub"><b>Người đăng ký:</b> ${esc(r.nguoigui || "N/A")}<br/>${esc(r.emailgui || "")} ${r.sdtgui ? "• " + esc(r.sdtgui) : ""}</div>
           ${actionButtons}
         </div>
       `;
     }).join("");
   }
-
-  // Nhảy tới đơn chờ duyệt kế tiếp (vòng lại từ đầu khi hết)
-  function goNextPending() {
-    const cards = [...document.querySelectorAll(".item-card.is-pending:not(.st-exp)")];
-    if (!cards.length) return;
-    const target = cards.find(c => c.getBoundingClientRect().top > 220) || cards[0];
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  // Tự làm mới mỗi 60 giây và khi mở lại app, để không sót đơn mới
-  function dashIsVisible() { return !document.getElementById("tab-dash").classList.contains("hidden"); }
-  setInterval(() => { if (document.visibilityState === "visible" && dashIsVisible()) loadFromServer(); }, 60000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && dashIsVisible()) loadFromServer(); });
 
   // =========================================================================
   // THÔNG BÁO ĐẨY (WEB PUSH QUA FIREBASE CLOUD MESSAGING)
@@ -1226,18 +1093,14 @@
     return await res.json();
   }
 
-  // Vai trò thông báo lấy theo vai trò đã chọn ở trên (không cần chọn lại)
-  function pushRoleNow() {
-    const r = roleKey();
-    return r === "giamdoc" ? "giamdoc" : r === "theodoi" ? "baove" : "nguoigui";
-  }
-
   function onPushRoleChange() {
-    document.getElementById("pushEmailBox").classList.toggle("hidden", pushRoleNow() !== "nguoigui");
+    const role = document.getElementById("pushRole").value;
+    document.getElementById("pushPinBox").classList.toggle("hidden", role !== "giamdoc" || isDirectorUnlocked);
+    document.getElementById("pushEmailBox").classList.toggle("hidden", role !== "nguoigui");
   }
 
   function roleLabel(r) {
-    return r === "giamdoc" ? "Giám đốc" : r === "baove" ? "Người theo dõi" : "Người tạo đăng ký";
+    return r === "giamdoc" ? "Giám đốc" : r === "baove" ? "QL Bảo vệ / Bảo vệ" : "Bộ phận / Người đăng ký";
   }
 
   function renderPushUI() {
@@ -1246,13 +1109,8 @@
     const granted = pushSupported() && Notification.permission === "granted";
     const role = localStorage.getItem("push_role");
     if (token && granted) {
-      if (role === pushRoleNow()) {
-        st.textContent = "✅ Đã bật (" + roleLabel(role) + ")";
-        st.style.color = "#2f855a";
-      } else {
-        st.textContent = "⚠ Đang bật cho vai trò " + roleLabel(role) + ". Bấm \"Bật\" lại để đổi sang " + roleLabel(pushRoleNow()) + ".";
-        st.style.color = "#b7791f";
-      }
+      st.textContent = "✅ Đã bật (" + roleLabel(role) + ")";
+      st.style.color = "#2f855a";
     } else if (pushSupported() && Notification.permission === "denied") {
       st.textContent = "⛔ Đã bị chặn trong cài đặt điện thoại";
       st.style.color = "#c53030";
@@ -1265,6 +1123,8 @@
     document.getElementById("iosHint").classList.toggle("hidden", !(isIOS() && !isStandalone));
     const savedEmail = localStorage.getItem("saved_emailgui");
     if (savedEmail && !document.getElementById("pushEmail").value) document.getElementById("pushEmail").value = savedEmail;
+    if (role && token) document.getElementById("pushRole").value = role;
+    else if (isDirectorUnlocked) document.getElementById("pushRole").value = "giamdoc";
     onPushRoleChange();
   }
 
@@ -1283,9 +1143,10 @@
       setPushMsg("Trình duyệt/máy này không hỗ trợ thông báo đẩy. Hãy dùng Chrome (Android) hoặc iOS 16.4+ đã thêm vào Màn hình chính.", "err");
       return;
     }
-    const role = pushRoleNow();
-    const pin = (role === "giamdoc") ? DIRECTOR_PIN : "";
+    const role = document.getElementById("pushRole").value;
+    const pin = (role === "giamdoc" && isDirectorUnlocked) ? DIRECTOR_PIN : document.getElementById("pushPin").value.trim();
     const email = document.getElementById("pushEmail").value.trim();
+    if (role === "giamdoc" && !pin) { setPushMsg("Vui lòng nhập mã PIN Giám đốc.", "err"); return; }
     if (role === "nguoigui" && email.indexOf("@") < 1) { setPushMsg("Vui lòng nhập email đã dùng khi đăng ký.", "err"); return; }
 
     const btn = document.getElementById("pushEnableBtn");
@@ -1315,6 +1176,7 @@
 
       localStorage.setItem("push_token", token);
       localStorage.setItem("push_role", role);
+      document.getElementById("pushPin").value = "";
       setPushMsg("Đã bật thông báo cho máy này. Bấm \"Gửi thử\" để kiểm tra.", "ok");
     } catch (err) {
       setPushMsg("Lỗi: " + (err && err.message ? err.message : err), "err");
@@ -1367,6 +1229,434 @@
     } catch (err) {}
   }
   window.addEventListener("load", () => { setTimeout(refreshPushOnStart, 1500); });
+
+  // =========================================================================
+  // NHIỀU NGƯỜI TRONG 1 ĐƠN + ĐỌC CCCD + GỢI Ý TỰ ĐIỀN
+  // =========================================================================
+  const $ = (id) => document.getElementById(id);
+  const noSign = (v) => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+  // Google Sheet có thể làm mất số 0 đầu của CCCD / SĐT
+  const fixCccd = (v) => { const t = String(v == null ? "" : v).trim(); return /^\d{11}$/.test(t) ? "0" + t : t; };
+  const fixPhone = (v) => { const t = String(v == null ? "" : v).trim(); return t === "Không ghi" ? "" : (/^[35789]\d{8}$/.test(t) ? "0" + t : t); };
+
+  function splitPeople(r) {
+    const names = String(r.nguoivao || "").split(/\s*;\s*/);
+    const ids = String(r.cccd == null ? "" : r.cccd).split(/\s*;\s*/);
+    return names.map((n, i) => {
+      const m = n.match(/^(.*?)\s*\(sn (\d{4})\)$/);
+      return { ten: m ? m[1] : n, namsinh: m ? m[2] : "", cccd: fixCccd(ids[i]) };
+    }).filter(p => p.ten);
+  }
+
+  function peopleRow(r, row) {
+    const list = splitPeople(r);
+    const one = (p) => esc(p.ten) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(CCCD: " + esc(p.cccd) + (p.namsinh ? " • sn " + esc(p.namsinh) : "") + ")</span>";
+    if (list.length <= 1) return row("👤 Người vào / Tài xế", list.length ? one(list[0]) : "");
+    return row("👥 Người vào (" + list.length + " người)", "<ol class='plist'>" + list.map(p => "<li>" + one(p) + "</li>").join("") + "</ol>");
+  }
+
+  // ---------- Ô gợi ý ----------
+  function attachSuggest(input, getItems, onPick) {
+    input.setAttribute("autocomplete", "off");
+    const wrap = input.parentElement;
+    wrap.classList.add("ac-wrap");
+    let box = null, items = [], active = -1;
+    const close = () => { if (box) box.remove(); box = null; active = -1; };
+    const pick = (it) => { input.value = it.value; close(); if (onPick) onPick(it); };
+    function open() {
+      close();
+      const q = noSign(input.value);
+      // Ưu tiên khớp đầu từ, sau đó mới khớp ở giữa
+      const score = (it) => { const t = noSign(it.value); return !q || t.startsWith(q) ? 0 : (" " + t).includes(" " + q) ? 1 : (t + " " + noSign(it.sub)).includes(q) ? 2 : 9; };
+      items = getItems().map(it => [score(it), it]).filter(x => x[0] < 9 && noSign(x[1].value) !== q)
+        .sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
+      if (!items.length) return;
+      box = document.createElement("div");
+      box.className = "ac-list";
+      items.forEach((it) => {
+        const d = document.createElement("div");
+        d.className = "ac-item";
+        d.innerHTML = esc(it.value) + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "");
+        d.addEventListener("mousedown", (e) => e.preventDefault()); // giữ ô nhập không mất focus khi chọn
+        d.addEventListener("click", (e) => { e.preventDefault(); pick(it); });
+        box.appendChild(d);
+      });
+      wrap.appendChild(box);
+    }
+    input.addEventListener("focus", open);
+    input.addEventListener("input", open);
+    input.addEventListener("blur", () => setTimeout(close, 150));
+    input.addEventListener("keydown", (e) => {
+      if (!box) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        [...box.children].forEach((c, i) => c.classList.toggle("on", i === active));
+      } else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(items[active]); }
+      else if (e.key === "Escape") close();
+    });
+  }
+
+  // Dữ liệu gợi ý lấy từ các đơn đã đăng ký, mới nhất đứng trước
+  function recent() {
+    const num = (r) => Date.parse(r.ngay) || 0;
+    return [...allRecords].sort((a, b) => num(b) - num(a));
+  }
+  function uniqueBy(list, key) {
+    const seen = new Set();
+    return list.filter(x => { const k = noSign(key(x)); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  }
+  const fieldItems = (field, skip) => () => uniqueBy(recent().map(r => ({ value: String(r[field] || "") })).filter(x => x.value !== skip), x => x.value);
+  const senderItems = () => uniqueBy(recent().map(r => ({ value: String(r.nguoigui || ""), sub: [r.bophan, r.emailgui].filter(Boolean).join(" • "), r })), x => x.value + "|" + x.r.emailgui);
+  const companyOf = () => noSign($("tenncc").value);
+  function workers() {
+    const list = [];
+    recent().forEach(r => splitPeople(r).forEach(p => list.push({ ...p, congty: String(r.tenncc || "") })));
+    return uniqueBy(list, p => p.cccd || p.ten);
+  }
+  const workerItems = () => {
+    const c = companyOf();
+    return workers().sort((a, b) => (noSign(b.congty) === c) - (noSign(a.congty) === c))
+      .map(p => ({ value: p.ten, sub: "CCCD " + p.cccd + " • " + p.congty, p }));
+  };
+
+  function renderTeamChips() {
+    const box = $("teamChips");
+    box.innerHTML = "";
+    const c = companyOf();
+    if (!c) return;
+    const chosen = new Set(collectPeople().map(p => p.cccd));
+    const team = workers().filter(p => noSign(p.congty) === c && !chosen.has(p.cccd)).slice(0, 20);
+    if (!team.length) return;
+    box.innerHTML = "<span>Người của công ty này đã từng đăng ký (bấm để thêm):</span>";
+    const chip = (text, fn) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = text;
+      b.onclick = () => { fn(); renderTeamChips(); };
+      box.appendChild(b);
+    };
+    team.forEach(p => chip("+ " + p.ten, () => fillPerson(p)));
+    if (team.length > 1) chip("✔ Thêm tất cả (" + team.length + ")", () => team.forEach(fillPerson));
+  }
+
+  // ---------- Danh sách người ----------
+  function addPerson(data, focus) {
+    const div = document.createElement("div");
+    div.className = "person";
+    div.innerHTML = `
+      <div class="person-top"><span class="p-no"></span><button type="button" class="p-del">✕ Xóa</button></div>
+      <div class="row-2">
+        <div class="form-group"><label>Họ tên <span class="req">*</span></label><input type="text" class="p-ten" placeholder="VD: Nguyễn Văn A" required /></div>
+        <div class="form-group"><label>Số CCCD / Giấy tờ <span class="req">*</span></label><input type="text" class="p-cccd" inputmode="text" placeholder="VD: 079090001234" required /></div>
+      </div>
+      <img class="p-thumb hidden" alt="Ảnh CCCD đã quét" style="max-width:100%;border-radius:8px;margin-bottom:6px;" />
+      <div class="p-info"></div>
+      <div class="p-check" style="font-size:15px;font-weight:600;"></div>`;
+    $("peopleList").appendChild(div);
+    const ten = div.querySelector(".p-ten");
+    attachSuggest(ten, workerItems, (it) => { setPerson(div, it.p); renderTeamChips(); });
+    // Sửa tay sang người khác thì bỏ thông tin đọc từ thẻ cũ
+    const forget = () => {
+      delete div.dataset.namsinh; delete div.dataset.card;
+      div.querySelector(".p-info").textContent = "";
+      div.querySelector(".p-thumb").classList.add("hidden");
+    };
+    // Sửa lỗi chính tả sau khi quét thì giữ ảnh để đối chiếu; đổi số sang người khác thì bỏ
+    ten.addEventListener("input", () => showCheck(div));
+    div.querySelector(".p-cccd").addEventListener("input", () => {
+      const card = JSON.parse(div.dataset.card || "{}");
+      if (card.cccd && !card.kiemtra) forget();
+      else if (!card.cccd && !div.dataset.card) forget();
+      showCheck(div);
+    });
+    div.querySelector(".p-del").onclick = () => {
+      div.remove();
+      if (!$("peopleList").children.length) addPerson();
+      numberPeople(); renderTeamChips();
+    };
+    if (data) setPerson(div, data);
+    numberPeople();
+    if (focus) ten.focus();
+    return div;
+  }
+  function setPerson(div, p) {
+    div.querySelector(".p-ten").value = p.ten || "";
+    div.querySelector(".p-cccd").value = p.cccd || "";
+    if (p.namsinh) div.dataset.namsinh = p.namsinh; else delete div.dataset.namsinh;
+    div.querySelector(".p-info").textContent = [
+      p.ngaysinh ? "Ngày sinh: " + p.ngaysinh : (p.namsinh ? "Năm sinh: " + p.namsinh : ""),
+      p.gioitinh, p.diachi, p.kiemtra ? "⚠️ Đọc bằng nhận chữ, vui lòng kiểm tra lại" : ""
+    ].filter(Boolean).join(" • ");
+    div.dataset.card = JSON.stringify(p);
+    showCheck(div);
+  }
+  // Điền vào dòng trống đầu tiên; cùng 1 người (2 mặt thẻ) thì gộp, không ghi đè bằng ô trống
+  function fillPerson(p, thumb) {
+    const rows = [...$("peopleList").children];
+    const val = (d, c) => d.querySelector(c).value.trim();
+    let target = rows.find(d => p.cccd && val(d, ".p-cccd") === p.cccd) ||
+      rows.find(d => p.ten && !val(d, ".p-cccd") && noSign(val(d, ".p-ten")) === noSign(p.ten));
+    if (target) {
+      const old = JSON.parse(target.dataset.card || "{}");
+      const now = { ...old, ten: val(target, ".p-ten"), cccd: val(target, ".p-cccd") };
+      const better = !p.kiemtra; // dữ liệu từ QR được ưu tiên
+      for (const k in p) if (p[k] && (better || !now[k])) now[k] = p[k];
+      now.kiemtra = !!(p.kiemtra && (old.kiemtra !== false));
+      setPerson(target, now);
+    } else {
+      target = rows.find(d => !val(d, ".p-ten") && !val(d, ".p-cccd"));
+      if (target) setPerson(target, p); else target = addPerson(p);
+    }
+    if (thumb) { const im = target.querySelector(".p-thumb"); im.src = thumb; im.classList.remove("hidden"); }
+  }
+  function numberPeople() {
+    const rows = [...$("peopleList").children];
+    rows.forEach((d, i) => d.querySelector(".p-no").textContent = "Người " + (i + 1));
+    $("peopleCount").textContent = rows.length;
+  }
+  function collectPeople() {
+    return [...$("peopleList").children].map(d => ({
+      ten: d.querySelector(".p-ten").value.replace(/;/g, ",").trim(),
+      cccd: d.querySelector(".p-cccd").value.replace(/;/g, ",").trim(),
+      namsinh: d.dataset.namsinh || ""
+    })).filter(p => p.ten || p.cccd);
+  }
+  function resetPeople() {
+    $("peopleList").innerHTML = "";
+    $("scanMsg").classList.add("hidden");
+    addPerson();
+    renderTeamChips();
+  }
+
+  // ---------- Đọc CCCD từ ảnh ----------
+  const scripts = {};
+  function needScript(src) {
+    if (!scripts[src]) scripts[src] = loadScriptOnce(src).catch(e => { delete scripts[src]; throw e; });
+    return scripts[src];
+  }
+
+  // Mã QR trên CCCD: số CCCD|số CMND cũ|họ tên|ngày sinh|giới tính|địa chỉ|ngày cấp
+  function parseCccdQr(text) {
+    const f = String(text).split("|");
+    if (f.length < 6 || !/^\d{12}$/.test(f[0].trim()) || !f[2].trim()) return null;
+    const d = f[3].trim().match(/^(\d{2})(\d{2})(\d{4})$/);
+    return { cccd: f[0].trim(), ten: f[2].trim(), ngaysinh: d ? d[1] + "/" + d[2] + "/" + d[3] : "", namsinh: d ? d[3] : "", gioitinh: f[4].trim(), diachi: f[5].trim() };
+  }
+
+  async function loadImage(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return img;
+    } finally { URL.revokeObjectURL(url); }
+  }
+  // Cắt vùng (theo tỉ lệ 0..1) rồi phóng / thu về cạnh dài = size
+  function crop(img, x, y, w, h, size) {
+    const sw = img.naturalWidth * w, sh = img.naturalHeight * h, k = size / Math.max(sw, sh);
+    const c = document.createElement("canvas");
+    c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(img, img.naturalWidth * x, img.naturalHeight * y, sw, sh, 0, 0, c.width, c.height);
+    return c;
+  }
+
+  async function readQr(img) {
+    // Bộ đọc QR có sẵn trên Android Chrome: nhanh và nhạy hơn
+    if ("BarcodeDetector" in window) {
+      try {
+        for (const f of await new BarcodeDetector({ formats: ["qr_code"] }).detect(img)) { const p = parseCccdQr(f.rawValue); if (p) return p; }
+      } catch (e) {}
+    }
+    await needScript("./zxing-reader.js");
+    if (!readQr.ready) {
+      ZXingWASM.prepareZXingModule({ overrides: { locateFile: (p, prefix) => p.endsWith(".wasm") ? "./zxing_reader.wasm" : prefix + p } });
+      readQr.ready = true;
+    }
+    // Cả ảnh trước, sau đó phóng to từng góc (mã QR trên thẻ khá nhỏ)
+    const areas = [[0,0,1,1,2000], [0,0,1,1,1200], [.5,0,.5,.5,1400], [0,0,.5,.5,1400], [.5,.5,.5,.5,1400], [0,.5,.5,.5,1400], [.25,.25,.5,.5,1400]];
+    for (const y of [0, .3, .6]) for (const x of [0, .3, .6]) areas.push([x, y, .4, .4, 1200]);
+    for (const [x, y, w, h, size] of areas) {
+      const c = crop(img, x, y, w, h, size);
+      const found = await ZXingWASM.readBarcodes(c.getContext("2d").getImageData(0, 0, c.width, c.height), { formats: ["QRCode"], tryHarder: true });
+      for (const f of found) { const p = parseCccdQr(f.text); if (p) return p; }
+    }
+    return null;
+  }
+
+  // ---------- Kiểm tra số CCCD ----------
+  // 12 số = mã tỉnh (3) + thế kỷ & giới tính (1) + 2 số cuối năm sinh + 6 số ngẫu nhiên
+  function cccdInfo(id) {
+    if (!/^\d{12}$/.test(id)) return null;
+    const tinh = +id.slice(0, 3), g = +id[3];
+    const nam = 1900 + Math.floor(g / 2) * 100 + +id.slice(4, 6);
+    if (tinh < 1 || tinh > 96 || nam > new Date().getFullYear()) return null;
+    return { namsinh: String(nam), gioitinh: g % 2 ? "Nữ" : "Nam" };
+  }
+  function checkPerson(p) {
+    const w = [], id = p.cccd || "";
+    if (!p.ten) w.push("Thiếu họ tên");
+    else if (/\d/.test(p.ten) || p.ten.trim().split(/\s+/).length < 2) w.push("Họ tên có vẻ chưa đúng");
+    if (!id) { w.push("Thiếu số CCCD"); return w; }
+    const info = cccdInfo(id);
+    if (!info) w.push(/^\d+$/.test(id) ? "Số CCCD không hợp lệ (cần đúng 12 số; bỏ qua nếu là giấy tờ khác)" : "Không phải số CCCD (bỏ qua nếu là hộ chiếu / giấy tờ khác)");
+    else {
+      if (p.namsinh && p.namsinh !== info.namsinh) w.push("Năm sinh " + p.namsinh + " không khớp số CCCD (" + info.namsinh + ")");
+      if (p.gioitinh && noSign(p.gioitinh) !== noSign(info.gioitinh)) w.push("Giới tính không khớp số CCCD");
+      if (new Date().getFullYear() - info.namsinh < 15) w.push("Người dưới 15 tuổi, kiểm tra lại số");
+    }
+    const h = String(p.hethan || "").split("/");
+    if (h.length === 3 && new Date(+h[2], h[1] - 1, +h[0], 23, 59) < new Date()) w.push("Thẻ đã HẾT HẠN ngày " + p.hethan);
+    return w;
+  }
+  function showCheck(div) {
+    const ten = div.querySelector(".p-ten"), so = div.querySelector(".p-cccd"), box = div.querySelector(".p-check");
+    const p = { ...JSON.parse(div.dataset.card || "{}"), ten: ten.value.trim(), cccd: so.value.trim() };
+    const empty = !p.ten && !p.cccd, w = empty ? [] : checkPerson(p);
+    // Dòng đã quét ảnh thì tô đỏ ô còn thiếu
+    ten.style.borderColor = div.dataset.card && !p.ten ? "#e53e3e" : "";
+    so.style.borderColor = div.dataset.card && !p.cccd ? "#e53e3e" : "";
+    box.style.color = w.length ? "#c53030" : "#276749";
+    box.textContent = empty ? "" : w.length ? "⚠️ " + w.join(" • ") : "✔ Thông tin hợp lệ về định dạng";
+  }
+
+  // Người đã từng đăng ký: điền nốt công ty, biển số (chỉ điền ô đang trống)
+  function fillFromHistory(p) {
+    if (!p.cccd) return [];
+    const r = recent().find(x => splitPeople(x).some(q => q.cccd === p.cccd));
+    if (!r) return [];
+    const old = splitPeople(r).find(q => q.cccd === p.cccd);
+    // Tên lưu trước đó đúng dấu hơn tên nhận chữ
+    if (old.ten && (!p.ten || (p.kiemtra && noSign(old.ten) === noSign(p.ten)))) p.ten = old.ten;
+    const done = [];
+    const put = (id, v, label) => { if (v && !$(id).value.trim()) { $(id).value = v; done.push(label); } };
+    put("tenncc", r.tenncc, "tên công ty");
+    put("bienso", r.bienso === "Đi bộ" ? "" : r.bienso, "biển số xe");
+    return done;
+  }
+
+  // ---------- Dự phòng khi không đọc được QR: nhận dạng chữ ----------
+  function parseCccdText(text) {
+    const lines = String(text).split("\n").map(l => l.trim()).filter(Boolean);
+    const out = { cccd: "", ten: "", ngaysinh: "", namsinh: "", gioitinh: "", hethan: "", kiemtra: true };
+    // Số: ưu tiên chuỗi 12 số hợp lệ (kể cả khi OCR nhầm O→0, I→1)
+    const nums = text.replace(/(?<=\d)[Oo]|[Oo](?=\d)/g, "0").replace(/(?<=\d)[Il|]|[Il|](?=\d)/g, "1")
+      .match(/(?<!\d)\d(?:[ .]?\d){11}(?!\d)/g) || [];
+    out.cccd = nums.map(n => n.replace(/\D/g, "")).find(cccdInfo) || "";
+    // Mặt sau có 3 dòng mã máy (MRZ): IDVNM... và HO<<DEM<TEN (tên không dấu)
+    const mrz = lines.map(l => l.replace(/\s/g, "").toUpperCase());
+    const idLine = mrz.find(l => /DVNM[O\d]/.test(l));
+    if (idLine && !out.cccd) out.cccd = (idLine.split("DVNM")[1].replace(/O/g, "0").match(/\d{12}(?=<)/g) || []).find(cccdInfo) || "";
+    const nameLine = mrz.find(l => /^[A-Z]+<<[A-Z<]+$/.test(l));
+    const at = lines.findIndex(l => /full ?name|ho va ten|chu dem/.test(noSign(l)));
+    if (at >= 0) {
+      for (const l of lines.slice(at, at + 4)) {
+        const t = l.replace(/^.*[:\/]/, "").replace(/[^\p{L} ]/gu, " ").split(/\s+/).filter(x => x && x === x.toUpperCase()).join(" ");
+        if (t.split(" ").length >= 2) { out.ten = t; break; }
+      }
+    }
+    if (!out.ten && nameLine) out.ten = nameLine.replace(/<+/g, " ").trim();
+    const year = new Date().getFullYear();
+    const dates = [...text.matchAll(/(\d{2})\/(\d{2})\/(\d{4})/g)];
+    const info = cccdInfo(out.cccd);
+    const dob = dates.find(d => info ? d[3] === info.namsinh : +d[3] < year - 14);
+    if (dob) { out.ngaysinh = dob[0]; out.namsinh = dob[3]; } else if (info) out.namsinh = info.namsinh;
+    const sex = noSign(text).match(/(?:sex|gioi tinh)[^\n]{0,15}?\b(nam|nu)\b/);
+    if (sex) out.gioitinh = sex[1] === "nu" ? "Nữ" : "Nam";
+    const exp = lines.findIndex(l => /expiry|gia tri den|het han/.test(noSign(l)));
+    if (exp >= 0) {
+      const m = lines.slice(exp, exp + 3).join(" ").match(/\d{2}\/\d{2}\/(20\d{2})/g);
+      if (m) out.hethan = m[m.length - 1];
+    }
+    return out.cccd || out.ten ? out : null;
+  }
+  // Ảnh xám, tăng tương phản, xoay theo góc deg
+  function prepare(img, deg, part) {
+    const src = crop(img, (1 - part) / 2, (1 - part) / 2, part, part, 2200);
+    const c = document.createElement("canvas"), side = deg % 180 !== 0;
+    c.width = side ? src.height : src.width; c.height = side ? src.width : src.height;
+    const g = c.getContext("2d");
+    g.filter = "grayscale(1) contrast(1.35)"; // trình duyệt không hỗ trợ sẽ bỏ qua
+    g.translate(c.width / 2, c.height / 2); g.rotate(deg * Math.PI / 180);
+    g.drawImage(src, -src.width / 2, -src.height / 2);
+    return c;
+  }
+  let ocrWorker = null;
+  async function readText(img, progress) {
+    await needScript("https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js");
+    if (!ocrWorker) ocrWorker = await Tesseract.createWorker("vie");
+    // Thử lần lượt: ảnh thẳng, cắt giữa (thẻ chụp xa), rồi các chiều xoay
+    const tries = [[0, 1], [0, .7], [90, 1], [270, 1], [180, 1], [90, .7], [270, .7]];
+    let best = null;
+    for (let i = 0; i < tries.length; i++) {
+      progress(i + 1, tries.length);
+      const res = await ocrWorker.recognize(prepare(img, ...tries[i]));
+      const p = parseCccdText(res.data.text);
+      if (!p) continue;
+      if (!best) best = p; else for (const k in p) if (!best[k]) best[k] = p[k];
+      if (best.cccd && best.ten) break;
+    }
+    return best;
+  }
+
+  async function scanFiles(input) {
+    const files = [...input.files];
+    input.value = "";
+    if (!files.length) return;
+    const msg = $("scanMsg");
+    const say = (text, kind) => { msg.className = "push-msg " + kind; msg.textContent = text; };
+    const bad = [], filled = new Set();
+    let ok = 0, check = 0, offline = false;
+    const buttons = document.querySelectorAll(".scan-row button, #submitBtn");
+    buttons.forEach(b => b.disabled = true);
+    for (let i = 0; i < files.length; i++) {
+      const at = "Ảnh " + (i + 1) + "/" + files.length;
+      say("⏳ " + at + ": đang tìm mã QR...", "info");
+      try {
+        const img = await loadImage(files[i]);
+        let p = await readQr(img).catch(() => null);
+        if (!p) p = await readText(img, (n, t) => say("⏳ " + at + ": không thấy mã QR, đang nhận chữ (lần " + n + "/" + t + ")...", "info"));
+        if (!p) { bad.push(i + 1); continue; }
+        fillFromHistory(p).forEach(x => filled.add(x));
+        fillPerson(p, crop(img, 0, 0, 1, 1, 480).toDataURL("image/jpeg", .7));
+        if (p.kiemtra) check++; else ok++;
+      } catch (e) { bad.push(i + 1); offline = offline || !window.Tesseract; }
+    }
+    buttons.forEach(b => b.disabled = false);
+    say([ok ? "✅ Đã điền " + ok + " người từ mã QR." : "",
+         check ? "⚠️ " + check + " ảnh đọc bằng nhận chữ, hãy đối chiếu với ảnh thẻ bên dưới." : "",
+         filled.size ? "📋 Đã điền thêm " + [...filled].join(", ") + " theo lần đăng ký trước." : "",
+         bad.length ? "❌ Không đọc được ảnh số " + bad.join(", ") + (offline ? " (chưa tải được bộ nhận chữ, hãy kiểm tra mạng)." : ". Chụp gần, đủ sáng, rõ mã QR, hoặc nhập tay.") : ""
+        ].filter(Boolean).join(" "), bad.length || check ? "err" : "ok");
+    renderTeamChips();
+  }
+
+  // ---------- Khởi tạo ----------
+  addPerson();
+  $("cccdCamera").addEventListener("change", (e) => scanFiles(e.target));
+  $("cccdUpload").addEventListener("change", (e) => scanFiles(e.target));
+  attachSuggest($("nguoigui"), senderItems, (it) => {
+    $("emailgui").value = it.r.emailgui || "";
+    $("sdtgui").value = fixPhone(it.r.sdtgui);
+    if (it.r.bophan) $("bophan").value = it.r.bophan;
+  });
+  attachSuggest($("bophan"), fieldItems("bophan"));
+  attachSuggest($("tenncc"), fieldItems("tenncc"), renderTeamChips);
+  attachSuggest($("bienso"), fieldItems("bienso", "Đi bộ"));
+  attachSuggest($("dungcu"), fieldItems("dungcu", "Không"));
+  attachSuggest($("noidung"), fieldItems("noidung"));
+  $("tenncc").addEventListener("change", renderTeamChips);
+
+  // Tải ngầm danh sách để gợi ý dùng được trên mọi máy, không chỉ máy đã nhập
+  (async function preloadSuggestions() {
+    if (!GOOGLE_SCRIPT_URL) return;
+    try {
+      const data = await (await fetch(GOOGLE_SCRIPT_URL)).json();
+      if (Array.isArray(data)) { allRecords = data; saveLocalRecords(data); }
+    } catch (e) {}
+  })();
+
 
   function exportCSV() {
     const headers = ["Ma","NguoiGui","EmailGui","SDTGui","Loai","Ngay","Gio","BoPhan","TenNCC","NguoiVao","CCCD","BienSo","DungCu","NoiDung","TrangThai"];
