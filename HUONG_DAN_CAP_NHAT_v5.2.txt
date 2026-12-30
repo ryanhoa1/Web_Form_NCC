@@ -1,0 +1,19 @@
+CẬP NHẬT APP CỔNG JEANIC v5.2
+Làm theo đúng thứ tự: Apps Script trước, GitHub sau.
+
+A. GOOGLE APPS SCRIPT (mở Google Sheet > Tiện ích mở rộng > Apps Script)
+1. Bấm dấu + cạnh "Tệp" > Tập lệnh > đặt tên GuiLai. Dán toàn bộ nội dung file GuiLai.gs.
+2. Mở Code.gs, tìm dòng:   function doPost(e) {
+   Thêm NGAY BÊN DƯỚI dòng đó:
+       var kqGuiLai = xuLyGuiLai(e); if (kqGuiLai) return kqGuiLai;
+3. Lưu. Triển khai > Quản lý bản triển khai > bút chì > Phiên bản: "Phiên bản mới" > Triển khai.
+   (Chỉ Lưu mà không tạo phiên bản mới thì chưa có tác dụng.)
+
+B. GITHUB
+Tải lên ghi đè: index.html, sw.js, CHANGELOG.md. Chờ 1-2 phút, đóng hẳn app rồi mở lại.
+Đầu app phải hiện v5.2.
+
+C. THỬ
+1. Gửi một đơn thử.
+2. Tab "Danh Sách & Duyệt" > "Sửa & gửi lại" > đổi giờ > gửi.
+3. Đơn cũ phải hiện "ĐÃ HỦY", đơn mới "CHỜ DUYỆT".

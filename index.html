@@ -119,6 +119,13 @@
       border-color: var(--primary-light);
       box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
     }
+    .time24 { display: flex; align-items: center; gap: 4px; }
+    .time24 select { flex: 1; min-width: 0; padding-left: 8px; padding-right: 4px; }
+    .app-ver { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: rgba(255,255,255,0.2); font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .item-card.st-cancel { border-left-color: #718096; opacity: 0.7; }
+    .badge-cancel { background: #e2e8f0; color: #2d3748; border: 2px solid #718096; }
+    .ic-edit { padding: 12px 14px 14px; border-top: 1px solid #e2e8f0; }
+    .edit-banner { background: #fffaf0; border: 2px solid #d69e2e; color: #744210; border-radius: 10px; padding: 12px; margin-bottom: 13px; font-weight: 600; line-height: 1.45; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
     @media (max-width: 480px) {
@@ -305,7 +312,7 @@
   <img src="./icon-192.png" alt="Jeanic Gate Icon" />
   <div class="header-text">
     <h1>KIỂM SOÁT NCC & RA VÀO CỔNG</h1>
-    <p>Jeanic Garment • Giám đốc (Cô bé) duyệt • QL Bảo vệ & Bảo vệ xem</p>
+    <p>Jeanic Garment • Giám đốc (Cô bé) duyệt • QL Bảo vệ & Bảo vệ xem <span id="appVersion" class="app-ver"></span></p>
   </div>
 </header>
 
@@ -333,6 +340,10 @@
   <div id="tab-form">
     <div class="card">
       <form id="nccForm">
+        <div id="editBanner" class="edit-banner hidden">
+          <div id="editText"></div>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="stopEdit()">✕ Bỏ sửa</button>
+        </div>
         <div class="people-box">
           <div class="people-head">📇 Điền nhanh bằng Căn cước công dân</div>
           <div class="scan-row">
@@ -377,12 +388,20 @@
             <input type="date" id="ngay" required />
           </div>
           <div class="form-group">
-            <label>Giờ vào <span class="req">*</span></label>
-            <input type="time" id="giovao" value="08:00" required />
+            <label>Giờ vào (24h) <span class="req">*</span></label>
+            <div class="time24">
+              <select id="giovao_h" aria-label="Giờ vào - giờ" required></select>
+              <b>:</b>
+              <select id="giovao_m" aria-label="Giờ vào - phút" required></select>
+            </div>
           </div>
           <div class="form-group">
-            <label>Giờ ra <span class="req">*</span></label>
-            <input type="time" id="giora" value="11:30" required />
+            <label>Giờ ra (24h) <span class="req">*</span></label>
+            <div class="time24">
+              <select id="giora_h" aria-label="Giờ ra - giờ" required></select>
+              <b>:</b>
+              <select id="giora_m" aria-label="Giờ ra - phút" required></select>
+            </div>
           </div>
         </div>
 
@@ -467,6 +486,7 @@
           <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
           <option value="Đã duyệt">Đã duyệt</option>
           <option value="Không duyệt">Không duyệt</option>
+          <option value="Đã hủy">Đã hủy</option>
         </select>
       </div>
     </div>
@@ -637,6 +657,30 @@
     if (saved) document.getElementById(k).value = saved;
   });
 
+  // PHIÊN BẢN APP: mỗi lần cập nhật, đổi số ở đây, ở CACHE_NAME (sw.js) và ghi vào CHANGELOG.md
+  const APP_VERSION = "5.2";
+  const APP_VERSION_DATE = "30/12/2026";
+  document.getElementById("appVersion").textContent = "v" + APP_VERSION + " • " + APP_VERSION_DATE;
+
+  // Ô chọn giờ kiểu 24h (không phụ thuộc cài đặt AM/PM của điện thoại)
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function setTime24(id, hhmm) {
+    const [h, m] = hhmm.split(":");
+    document.getElementById(id + "_h").value = h;
+    document.getElementById(id + "_m").value = m;
+  }
+  function getTime24(id) {
+    return document.getElementById(id + "_h").value + ":" + document.getElementById(id + "_m").value;
+  }
+  ["giovao", "giora"].forEach((id) => {
+    [["_h", 24], ["_m", 60]].forEach(([suffix, total]) => {
+      const sel = document.getElementById(id + suffix);
+      for (let i = 0; i < total; i++) sel.add(new Option(pad2(i), pad2(i)));
+    });
+  });
+  setTime24("giovao", "08:00");
+  setTime24("giora", "11:30");
+
   function formatDisplayDate(rawDate) {
     if (!rawDate) return "";
     const str = String(rawDate);
@@ -798,8 +842,8 @@
     const nguoiguiVal = document.getElementById("nguoigui").value.trim();
     const emailguiVal = document.getElementById("emailgui").value.trim();
     const sdtguiVal = document.getElementById("sdtgui").value.trim();
-    const giovaoVal = document.getElementById("giovao").value;
-    const gioraVal = document.getElementById("giora").value;
+    const giovaoVal = getTime24("giovao");
+    const gioraVal = getTime24("giora");
     const khungGioStr = `${giovaoVal} - ${gioraVal}`;
 
     const people = collectPeople();
@@ -807,7 +851,7 @@
     if (!people.length || people.some(p => !p.ten || !p.cccd) || dup) {
       alert(dup ? "Số CCCD " + dup.cccd + " đang bị nhập 2 lần." : "Vui lòng nhập đủ họ tên và số CCCD cho từng người.");
       btn.disabled = false;
-      btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+      btn.textContent = editingId ? "GỬI LẠI ĐƠN ĐÃ SỬA" : SUBMIT_TEXT;
       return;
     }
 
@@ -817,7 +861,7 @@
     }).filter(Boolean);
     if (warns.length && !confirm("Cần kiểm tra lại:\n\n" + warns.join("\n") + "\n\nVẫn gửi đăng ký?")) {
       btn.disabled = false;
-      btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+      btn.textContent = editingId ? "GỬI LẠI ĐƠN ĐÃ SỬA" : SUBMIT_TEXT;
       return;
     }
 
@@ -843,7 +887,7 @@
       cccd: people.map(p => p.cccd).join("; "),
       bienso: document.getElementById("bienso").value || "Đi bộ",
       dungcu: document.getElementById("dungcu").value || "Không",
-      noidung: document.getElementById("noidung").value,
+      noidung: (editingId ? "[Gửi lại, thay đơn " + editingId + "] " : "") + document.getElementById("noidung").value.replace(RESEND_TAG, ""),
       trangthai: "Chờ duyệt",
       webBase: baseUrl
     };
@@ -862,6 +906,15 @@
       } catch (err) {}
     }
 
+    let cancelNote = "";
+    if (editingId) {
+      const oldId = editingId;
+      const ok = GOOGLE_SCRIPT_URL && await cancelOldOrder(oldId, rec.id, rec.emailgui);
+      cancelNote = ok ? "\n✔ Đơn cũ " + oldId + " đã được HỦY."
+                      : "\n⚠️ CHƯA HỦY ĐƯỢC đơn cũ " + oldId + ". Vui lòng báo Giám đốc TỪ CHỐI đơn cũ.";
+      clearEditState();
+    }
+
     const msg =
 `✅ ĐÃ GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC!
 - Người gửi: ${rec.nguoigui} (${rec.emailgui} - ${rec.sdtgui})
@@ -872,16 +925,16 @@
 - Biển số xe: ${rec.bienso}
 - Thời gian: ${rec.gio} ngày ${formatDisplayDate(rec.ngay)}
 - Nội dung: ${rec.noidung}
-👉 Link theo dõi danh sách: ${viewOnlyLink}`;
+👉 Link theo dõi danh sách: ${viewOnlyLink}${cancelNote}`;
 
     document.getElementById("zaloMsg").textContent = msg;
     document.getElementById("resultBox").classList.remove("hidden");
     btn.disabled = false;
-    btn.textContent = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+    btn.textContent = editingId ? "GỬI LẠI ĐƠN ĐÃ SỬA" : SUBMIT_TEXT;
     document.getElementById("nccForm").reset();
     document.getElementById("ngay").valueAsDate = new Date();
-    document.getElementById("giovao").value = "08:00";
-    document.getElementById("giora").value = "11:30";
+    setTime24("giovao", "08:00");
+    setTime24("giora", "11:30");
     document.getElementById("nguoigui").value = nguoiguiVal;
     document.getElementById("emailgui").value = emailguiVal;
     document.getElementById("sdtgui").value = sdtguiVal;
@@ -953,6 +1006,79 @@
     }
   }
 
+  // ---------- Sửa & gửi lại ----------
+  const SUBMIT_TEXT = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+  const RESEND_TAG = /^\[Gửi lại, thay đơn [^\]]*\]\s*/;
+  let editingId = "";
+
+  // Chỉ hiện nút sửa trên máy đã gửi đơn (cùng email người gửi)
+  function isMine(r) {
+    const mine = String(localStorage.getItem("saved_emailgui") || "").trim().toLowerCase();
+    return !!mine && String(r.emailgui || "").trim().toLowerCase() === mine;
+  }
+
+  function startEdit(id) {
+    const r = allRecords.find(x => x.id === id);
+    if (!r) return;
+    if (r.trangthai === "Đã duyệt" && !confirm("Đơn này ĐÃ DUYỆT. Gửi lại sẽ hủy đơn cũ và đơn mới phải được duyệt lại. Tiếp tục?")) return;
+    const set = (k, v) => { document.getElementById(k).value = v == null ? "" : v; };
+    set("nguoigui", r.nguoigui);
+    set("emailgui", r.emailgui);
+    set("sdtgui", fixPhone(r.sdtgui));
+    set("loai", r.loai);
+    set("ngay", toYMD(r.ngay) < todayYMD() ? todayYMD() : toYMD(r.ngay));
+    const gio = String(r.gio || "").match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})/);
+    setTime24("giovao", gio ? gio[1] : "08:00");
+    setTime24("giora", gio ? gio[2] : "11:30");
+    set("bophan", r.bophan);
+    set("tenncc", r.tenncc);
+    set("bienso", r.bienso === "Đi bộ" ? "" : r.bienso);
+    set("dungcu", r.dungcu === "Không" ? "" : r.dungcu);
+    set("noidung", String(r.noidung || "").replace(RESEND_TAG, ""));
+    $("peopleList").innerHTML = "";
+    splitPeople(r).forEach(p => addPerson(p));
+    if (!$("peopleList").children.length) addPerson();
+    renderTeamChips();
+
+    editingId = id;
+    $("editText").textContent = "✏️ Đang sửa đơn " + id + ". Khi gửi, đơn cũ sẽ được hủy và đơn mới chờ Giám đốc duyệt.";
+    $("editBanner").classList.remove("hidden");
+    $("resultBox").classList.add("hidden");
+    $("submitBtn").textContent = "GỬI LẠI ĐƠN ĐÃ SỬA";
+    switchTab("form");
+    $("editBanner").scrollIntoView({ block: "center" });
+  }
+
+  function clearEditState() {
+    editingId = "";
+    $("editBanner").classList.add("hidden");
+    $("submitBtn").textContent = SUBMIT_TEXT;
+  }
+
+  function stopEdit() {
+    clearEditState();
+    $("nccForm").reset();
+    $("ngay").valueAsDate = new Date();
+    setTime24("giovao", "08:00");
+    setTime24("giora", "11:30");
+    ["nguoigui", "emailgui", "sdtgui"].forEach(k => $(k).value = localStorage.getItem("saved_" + k) || "");
+    resetPeople();
+  }
+
+  // Yêu cầu hủy đơn cũ rồi đọc lại Sheet để chắc chắn đã hủy
+  async function cancelOldOrder(oldId, newId, email) {
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "cancelOrder", id: oldId, thayBang: newId, email: email })
+      });
+      const data = await (await fetch(GOOGLE_SCRIPT_URL)).json();
+      return data.some(x => x.id === oldId && x.trangthai === "Đã hủy");
+    } catch (err) { return false; }
+  }
+
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
@@ -979,10 +1105,11 @@
     container.innerHTML = filtered.map(r => {
       const isOk = r.trangthai === "Đã duyệt", isNo = r.trangthai === "Không duyệt";
       const badgeCls = isOk ? "badge-ok" : (isNo ? "badge-no" : "badge-wait");
-      const stCls = isOk ? "st-ok" : (isNo ? "st-no" : "");
+      const isCancel = r.trangthai === "Đã hủy";
+      const stCls = isOk ? "st-ok" : (isNo ? "st-no" : (isCancel ? "st-cancel" : ""));
       const hlCls = (r.id === highlightRecordId) ? "highlight" : "";
       const blockReason = approveBlockReason(r);
-      const badgeTxt = isOk ? "✔ ĐÃ DUYỆT" : (isNo ? "✖ KHÔNG DUYỆT" : (blockReason ? "⌛ QUÁ NGÀY - KHÔNG DUYỆT ĐƯỢC" : "⏳ CHỜ GIÁM ĐỐC DUYỆT"));
+      const badgeTxt = isCancel ? "⊘ ĐÃ HỦY (đã gửi đơn thay thế)" : isOk ? "✔ ĐÃ DUYỆT" : (isNo ? "✖ KHÔNG DUYỆT" : (blockReason ? "⌛ QUÁ NGÀY - KHÔNG DUYỆT ĐƯỢC" : "⏳ CHỜ GIÁM ĐỐC DUYỆT"));
       const actionButtons = (isDirectorUnlocked && blockReason) ? `
         <div class="ic-lock">🔒 ${esc(blockReason)}</div>
       ` : isDirectorUnlocked ? `
@@ -997,7 +1124,7 @@
         <div class="item-card ${stCls} ${hlCls}">
           <div class="ic-head">
             <div class="ic-ncc">${esc(r.tenncc)}</div>
-            <div class="badge ${badgeCls}">${badgeTxt}</div>
+            <div class="badge ${isCancel ? "badge-cancel" : badgeCls}">${badgeTxt}</div>
           </div>
           <div class="ic-time">🕗 ${esc(r.gio)} &nbsp;•&nbsp; 📅 ${esc(formatDisplayDate(r.ngay))}</div>
           <div class="ic-body">
@@ -1009,6 +1136,7 @@
           </div>
           <div class="ic-sub"><b>Người đăng ký:</b> ${esc(r.nguoigui || "N/A")}<br/>${esc(r.emailgui || "")} ${r.sdtgui ? "• " + esc(r.sdtgui) : ""}</div>
           ${actionButtons}
+          ${isMine(r) && !isCancel ? `<div class="ic-edit"><button class="btn btn-outline" onclick="startEdit('${esc(r.id)}')">✏️ Sửa & gửi lại</button></div>` : ""}
         </div>
       `;
     }).join("");
