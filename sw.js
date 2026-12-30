@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jeanic-gate-pwa-v5.2';
+const CACHE_NAME = 'jeanic-gate-pwa-v6.0';
 const ASSETS = [
   './',
   './index.html',

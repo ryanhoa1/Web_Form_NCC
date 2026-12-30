@@ -2,6 +2,13 @@
 
 Số phiên bản hiển thị ở đầu app, dưới tên "KIỂM SOÁT NCC & RA VÀO CỔNG".
 
+## v6.0 - 30/12/2026
+- Giao diện mới: 3 nút việc chính ở đáy màn hình, có số đơn chờ duyệt.
+- Form chia 4 bước; loại đối tượng và loại xe chọn bằng ô bấm.
+- 14 loại phương tiện; biển số nhập nếu biết.
+- Danh sách lọc bằng cách bấm ô đếm; đơn khẩn cấp có nhãn đỏ.
+- File thay đổi: index.html, sw.js. Không sửa thêm Apps Script.
+
 ## v5.2 - 30/12/2026
 - Nút "Sửa & gửi lại" trên đơn do máy này gửi. Đơn cũ chuyển thành "Đã hủy", đơn mới chờ duyệt lại.
 - Đơn đã hủy không duyệt / từ chối được.

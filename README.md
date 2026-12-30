@@ -2,7 +2,7 @@
 
 ## Điểm cải tiến nổi bật
 1. **Tách riêng 2 email tự động khi có đăng ký mới (bảo mật tuyệt đối mã PIN):**
-   - **Email gửi riêng cho Giám đốc (`EMAIL_GIAM_DOC`):** Đính kèm đường link tự động mở khóa `?view=dash&pin=`. Giám đốc chỉ cần bấm vào nút trong Gmail trên điện thoại là vào thẳng giao diện phê duyệt **không cần nhập lại mã PIN**.
+   - **Email gửi riêng cho Giám đốc (`EMAIL_GIAM_DOC`):** Đính kèm đường link tự động mở khóa `?view=dash&pin=6868`. Giám đốc chỉ cần bấm vào nút trong Gmail trên điện thoại là vào thẳng giao diện phê duyệt **không cần nhập lại mã PIN**.
    - **Email gửi riêng cho Quản lý bảo vệ & Bảo vệ (`EMAIL_QL_VA_BAO_VE`):** Chỉ đính kèm link xem thường `?view=dash` (không kèm mã PIN) để nắm thông tin chờ duyệt.
 2. **Tự động ẩn tham số PIN trên trình duyệt:** Ngay sau khi Giám đốc bấm link tự động mở khóa, trang web tự động xóa đuôi `&pin=6868` khỏi thanh địa chỉ trình duyệt để tránh lộ mã nếu Sếp chụp màn hình chia sẻ cho người khác.
 

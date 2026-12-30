@@ -303,6 +303,42 @@
     .chip { border: 1px solid #90cdf4; background: #ebf8ff; color: #1a365d; border-radius: 20px; padding: 7px 11px; font-size: 15px; cursor: pointer; }
     .plist { margin: 4px 0 0; padding-left: 22px; }
     .plist li { padding: 3px 0; }
+
+    /* ===== Giao diện v6.0 ===== */
+    :root { --stitch: #e0a23a; }
+    body { background: #e9edf4; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    header { justify-content: flex-start; padding: 10px 14px 12px; border-bottom: 3px solid #142a4e; position: relative; }
+    header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; border-bottom: 2px dashed var(--stitch); }
+    header h1 { font-size: 17px; }
+    header p { font-size: 13.5px; }
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; border-top: 1px solid var(--border); border-bottom: 0; box-shadow: 0 -3px 12px rgba(20,42,78,0.14); padding-bottom: env(safe-area-inset-bottom); }
+    .tab-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px 10px; border-bottom: 0; border-top: 4px solid transparent; font-size: 14px; }
+    .tab-btn .ico { font-size: 24px; line-height: 1.1; }
+    .tab-btn.active { border-top-color: var(--stitch); background: #eef3fb; }
+    .nav-badge { position: absolute; top: 3px; left: calc(50% + 10px); min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--danger); color: #fff; font-size: 13px; line-height: 21px; text-align: center; }
+    #tab-form > .card { background: none; box-shadow: none; padding: 0; }
+    .step { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #d5dcea; }
+    .step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 19px; color: var(--primary); }
+    .step h2 i { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; border: 2px dashed var(--stitch); font-style: normal; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .step .people-box { border-width: 1px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .tiles.two { grid-template-columns: 1fr 1fr; }
+    .tile { position: relative; margin: 0; cursor: pointer; }
+    .tile input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .tile span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 100%; min-height: 76px; padding: 8px 4px; border: 2px solid var(--border); border-radius: 12px; background: #fff; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.25; }
+    .tile b { font-size: 26px; line-height: 1.1; font-weight: 400; }
+    .tile input:checked + span { border-color: var(--primary); background: #e6eefb; color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .tile input:checked + span::after { content: "✓"; position: absolute; top: 4px; right: 6px; font-size: 13px; font-weight: 800; }
+    .tile input:focus-visible + span { outline: 3px solid var(--stitch); outline-offset: 1px; }
+    #submitBtn { font-size: 19px; padding: 17px; box-shadow: 0 4px 12px rgba(27,54,93,0.3); }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    button.kpi-box { border: 2px solid transparent; border-top: 5px solid var(--primary); cursor: pointer; padding: 8px 2px; }
+    button.kpi-box.warn { border-top-color: var(--warning); }
+    button.kpi-box.ok { border-top-color: var(--success); }
+    button.kpi-box.dang { border-top-color: var(--danger); }
+    button.kpi-box.on { border-color: var(--primary); background: #e6eefb; }
+    .kpi-lbl { font-size: 13px; line-height: 1.25; }
+    .urgent-tag { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 20px; background: var(--danger); color: #fff; font-size: 14px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -317,9 +353,9 @@
 </header>
 
 <div class="tabs">
-  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">1. Nhập Đăng Ký</button>
-  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')">2. Danh Sách & Duyệt</button>
-  <button id="btnTabNotify" class="tab-btn" onclick="switchTab('notify')">3. 🔔 Thông báo</button>
+  <button id="btnTabForm" class="tab-btn active" onclick="switchTab('form')"><span class="ico">📝</span>Đăng ký</button>
+  <button id="btnTabDash" class="tab-btn" onclick="switchTab('dash')"><span class="ico">📋</span>Xem & duyệt<span id="navBadge" class="nav-badge hidden"></span></button>
+  <button id="btnTabNotify" class="tab-btn" onclick="switchTab('notify')"><span class="ico">🔔</span>Thông báo</button>
 </div>
 </div>
 
@@ -344,6 +380,13 @@
           <div id="editText"></div>
           <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="stopEdit()">✕ Bỏ sửa</button>
         </div>
+        <section class="step">
+          <h2><i>1</i>Ai vào cổng?</h2>
+        <div class="form-group">
+          <label>Tên công ty NCC / Đơn vị <span class="req">*</span></label>
+          <input type="text" id="tenncc" placeholder="VD: Công ty TNHH Cơ Điện ABC" required />
+        </div>
+
         <div class="people-box">
           <div class="people-head">📇 Điền nhanh bằng Căn cước công dân</div>
           <div class="scan-row">
@@ -356,32 +399,23 @@
           <div id="scanMsg" class="push-msg info hidden"></div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label>Người gửi đăng ký <span class="req">*</span></label>
-            <input type="text" id="nguoigui" placeholder="VD: Lan - Hành chính" required />
+        <div class="people-box">
+          <div class="people-head">👥 Người vào / Tài xế (<span id="peopleCount">1</span> người)</div>
+          <div id="peopleList"></div>
+          <div id="teamChips" class="chips"></div>
+          <button type="button" class="btn btn-outline" onclick="addPerson(null, true)">➕ Thêm người</button>
+        </div>
+
+        </section>
+        <section class="step">
+          <h2><i>2</i>Đến việc gì, khi nào?</h2>
+          <div class="tiles two" role="radiogroup">
+            <label class="tile"><input type="radio" name="loai" value="NCC Kế hoạch" checked /><span><b>📅</b>NCC có hẹn trước</span></label>
+            <label class="tile"><input type="radio" name="loai" value="Khẩn cấp / Đột xuất" /><span><b>🚨</b>Khẩn cấp / đột xuất</span></label>
+            <label class="tile"><input type="radio" name="loai" value="Hàng hóa Xuất/Nhập" /><span><b>📦</b>Hàng xuất / nhập</span></label>
+            <label class="tile"><input type="radio" name="loai" value="Sếp Tổng" /><span><b>⭐</b>Đón Sếp Tổng</span></label>
           </div>
-          <div class="form-group">
-            <label>Email người gửi (nhận kết quả duyệt) <span class="req">*</span></label>
-            <input type="email" id="emailgui" placeholder="VD: lan.hc@jeanicgarment.com" required />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Số điện thoại liên hệ</label>
-          <input type="text" id="sdtgui" placeholder="VD: 0909123456" />
-        </div>
-
-        <div class="form-group">
-          <label>Phân loại đối tượng <span class="req">*</span></label>
-          <select id="loai" required>
-            <option value="NCC Kế hoạch">1. NCC có kế hoạch làm việc trước</option>
-            <option value="Khẩn cấp / Đột xuất">2. Trường hợp khẩn cấp / đột xuất</option>
-            <option value="Hàng hóa Xuất/Nhập">3. Hàng hóa xuất / nhập cổng</option>
-            <option value="Sếp Tổng">4. Đón tiếp Sếp Tổng</option>
-          </select>
-        </div>
-
+          <div style="height:12px"></div>
         <div class="row-3">
           <div class="form-group">
             <label>Ngày thực hiện <span class="req">*</span></label>
@@ -406,39 +440,63 @@
         </div>
 
         <div class="form-group">
-          <label>Bộ phận đăng ký / đón tiếp <span class="req">*</span></label>
-          <input type="text" id="bophan" placeholder="VD: Kỹ thuật, Kho, Hành chính..." required />
-        </div>
-
-        <div class="form-group">
-          <label>Tên công ty NCC / Đơn vị <span class="req">*</span></label>
-          <input type="text" id="tenncc" placeholder="VD: Công ty TNHH Cơ Điện ABC" required />
-        </div>
-
-        <div class="people-box">
-          <div class="people-head">👥 Người vào / Tài xế (<span id="peopleCount">1</span> người)</div>
-          <div id="peopleList"></div>
-          <div id="teamChips" class="chips"></div>
-          <button type="button" class="btn btn-outline" onclick="addPerson(null, true)">➕ Thêm người</button>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label>Biển số xe (nếu có)</label>
-            <input type="text" id="bienso" placeholder="VD: 51C-123.45" />
-          </div>
-          <div class="form-group">
-            <label>Dụng cụ / Tài sản mang theo</label>
-            <input type="text" id="dungcu" placeholder="VD: 01 laptop, đồ nghề" />
-          </div>
-        </div>
-
-        <div class="form-group">
           <label>Nội dung công việc / Hàng hóa <span class="req">*</span></label>
           <textarea id="noidung" rows="2" placeholder="VD: Bảo trì máy may Xưởng 1 / Nhập 50 cuộn vải..." required></textarea>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn btn-primary">GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC</button>
+        <div class="form-group">
+          <label>Bộ phận đăng ký / đón tiếp <span class="req">*</span></label>
+          <input type="text" id="bophan" placeholder="VD: Kỹ thuật, Kho, Hành chính..." required />
+        </div>
+
+        </section>
+        <section class="step">
+          <h2><i>3</i>Đi xe gì?</h2>
+          <div class="tiles" role="radiogroup">
+            <label class="tile"><input type="radio" name="xe" value="Đi bộ" checked /><span><b>🚶</b>Đi bộ</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe máy" /><span><b>🛵</b>Xe máy</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe ba gác" /><span><b>🛺</b>Xe ba gác</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Ô tô 4-7 chỗ" /><span><b>🚗</b>Ô tô 4-7 chỗ</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe 16 chỗ" /><span><b>🚐</b>Xe 16 chỗ</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe khách 29-45 chỗ" /><span><b>🚌</b>Xe khách 29-45 chỗ</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe bán tải" /><span><b>🛻</b>Xe bán tải</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe tải dưới 2,5 tấn" /><span><b>🚚</b>Xe tải dưới 2,5 tấn</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe tải 2,5-8 tấn" /><span><b>🚚</b>Xe tải 2,5-8 tấn</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe tải trên 8 tấn" /><span><b>🚛</b>Xe tải trên 8 tấn</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Container 20 feet" /><span><b>🚛</b>Container 20 feet</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Container 40 feet" /><span><b>🚛</b>Container 40 feet</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Xe cẩu / chuyên dùng" /><span><b>🏗️</b>Xe cẩu / chuyên dùng</span></label>
+            <label class="tile"><input type="radio" name="xe" value="Khác" /><span><b>❓</b>Khác</span></label>
+          </div>
+          <div id="plateBox" class="form-group hidden" style="margin-top:12px;">
+            <label>Biển số xe (nếu biết)</label>
+            <input type="text" id="bienso" placeholder="VD: 51C-123.45. Chưa biết thì để trống" autocapitalize="characters" />
+          </div>
+          <div class="form-group" style="margin-top:12px;">
+            <label>Dụng cụ / Tài sản mang theo</label>
+            <input type="text" id="dungcu" placeholder="VD: 01 laptop, đồ nghề" />
+          </div>
+        </section>
+        <section class="step">
+          <h2><i>4</i>Người gửi đơn</h2>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Người gửi đăng ký <span class="req">*</span></label>
+            <input type="text" id="nguoigui" placeholder="VD: Lan - Hành chính" required />
+          </div>
+          <div class="form-group">
+            <label>Email người gửi (nhận kết quả duyệt) <span class="req">*</span></label>
+            <input type="email" id="emailgui" placeholder="VD: lan.hc@jeanicgarment.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Số điện thoại liên hệ</label>
+          <input type="text" id="sdtgui" placeholder="VD: 0909123456" />
+        </div>
+
+        </section>
+        <button type="submit" id="submitBtn" class="btn btn-primary">📨 GỬI CHO GIÁM ĐỐC DUYỆT</button>
       </form>
 
       <div id="resultBox" class="hidden">
@@ -461,26 +519,12 @@
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-box">
-        <div class="kpi-num" id="kpiTotal">0</div>
-        <div class="kpi-lbl">Tổng lượt đăng ký</div>
-      </div>
-      <div class="kpi-box warn">
-        <div class="kpi-num" id="kpiWait">0</div>
-        <div class="kpi-lbl">Chờ Giám đốc duyệt</div>
-      </div>
-      <div class="kpi-box ok">
-        <div class="kpi-num" id="kpiOk">0</div>
-        <div class="kpi-lbl">Đã duyệt vào cổng</div>
-      </div>
-      <div class="kpi-box dang">
-        <div class="kpi-num" id="kpiUrgent">0</div>
-        <div class="kpi-lbl">Khẩn cấp / Đột xuất</div>
-      </div>
+      <button type="button" class="kpi-box warn" data-st="Chờ duyệt" onclick="setFilter('Chờ duyệt')"><div class="kpi-num" id="kpiWait">0</div><div class="kpi-lbl">Chờ duyệt</div></button>
+      <button type="button" class="kpi-box ok" data-st="Đã duyệt" onclick="setFilter('Đã duyệt')"><div class="kpi-num" id="kpiOk">0</div><div class="kpi-lbl">Đã duyệt</div></button>
+      <button type="button" class="kpi-box dang" data-st="Không duyệt" onclick="setFilter('Không duyệt')"><div class="kpi-num" id="kpiNo">0</div><div class="kpi-lbl">Không duyệt</div></button>
+      <button type="button" class="kpi-box on" data-st="ALL" onclick="setFilter('ALL')"><div class="kpi-num" id="kpiTotal">0</div><div class="kpi-lbl">Tất cả</div></button>
     </div>
-
-    <div class="card" style="padding: 12px;">
-      <div style="display:flex; align-items:center; gap:8px;">
+    <div class="hidden">
         <select id="filterStatus" style="width:100%;" onchange="renderDashboard()">
           <option value="ALL">Tất cả trạng thái</option>
           <option value="Chờ duyệt">Đang chờ Giám đốc duyệt</option>
@@ -488,7 +532,6 @@
           <option value="Không duyệt">Không duyệt</option>
           <option value="Đã hủy">Đã hủy</option>
         </select>
-      </div>
     </div>
 
     <div id="recordList"></div>
@@ -658,7 +701,7 @@
   });
 
   // PHIÊN BẢN APP: mỗi lần cập nhật, đổi số ở đây, ở CACHE_NAME (sw.js) và ghi vào CHANGELOG.md
-  const APP_VERSION = "5.2";
+  const APP_VERSION = "6.0";
   const APP_VERSION_DATE = "30/12/2026";
   document.getElementById("appVersion").textContent = "v" + APP_VERSION + " • " + APP_VERSION_DATE;
 
@@ -877,7 +920,7 @@
       nguoigui: nguoiguiVal,
       emailgui: emailguiVal,
       sdtgui: sdtguiVal || "Không ghi",
-      loai: document.getElementById("loai").value,
+      loai: getRadio("loai"),
       ngay: document.getElementById("ngay").value,
       gio: khungGioStr,
       bophan: document.getElementById("bophan").value,
@@ -885,7 +928,7 @@
       // Nhiều người: nối bằng "; " (cùng thứ tự) để Google Sheet / Code.gs cũ vẫn dùng được
       nguoivao: people.map(p => p.ten + (p.namsinh ? " (sn " + p.namsinh + ")" : "")).join("; "),
       cccd: people.map(p => p.cccd).join("; "),
-      bienso: document.getElementById("bienso").value || "Đi bộ",
+      bienso: getVehicle(),
       dungcu: document.getElementById("dungcu").value || "Không",
       noidung: (editingId ? "[Gửi lại, thay đơn " + editingId + "] " : "") + document.getElementById("noidung").value.replace(RESEND_TAG, ""),
       trangthai: "Chờ duyệt",
@@ -922,7 +965,7 @@
 - Bộ phận: ${rec.bophan}
 - Đơn vị NCC: ${rec.tenncc}
 - Người vào (${people.length}): ${people.map((p, i) => "\n   " + (i + 1) + ". " + p.ten + " - CCCD: " + p.cccd).join("")}
-- Biển số xe: ${rec.bienso}
+- Phương tiện: ${rec.bienso}
 - Thời gian: ${rec.gio} ngày ${formatDisplayDate(rec.ngay)}
 - Nội dung: ${rec.noidung}
 👉 Link theo dõi danh sách: ${viewOnlyLink}${cancelNote}`;
@@ -1006,8 +1049,59 @@
     }
   }
 
+  // ---------- Loại đối tượng, loại xe, bộ lọc ----------
+  // Lưu chung 1 cột "Biển số": "Đi bộ" | "<loại xe> - <biển số>" | "<loại xe> (chưa rõ biển số)"
+  const NO_PLATE = " (chưa rõ biển số)";
+  const radios = (name) => [...document.querySelectorAll('input[name="' + name + '"]')];
+  const getRadio = (name) => (radios(name).find(x => x.checked) || radios(name)[0]).value;
+  const setRadio = (name, v) => { const t = radios(name).find(x => x.value === v) || radios(name)[0]; t.checked = true; };
+
+  function parseVehicle(text) {
+    const t = String(text || "").trim();
+    if (!t || t === "Đi bộ") return { type: "Đi bộ", plate: "" };
+    for (const x of radios("xe")) {
+      if (t === x.value || t === x.value + NO_PLATE) return { type: x.value, plate: "" };
+      if (t.startsWith(x.value + " - ")) return { type: x.value, plate: t.slice(x.value.length + 3) };
+    }
+    return { type: "Khác", plate: t }; // đơn cũ chỉ ghi biển số
+  }
+  function syncVehicle() {
+    document.getElementById("plateBox").classList.toggle("hidden", getRadio("xe") === "Đi bộ");
+  }
+  function setVehicle(text) {
+    const v = parseVehicle(text);
+    setRadio("xe", v.type);
+    document.getElementById("bienso").value = v.plate;
+    syncVehicle();
+  }
+  function getVehicle() {
+    const type = getRadio("xe");
+    if (type === "Đi bộ") return type;
+    const plate = document.getElementById("bienso").value.trim().toUpperCase();
+    return plate ? type + " - " + plate : type + NO_PLATE;
+  }
+  function vehicleIcon(text) {
+    const x = radios("xe").find(i => i.value === parseVehicle(text).type);
+    return x ? x.parentElement.querySelector("b").textContent : "🚗";
+  }
+  radios("xe").forEach(x => x.addEventListener("change", syncVehicle));
+  document.getElementById("nccForm").addEventListener("reset", () => setTimeout(syncVehicle));
+
+  function setFilter(st) {
+    document.getElementById("filterStatus").value = st;
+    renderDashboard();
+  }
+  function updateNavBadge() {
+    const n = allRecords.filter(x => x.trangthai === "Chờ duyệt" && toYMD(x.ngay) >= todayYMD()).length;
+    const el = document.getElementById("navBadge");
+    el.textContent = n;
+    el.classList.toggle("hidden", !n);
+    const st = document.getElementById("filterStatus").value;
+    document.querySelectorAll("button.kpi-box").forEach(b => b.classList.toggle("on", b.dataset.st === st));
+  }
+
   // ---------- Sửa & gửi lại ----------
-  const SUBMIT_TEXT = "GỬI ĐĂNG KÝ & BÁO EMAIL CHO GIÁM ĐỐC";
+  const SUBMIT_TEXT = "📨 GỬI CHO GIÁM ĐỐC DUYỆT";
   const RESEND_TAG = /^\[Gửi lại, thay đơn [^\]]*\]\s*/;
   let editingId = "";
 
@@ -1025,14 +1119,14 @@
     set("nguoigui", r.nguoigui);
     set("emailgui", r.emailgui);
     set("sdtgui", fixPhone(r.sdtgui));
-    set("loai", r.loai);
+    setRadio("loai", r.loai);
     set("ngay", toYMD(r.ngay) < todayYMD() ? todayYMD() : toYMD(r.ngay));
     const gio = String(r.gio || "").match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})/);
     setTime24("giovao", gio ? gio[1] : "08:00");
     setTime24("giora", gio ? gio[2] : "11:30");
     set("bophan", r.bophan);
     set("tenncc", r.tenncc);
-    set("bienso", r.bienso === "Đi bộ" ? "" : r.bienso);
+    setVehicle(r.bienso);
     set("dungcu", r.dungcu === "Không" ? "" : r.dungcu);
     set("noidung", String(r.noidung || "").replace(RESEND_TAG, ""));
     $("peopleList").innerHTML = "";
@@ -1087,7 +1181,8 @@
     document.getElementById("kpiTotal").textContent = allRecords.length;
     document.getElementById("kpiWait").textContent = allRecords.filter(x => x.trangthai === "Chờ duyệt").length;
     document.getElementById("kpiOk").textContent = allRecords.filter(x => x.trangthai === "Đã duyệt").length;
-    document.getElementById("kpiUrgent").textContent = allRecords.filter(x => x.loai === "Khẩn cấp / Đột xuất").length;
+    document.getElementById("kpiNo").textContent = allRecords.filter(x => x.trangthai === "Không duyệt").length;
+    updateNavBadge();
 
     const filter = document.getElementById("filterStatus").value;
     let filtered = filter === "ALL" ? [...allRecords] : allRecords.filter(x => x.trangthai === filter);
@@ -1124,12 +1219,13 @@
         <div class="item-card ${stCls} ${hlCls}">
           <div class="ic-head">
             <div class="ic-ncc">${esc(r.tenncc)}</div>
+            ${r.loai === "Khẩn cấp / Đột xuất" ? '<span class="urgent-tag">🚨 Khẩn cấp</span>' : ""}
             <div class="badge ${isCancel ? "badge-cancel" : badgeCls}">${badgeTxt}</div>
           </div>
           <div class="ic-time">🕗 ${esc(r.gio)} &nbsp;•&nbsp; 📅 ${esc(formatDisplayDate(r.ngay))}</div>
           <div class="ic-body">
             ${peopleRow(r, row)}
-            ${row("🚗 Phương tiện", esc(r.bienso))}
+            ${row(vehicleIcon(r.bienso) + " Phương tiện", esc(r.bienso))}
             ${row("📋 Nội dung công việc", esc(r.noidung) + " <span style='font-weight:500;font-size:16px;color:#4a5568;'>(Mang theo: " + esc(r.dungcu) + ")</span>")}
             ${row("🏢 Bộ phận đón tiếp", esc(r.bophan))}
             ${row("🏷️ Phân loại", esc(r.loai))}
@@ -1664,7 +1760,7 @@
     const done = [];
     const put = (id, v, label) => { if (v && !$(id).value.trim()) { $(id).value = v; done.push(label); } };
     put("tenncc", r.tenncc, "tên công ty");
-    put("bienso", r.bienso === "Đi bộ" ? "" : r.bienso, "biển số xe");
+    if (getRadio("xe") === "Đi bộ" && r.bienso && r.bienso !== "Đi bộ") { setVehicle(r.bienso); done.push("xe"); }
     return done;
   }
 
@@ -1775,7 +1871,7 @@
   });
   attachSuggest($("bophan"), fieldItems("bophan"));
   attachSuggest($("tenncc"), fieldItems("tenncc"), renderTeamChips);
-  attachSuggest($("bienso"), fieldItems("bienso", "Đi bộ"));
+  attachSuggest($("bienso"), () => [...new Set(recent().map(r => parseVehicle(r.bienso).plate).filter(Boolean))].map(p => ({ value: p, sub: "" })));
   attachSuggest($("dungcu"), fieldItems("dungcu", "Không"));
   attachSuggest($("noidung"), fieldItems("noidung"));
   $("tenncc").addEventListener("change", renderTeamChips);
